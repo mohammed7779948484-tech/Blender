@@ -1,0 +1,1664 @@
+{
+  "environment": "Linux x86_64 • Blender 5.2.6 LTS • Blender Python 3.13.13 • External Python 3.12.14",
+  "scope": "Reference run only. Re-test on Windows.",
+  "blender_libraries": {
+    "jsonschema": "4.26.0",
+    "pydantic_core": "2.50.5",
+    "matplotlib": "3.11.2",
+    "pooch": "1.9.0",
+    "contourpy": "1.4.0",
+    "cadquery-ocp": "8.0.1.2.0",
+    "packaging": "26.4",
+    "rtree": "1.4.1",
+    "fonttools": "4.69.1",
+    "tetgen": "0.8.4",
+    "rich": "15.0.0",
+    "kiwisolver": "1.5.1",
+    "Deprecated": "3.0.1",
+    "mapbox_earcut": "2.1.0",
+    "pyparsing": "3.3.4",
+    "manifold3d": "4.0.0",
+    "parso": "0.8.8",
+    "rpds-py": "2026.12.2",
+    "stack-data": "0.6.3",
+    "widgetsnbextension": "4.0.16",
+    "shapely": "2.2.0",
+    "webcolors": "24.8.0",
+    "jupyterlab_widgets": "3.0.17",
+    "cycler": "0.12.1",
+    "nest-asyncio": "1.6.0",
+    "idna": "3.22",
+    "protobuf": "7.37.1",
+    "geomdl": "5.5.1",
+    "click": "8.5.1",
+    "plotly": "7.3.0",
+    "pycparser": "3.12",
+    "blinker": "1.9.0",
+    "pyvista-validation": "0.2.2",
+    "pure_eval": "0.2.4",
+    "ipython_pygments_lexers": "1.2.0",
+    "opencv-python-headless": "5.1.0.95",
+    "ezdxf": "1.4.5",
+    "lazy-loader": "0.6",
+    "markdown-it-py": "4.4.0",
+    "referencing": "0.37.0",
+    "dash": "4.5.2",
+    "cffi": "2.1.1",
+    "scooby": "0.12.1",
+    "pandas": "3.1.2",
+    "tzdata": "2026.6",
+    "pygltflib": "1.16.5",
+    "zipp": "4.1.2",
+    "lib3mf": "2.5.0",
+    "mypy_extensions": "1.2.0",
+    "svgelements": "1.9.6",
+    "networkx": "3.7",
+    "dataclasses-json": "0.6.7",
+    "urllib3": "2.8.1",
+    "fastjsonschema": "2.22.3",
+    "ipython": "9.19.1",
+    "pyvista": "0.49.3",
+    "rich-rst": "2.2.0",
+    "anytree": "2.13.0",
+    "Jinja2": "3.1.6",
+    "docstring_parser": "0.18.0",
+    "pyproj": "3.8.0",
+    "vtk": "9.6.2",
+    "setuptools": "84.2.1",
+    "soundfile": "0.14.0",
+    "nbformat": "5.11.1",
+    "prompt_toolkit": "3.0.53",
+    "python-dateutil": "4.0.0",
+    "mdurl": "0.1.2",
+    "Flask": "3.1.3",
+    "ipywidgets": "8.1.9",
+    "attrs": "26.1.0",
+    "trianglesolver": "1.2",
+    "requests": "2.34.2",
+    "jupyter_core": "5.9.1",
+    "meshio": "5.3.5",
+    "flatbuffers": "26.12.11",
+    "svgpathtools": "1.8.0",
+    "platformdirs": "4.16.0",
+    "mpmath": "1.3.0",
+    "numpy": "2.3.4",
+    "pexpect": "4.9.0",
+    "certifi": "2026.11.20",
+    "traitlets": "5.16.1",
+    "wcwidth": "0.9.6",
+    "marshmallow": "3.26.2",
+    "lazy-importer": "0.1.0",
+    "annotated-types": "0.9.0",
+    "build123d": "0.15.0",
+    "Pygments": "2.21.1",
+    "itsdangerous": "2.2.0",
+    "tifffile": "2026.12.12",
+    "jedi": "0.20.2",
+    "ConfigArgParse": "1.10.2",
+    "ptyprocess": "0.7.0",
+    "typing-inspect": "0.9.0",
+    "sympy": "1.14.0",
+    "typing_extensions": "4.16.0",
+    "pillow": "13.0.0",
+    "retrying": "1.4.2",
+    "onnx": "1.24.0",
+    "open3d": "0.20.0",
+    "ml_dtypes": "0.7.0",
+    "narwhals": "2.31.0",
+    "trimesh": "5.2.6",
+    "cyclopts": "5.10.0",
+    "MarkupSafe": "3.0.4",
+    "pymeshlab": "2025.7.post1",
+    "geopandas": "1.2.1",
+    "scipy": "1.18.1",
+    "pyclipper": "1.4.0",
+    "psutil": "7.2.2",
+    "ocp_gordon": "0.4.0",
+    "osmnx": "2.2.0",
+    "pyogrio": "0.13.0",
+    "svgwrite": "1.4.3",
+    "OpenTimelineIO": "0.18.1",
+    "threejs-materials": "1.2.5",
+    "wrapt": "2.5.2",
+    "ocpsvg": "0.8.0",
+    "cadquery-ocp-proxy": "8.0.1.2.0",
+    "Werkzeug": "3.1.9",
+    "executing": "2.3.0",
+    "jsonschema-specifications": "2025.9.1",
+    "asttokens": "3.0.2",
+    "typing-inspection": "0.4.5",
+    "pydantic": "2.14.4",
+    "charset-normalizer": "3.5.3",
+    "libigl": "2.6.3",
+    "onnxruntime": "1.32.0",
+    "scikit-image": "0.26.0",
+    "comm": "0.2.3",
+    "bd_materials": "0.2.6",
+    "janus": "2.1.1",
+    "matplotlib-inline": "0.2.2",
+    "ImageIO": "2.39.0",
+    "nanocct": "8.0.2.2",
+    "importlib_metadata": "10.2.0"
+  },
+  "results": [
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 2,
+      "name": "bpy",
+      "status": "passed",
+      "evidence": "CheckLink: 1 triangle, 1 material"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 3,
+      "name": "bmesh",
+      "status": "passed",
+      "evidence": "54 faces after subdivision"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 4,
+      "name": "mathutils",
+      "status": "passed",
+      "evidence": "(7.549790126404332e-08, 1.0, 0.0)"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 5,
+      "name": "gpu",
+      "status": "passed",
+      "evidence": "496/1024 red pixels"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 6,
+      "name": "blf",
+      "status": "passed",
+      "evidence": "Widths 54.0, 108.0 px"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 7,
+      "name": "bpy_extras",
+      "status": "passed",
+      "evidence": "center x,y,depth (0.5, 0.5, 4.0)"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 8,
+      "name": "bl_math",
+      "status": "passed",
+      "evidence": "(0.0, 1.0, 3.0)"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 9,
+      "name": "aud",
+      "status": "passed",
+      "evidence": "aud samples=16000"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 10,
+      "name": "Geometry Nodes",
+      "status": "passed",
+      "evidence": "Grid vertices 6 -> 14"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 11,
+      "name": "Shader Nodes",
+      "status": "passed",
+      "evidence": "Noise to ramp to base color to surface, graph check only"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 12,
+      "name": "Compositor",
+      "status": "passed",
+      "evidence": "2 links, inverted CYCLES, red range=0.094"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 13,
+      "name": "Rigid Body",
+      "status": "passed",
+      "evidence": "z changed 3 -> 1.5603"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 14,
+      "name": "Cloth",
+      "status": "passed",
+      "evidence": "cloth vertex 1.0000 to z=0.4654"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 15,
+      "name": "Mantaflow",
+      "status": "passed",
+      "evidence": "Gas domain configured at 16, bake not tested"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 16,
+      "name": "Particle System",
+      "status": "passed",
+      "evidence": "particles=16"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 17,
+      "name": "Armature",
+      "status": "passed",
+      "evidence": "Bound vertex moved by 1.0000 units"
+    },
+    {
+      "name": "Motion Tracking",
+      "row": 18,
+      "status": "skipped",
+      "reason": "ui"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 19,
+      "name": "Cycles",
+      "status": "passed",
+      "evidence": "CYCLES, red range=0.459"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 20,
+      "name": "Eevee",
+      "status": "passed",
+      "evidence": "BLENDER_EEVEE, red range=0.459"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 21,
+      "name": "Rigify",
+      "status": "passed",
+      "evidence": "Meta bones 159, generated bones 706"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 22,
+      "name": "glTF Import/Export",
+      "status": "passed",
+      "evidence": "glb meshes reimported=1"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 23,
+      "name": "FBX Import/Export",
+      "status": "passed",
+      "evidence": "fbx meshes reimported=1"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 24,
+      "name": "NumPy",
+      "status": "passed",
+      "evidence": "8 vertices moved by 2"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 25,
+      "name": "SciPy",
+      "status": "passed",
+      "evidence": "hull volume=8.0"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 26,
+      "name": "Trimesh",
+      "status": "passed",
+      "evidence": "through-cut volume 6.0"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 27,
+      "name": "Open3D",
+      "status": "passed",
+      "evidence": "Poisson sphere 8048 triangles, spans [1.9950906  1.99545205 1.99599266]"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 28,
+      "name": "Shapely",
+      "status": "passed",
+      "evidence": "area 22.0, holes 1"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 29,
+      "name": "NetworkX",
+      "status": "passed",
+      "evidence": "Route length 7 via the only gap"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 30,
+      "name": "geomdl",
+      "status": "passed",
+      "evidence": "[[0.0, 0.0, 0.0], [1.0, 1.0, 2.0], [2.0, 2.0, 4.0]]"
+    },
+    {
+      "row": 31,
+      "name": "CadQuery",
+      "python": "3.12.14",
+      "system": "Linux",
+      "version": "2.7.0",
+      "status": "passed",
+      "evidence": "10x8x2 binary STL, 520 triangles, solid volume 153.716815. Blender scale not checked."
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 32,
+      "name": "build123d",
+      "status": "passed",
+      "evidence": "Volume after drilling 11.2146"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 33,
+      "name": "GeoPandas",
+      "status": "passed",
+      "evidence": "Projected area 7.000"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 34,
+      "name": "OSMnx",
+      "status": "passed",
+      "evidence": "Offline local XML, 4 nodes and a measured road"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 35,
+      "name": "Pillow",
+      "status": "passed",
+      "evidence": "Synthetic 4x2 RGB values and opaque alpha verified"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 36,
+      "name": "OpenCV",
+      "status": "passed",
+      "evidence": "One contour with area 1021.00"
+    },
+    {
+      "name": "MediaPipe",
+      "row": 37,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "row": 38,
+      "name": "PyTorch",
+      "python": "3.12.14",
+      "system": "Linux",
+      "status": "skipped",
+      "reason": "No package metadata was found for torch"
+    },
+    {
+      "row": 39,
+      "name": "Transformers",
+      "python": "3.12.14",
+      "system": "Linux",
+      "status": "skipped",
+      "reason": "No package metadata was found for transformers"
+    },
+    {
+      "row": 40,
+      "name": "Diffusers",
+      "python": "3.12.14",
+      "system": "Linux",
+      "status": "skipped",
+      "reason": "No package metadata was found for diffusers"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 41,
+      "name": "ONNX Runtime",
+      "status": "passed",
+      "evidence": "CPU absolute values [2. 3.]"
+    },
+    {
+      "row": 42,
+      "name": "Hugging Face Hub",
+      "python": "3.12.14",
+      "system": "Linux",
+      "version": "2.8.0",
+      "status": "passed",
+      "evidence": "Loaded generated config via local cache. No credentials, models or remote API tested."
+    },
+    {
+      "row": 43,
+      "name": "MoviePy",
+      "python": "3.12.14",
+      "system": "Linux",
+      "version": "2.2.1",
+      "status": "passed",
+      "evidence": "8 generated in-memory frames over 1 second, RGB verified"
+    },
+    {
+      "row": 44,
+      "name": "Librosa",
+      "python": "3.12.14",
+      "system": "Linux",
+      "version": "1.0.1",
+      "status": "passed",
+      "evidence": "Onsets in seconds: [0.256, 0.752]"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 45,
+      "name": "SoundFile",
+      "status": "passed",
+      "evidence": "read 16000 silent samples"
+    },
+    {
+      "row": 46,
+      "name": "FFmpeg",
+      "python": "3.12.14",
+      "system": "Linux",
+      "status": "passed",
+      "evidence": "12 lossless RGB frames, 12 fps, 1 second, pixel-exact decode"
+    },
+    {
+      "name": "MCP SDK",
+      "row": 47,
+      "status": "skipped",
+      "reason": "reference"
+    },
+    {
+      "row": 48,
+      "name": "FastAPI",
+      "python": "3.12.14",
+      "system": "Linux",
+      "version": "0.170.3",
+      "status": "passed",
+      "evidence": "In-memory ASGI GET /scene returned frame 12. Fixture data only."
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 49,
+      "name": "Pydantic",
+      "status": "passed",
+      "evidence": "valid size accepted, invalid size rejected"
+    },
+    {
+      "row": 50,
+      "name": "HTTPX",
+      "python": "3.12.14",
+      "system": "Linux",
+      "version": "0.29.0",
+      "status": "passed",
+      "evidence": "In-memory request via HTTPX MockTransport. Path and status verified."
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 51,
+      "name": "Requests",
+      "status": "passed",
+      "evidence": "prepared offline GET, no network"
+    },
+    {
+      "row": 52,
+      "name": "WebSockets",
+      "python": "3.12.14",
+      "system": "Linux",
+      "version": "17.4",
+      "status": "passed",
+      "evidence": "WebSocket frame echo in memory via Sans-I/O. No socket or server opened."
+    },
+    {
+      "row": 53,
+      "name": "pytest",
+      "python": "3.12.14",
+      "system": "Linux",
+      "version": "9.2.0",
+      "status": "passed",
+      "evidence": "Two fixture tests passed, including bad input rejection"
+    },
+    {
+      "row": 54,
+      "name": "Rich",
+      "python": "3.12.14",
+      "system": "Linux",
+      "version": "15.0.0",
+      "status": "passed",
+      "evidence": "Rendered fixture row and count to a text stream"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 55,
+      "name": "CAD Sketcher",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.CAD_Sketcher"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 56,
+      "name": "Hardflow",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.hardflow"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 57,
+      "name": "STEP Importer",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.step_importer"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 58,
+      "name": "Bool Tool",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.bool_tool"
+    },
+    {
+      "name": "ND",
+      "row": 59,
+      "status": "skipped",
+      "reason": "ui"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 60,
+      "name": "Sverchok",
+      "status": "missing",
+      "reason": "sverchok absent or failed to register"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 61,
+      "name": "Animation Nodes",
+      "status": "missing",
+      "reason": "animation_nodes absent or failed to register"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 62,
+      "name": "Molecular Nodes",
+      "status": "skipped",
+      "reason": "dedicated fixture required"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 63,
+      "name": "Archimesh",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.archimesh"
+    },
+    {
+      "name": "Gorani",
+      "row": 64,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 65,
+      "name": "BlenderGIS",
+      "status": "missing",
+      "reason": "BlenderGIS absent or failed to register"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 66,
+      "name": "Bonsai BIM",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.bonsai"
+    },
+    {
+      "name": "IFC Mesh Importer",
+      "row": 67,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 68,
+      "name": "MPFB",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.mpfb"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 69,
+      "name": "CloudRig",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.cloudrig"
+    },
+    {
+      "name": "DEMoCap Tools",
+      "row": 70,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 71,
+      "name": "Generate Tree Plugin",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.generate_tree_plugin"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 72,
+      "name": "Sapling Tree Gen",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.sapling_tree_gen"
+    },
+    {
+      "name": "Ucupaint",
+      "row": 73,
+      "status": "skipped",
+      "reason": "ui"
+    },
+    {
+      "name": "Mio3 UV",
+      "row": 74,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "name": "UVgami Lite",
+      "row": 75,
+      "status": "skipped",
+      "reason": "ui"
+    },
+    {
+      "name": "TexTools",
+      "row": 76,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 77,
+      "name": "Texture Pipeline Studio",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.texture_pipeline_studio"
+    },
+    {
+      "name": "Mat-Baker",
+      "row": 78,
+      "status": "skipped",
+      "reason": "ui"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 79,
+      "name": "Add Camera Rigs",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.add_camera_rigs"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 80,
+      "name": "AutoCam Free",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.autocam"
+    },
+    {
+      "name": "PCamSolver",
+      "row": 81,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 82,
+      "name": "3MF Import/Export",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.ThreeMF_io"
+    },
+    {
+      "name": "EdgeFlow",
+      "row": 83,
+      "status": "skipped",
+      "reason": "ui"
+    },
+    {
+      "name": "Place Helper",
+      "row": 84,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "name": "Brushstroke Tools",
+      "row": 85,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "name": "Node Arrange",
+      "row": 86,
+      "status": "skipped",
+      "reason": "ui"
+    },
+    {
+      "name": "Grid Dimensions",
+      "row": 87,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "name": "DCC MCP Blender",
+      "row": 88,
+      "status": "skipped",
+      "reason": "reference"
+    },
+    {
+      "name": "MifBlender MCP",
+      "row": 89,
+      "status": "skipped",
+      "reason": "reference"
+    },
+    {
+      "name": "BlendRelay MCP",
+      "row": 90,
+      "status": "skipped",
+      "reason": "reference"
+    },
+    {
+      "name": "Blender Production MCP",
+      "row": 91,
+      "status": "skipped",
+      "reason": "reference"
+    },
+    {
+      "name": "Blender Lab MCP (الرسمي)",
+      "row": 92,
+      "status": "skipped",
+      "reason": "reference"
+    },
+    {
+      "name": "MCP for Blender",
+      "row": 93,
+      "status": "skipped",
+      "reason": "reference"
+    },
+    {
+      "name": "Gemini",
+      "row": 94,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "name": "Groq",
+      "row": 95,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "name": "Ollama",
+      "row": 96,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "name": "Meshwire",
+      "row": 97,
+      "status": "skipped",
+      "reason": "reference"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 98,
+      "name": "Modular Tree (MTree)",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.modular_tree"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 99,
+      "name": "mathutils.geometry",
+      "status": "passed",
+      "evidence": "Hit <Vector (0.0000, 0.0000, 0.0000)>, parallel None"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 100,
+      "name": "mathutils.bvhtree",
+      "status": "passed",
+      "evidence": "Hit distance 3.0, outside None"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 101,
+      "name": "mathutils.kdtree",
+      "status": "passed",
+      "evidence": "index=2 distance=0.25"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 102,
+      "name": "mathutils.interpolate",
+      "status": "passed",
+      "evidence": "[0.3999999761581421, 0.40000006556510925, 0.20000000298023224]"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 103,
+      "name": "mathutils.noise",
+      "status": "passed",
+      "evidence": "[-0.2800604999065399, 0.11047130078077316, -0.2800604999065399]"
+    },
+    {
+      "name": "bpy.msgbus",
+      "row": 104,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 105,
+      "name": "bpy.app.handlers",
+      "status": "passed",
+      "evidence": "[9, 14]"
+    },
+    {
+      "name": "bpy.app.timers",
+      "row": 106,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 107,
+      "name": "bpy.props",
+      "status": "passed",
+      "evidence": "[5, 71, 1]"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 108,
+      "name": "bpy.utils",
+      "status": "passed",
+      "evidence": "one callback in ['Scene']"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 109,
+      "name": "bpy.path",
+      "status": "passed",
+      "evidence": "resolved relative texture path under spaced directory"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 110,
+      "name": "bmesh.utils",
+      "status": "passed",
+      "evidence": "2 edges, x=4.0"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 111,
+      "name": "bpy_extras.object_utils",
+      "status": "passed",
+      "evidence": "ProbeFace linked to scene"
+    },
+    {
+      "name": "bpy_extras.view3d_utils",
+      "row": 112,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "name": "bpy_extras.anim_utils",
+      "row": 113,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 114,
+      "name": "gpu_extras",
+      "status": "passed",
+      "evidence": "496/1024 red pixels"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 115,
+      "name": "imbuf",
+      "status": "passed",
+      "evidence": "(32, 16)"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 116,
+      "name": "freestyle",
+      "status": "passed",
+      "evidence": "CYCLES, red range=0.643"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 117,
+      "name": "idprop",
+      "status": "passed",
+      "evidence": "{'level': 3, 'values': [1, 2]}"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 118,
+      "name": "Drivers",
+      "status": "passed",
+      "evidence": "Source X 1 and 4 -> Z rotation 0.5 and 2 radians"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 119,
+      "name": "Constraints",
+      "status": "passed",
+      "evidence": "World X capped at 2, free below cap"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 120,
+      "name": "Dependency Graph",
+      "status": "passed",
+      "evidence": "8 -> 26 vertices"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 121,
+      "name": "Modifiers",
+      "status": "passed",
+      "evidence": "6 -> 18 polygons"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 122,
+      "name": "Actions (Slotted Actions)",
+      "status": "passed",
+      "evidence": "Two keys on one location Z slot, both endpoints checked"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 123,
+      "name": "Asset Libraries",
+      "status": "passed",
+      "evidence": "asset found by name in saved library"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 124,
+      "name": "Video Sequencer",
+      "status": "passed",
+      "evidence": "VSE audio strip=24 frames"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 125,
+      "name": "Grease Pencil",
+      "status": "passed",
+      "evidence": "12 points"
+    },
+    {
+      "name": "Geometry Nodes Physics",
+      "row": 126,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "name": "Node Wrangler",
+      "row": 127,
+      "status": "skipped",
+      "reason": "ui"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 128,
+      "name": "Node To Python",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.node_to_python"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 129,
+      "name": "Surface Psycho",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.surfacepsycho"
+    },
+    {
+      "name": "Modern Primitive",
+      "row": 130,
+      "status": "skipped",
+      "reason": "ui"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 131,
+      "name": "Extra Mesh Objects",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.extra_mesh_objects"
+    },
+    {
+      "name": "Extra Curve Objects",
+      "row": 132,
+      "status": "skipped",
+      "reason": "ui"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 133,
+      "name": "LoopTools",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.looptools"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 134,
+      "name": "Curve Tools",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.curve_tools"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 135,
+      "name": "PDT (Precision Drawing Tools)",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.precision_drawing_tools_pdt"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 136,
+      "name": "Edit Mesh Tools",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.edit_mesh_tools"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 137,
+      "name": "BoltFactory",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.boltfactory"
+    },
+    {
+      "name": "MeasureIt",
+      "row": 138,
+      "status": "skipped",
+      "reason": "ui"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 139,
+      "name": "Tissue",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.tissue"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 140,
+      "name": "3D Print Toolbox",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.print3d_toolbox"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 141,
+      "name": "Cell Fracture",
+      "status": "missing",
+      "reason": "bl_ext.blender_org.cell_fracture"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 142,
+      "name": "SymPy",
+      "status": "passed",
+      "evidence": "derivative 3x² evaluated at 2"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 143,
+      "name": "pyclipper",
+      "status": "passed",
+      "evidence": "5x5 expanded by 1, area 49.0"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 144,
+      "name": "mapbox-earcut",
+      "status": "passed",
+      "evidence": "8 triangles, area 22.000 after subtracting courtyard"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 145,
+      "name": "manifold3d",
+      "status": "passed",
+      "evidence": "cut volume 6.0, triangles 32"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 146,
+      "name": "libigl",
+      "status": "passed",
+      "evidence": "sum of corner deficits 12.56637"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 147,
+      "name": "PyMeshLab",
+      "status": "passed",
+      "evidence": "decimated 320 to 120"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 148,
+      "name": "PyVista",
+      "status": "passed",
+      "evidence": "sphere cells=1680"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 149,
+      "name": "VTK",
+      "status": "passed",
+      "evidence": "points=50"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 150,
+      "name": "TetGen",
+      "status": "passed",
+      "evidence": "tetrahedra=96"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 151,
+      "name": "ezdxf",
+      "status": "passed",
+      "evidence": "DXF L shape roundtrip"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 152,
+      "name": "scikit-image",
+      "status": "passed",
+      "evidence": "Surface bounds verified, 764 triangles"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 153,
+      "name": "Rtree",
+      "status": "passed",
+      "evidence": "one hit and one miss"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 154,
+      "name": "meshio",
+      "status": "passed",
+      "evidence": "VTU triangle roundtrip"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 155,
+      "name": "OCP (OpenCascade)",
+      "status": "passed",
+      "evidence": "Box minus sphere volume 7.4764"
+    },
+    {
+      "row": 156,
+      "name": "bpy (من PyPI)",
+      "python": "3.12.14",
+      "system": "Linux",
+      "status": "skipped",
+      "reason": "No package metadata was found for bpy"
+    },
+    {
+      "name": "fake-bpy-module-5.2",
+      "row": 157,
+      "status": "skipped",
+      "reason": "hold"
+    },
+    {
+      "name": "Blender Studio MCP",
+      "row": 158,
+      "status": "skipped",
+      "reason": "reference"
+    },
+    {
+      "name": "blender-ai-mcp",
+      "row": 159,
+      "status": "skipped",
+      "reason": "reference"
+    },
+    {
+      "name": "blender_mcp (ceeyang)",
+      "row": 160,
+      "status": "skipped",
+      "reason": "reference"
+    },
+    {
+      "name": "Blender MCP (harveyxiacn)",
+      "row": 161,
+      "status": "skipped",
+      "reason": "reference"
+    },
+    {
+      "name": "blendmcp",
+      "row": 162,
+      "status": "skipped",
+      "reason": "reference"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 201,
+      "name": "Rigacar",
+      "status": "passed",
+      "evidence": "car rig 5 -> 55 bones (baking not tested)"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 202,
+      "name": "Building Tools",
+      "status": "passed",
+      "evidence": "floor area in Blender units: 16.000"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 203,
+      "name": "GeoNodes",
+      "status": "skipped",
+      "reason": "dedicated fixture required"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 204,
+      "name": "Camera Shakify",
+      "status": "passed",
+      "evidence": "active camera received a shake and varied over three samples"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 205,
+      "name": "BuildingNodes",
+      "status": "skipped",
+      "reason": "dedicated fixture required"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 206,
+      "name": "Mountain Road Creator",
+      "status": "skipped",
+      "reason": "dedicated fixture required"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 207,
+      "name": "BlenderProc",
+      "status": "skipped",
+      "reason": "dedicated fixture required"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 208,
+      "name": "svgpathtools",
+      "status": "passed",
+      "evidence": "Half circle, measured length 3.14103 m"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 209,
+      "name": "OpenTimelineIO",
+      "status": "passed",
+      "evidence": "OTIO round trip 72 frames with second marker at frame 49"
+    },
+    {
+      "blender": "5.2.6 LTS",
+      "python": "3.13.13",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "row": 210,
+      "name": "LeoMoon LightStudio",
+      "status": "passed",
+      "evidence": "new panel, material and intensity=3.5"
+    }
+  ]
+}

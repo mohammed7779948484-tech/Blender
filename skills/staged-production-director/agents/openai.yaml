@@ -1,0 +1,4 @@
+interface:
+  display_name: "مدير الإنتاج السينمائي"
+  short_description: "إخراج مشاهد Blender واختيار التقنيات ومراجعة التنفيذ المتدرج"
+  default_prompt: "استخدم $staged-production-director لإخراج لقطتي في Blender، واختر التقنية المناسبة في كل خطوة وافحص نتيجتها قبل التكليف التالي."

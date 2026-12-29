@@ -1,0 +1,4 @@
+interface:
+  display_name: مراجعة الواقعية
+  short_description: مراجعة الواقعية للأعمال السينمائية وفحص النتيجة في Blender
+  default_prompt: استخدم $realistic-style من أجل مراجعة الواقعية، وتحقق من النتيجة على نسخة العمل.

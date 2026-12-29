@@ -1,0 +1,10 @@
+[
+  {"op":"skyline"},
+  {"op":"platform"},
+  {"op":"coach","args":{"location":[0,3,0]}},
+  {"op":"travel","args":{"distance":-3,"frames":72}},
+  {"op":"plant","args":{"location":[-4.1,-1.7,0.96]}},
+  {"op":"plant","args":{"location":[4.17,3.8,0.96]}},
+  {"op":"daylight"},
+  {"op":"camera","args":{"location":[4.1,-11,4.35],"target":[0,5,2.25],"end":[5.02,-7.6,2.38],"end_target":[0,2.45,2.42],"lens":39}}
+]

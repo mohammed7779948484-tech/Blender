@@ -1,0 +1,6 @@
+[
+  {"op":"street","args":{"blocks":3}},
+  {"op":"plant","args":{"location":[5,1,0.16]}},
+  {"op":"daylight"},
+  {"op":"camera","args":{"location":[-2,-10,11],"target":[0,4,2],"end":[2,1,1.65],"end_target":[1,16,2.2],"lens":28}}
+]

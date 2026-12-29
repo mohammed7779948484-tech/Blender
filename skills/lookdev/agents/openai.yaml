@@ -1,0 +1,4 @@
+interface:
+  display_name: تطوير مظهر الخامات
+  short_description: تطوير مظهر الخامات للأعمال السينمائية وفحص النتيجة في Blender
+  default_prompt: استخدم $lookdev من أجل تطوير مظهر الخامات، وتحقق من النتيجة على نسخة العمل.

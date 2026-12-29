@@ -1,0 +1,4 @@
+interface:
+  display_name: تجميع المشهد
+  short_description: تجميع المشهد للأعمال السينمائية وفحص النتيجة في Blender
+  default_prompt: استخدم $scene-assembly من أجل تجميع المشهد، وتحقق من النتيجة على نسخة العمل.

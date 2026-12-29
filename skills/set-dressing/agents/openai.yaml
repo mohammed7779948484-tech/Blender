@@ -1,0 +1,4 @@
+interface:
+  display_name: توزيع الدعائم
+  short_description: توزيع الدعائم للأعمال السينمائية وفحص النتيجة في Blender
+  default_prompt: استخدم $set-dressing من أجل توزيع الدعائم، وتحقق من النتيجة على نسخة العمل.

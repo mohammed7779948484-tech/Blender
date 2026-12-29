@@ -1,0 +1,4 @@
+interface:
+  display_name: تصميم الغطاء النباتي
+  short_description: تصميم الغطاء النباتي للأعمال السينمائية وفحص النتيجة في Blender
+  default_prompt: استخدم $vegetation-artist من أجل تصميم الغطاء النباتي، وتحقق من النتيجة على نسخة العمل.

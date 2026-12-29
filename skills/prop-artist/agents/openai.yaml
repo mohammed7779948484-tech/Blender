@@ -1,0 +1,4 @@
+interface:
+  display_name: تصميم الدعائم
+  short_description: تصميم الدعائم للأعمال السينمائية وفحص النتيجة في Blender
+  default_prompt: استخدم $prop-artist من أجل تصميم الدعائم، وتحقق من النتيجة على نسخة العمل.

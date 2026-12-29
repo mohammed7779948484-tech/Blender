@@ -1,0 +1,4 @@
+interface:
+  display_name: التحكم في Blender
+  short_description: التحكم في Blender للأعمال السينمائية وفحص النتيجة في Blender
+  default_prompt: استخدم $studio-mcp من أجل التحكم في Blender، وتحقق من النتيجة على نسخة العمل.

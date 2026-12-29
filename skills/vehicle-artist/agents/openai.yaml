@@ -1,0 +1,4 @@
+interface:
+  display_name: تصميم المركبات
+  short_description: تصميم المركبات للأعمال السينمائية وفحص النتيجة في Blender
+  default_prompt: استخدم $vehicle-artist من أجل تصميم المركبات، وتحقق من النتيجة على نسخة العمل.

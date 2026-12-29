@@ -1,0 +1,4 @@
+interface:
+  display_name: إعداد الاستوديو
+  short_description: إعداد الاستوديو للأعمال السينمائية وفحص النتيجة في Blender
+  default_prompt: استخدم $studio-setup من أجل إعداد الاستوديو، وتحقق من النتيجة على نسخة العمل.

@@ -1,0 +1,4 @@
+interface:
+  display_name: لغة الكاميرا
+  short_description: لغة الكاميرا للأعمال السينمائية وفحص النتيجة في Blender
+  default_prompt: استخدم $camera-cinematography من أجل لغة الكاميرا، وتحقق من النتيجة على نسخة العمل.

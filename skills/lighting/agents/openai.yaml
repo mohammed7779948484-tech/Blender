@@ -1,0 +1,4 @@
+interface:
+  display_name: الإضاءة الدرامية
+  short_description: الإضاءة الدرامية للأعمال السينمائية وفحص النتيجة في Blender
+  default_prompt: استخدم $lighting من أجل الإضاءة الدرامية، وتحقق من النتيجة على نسخة العمل.

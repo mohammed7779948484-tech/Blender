@@ -1,0 +1,203 @@
+[
+  {
+    "name": "Rigacar",
+    "row": 201,
+    "domain": "إضافات أخرى",
+    "module": "rigacar",
+    "kind": "مرشح للفحص",
+    "description": "هيكل سيارة وتدوير العجلات",
+    "call": "bpy.ops.pose.car_animation_rig_generate()",
+    "requires": "تحقق من النسخة والترخيص والتبعيات على الجهاز قبل التفعيل",
+    "check": "أثبت توليد الهيكل ومحاور العجلات مع حفظ موضع الجسم",
+    "fallback": "دوران بالمسافة",
+    "route": "candidate",
+    "recorded_status": "SOURCE_REVIEW",
+    "link": "https://github.com/webbertakken/rigacar",
+    "install": {
+      "commit": "cbca442c7685ec373ec836d7746fea4a9d421e1c",
+      "from": "GitHub",
+      "sha256": "605fc34abaac1fe2f60e8b5026fac28852a6a824c60606cdcde8f38973820c58",
+      "url": "https://codeload.github.com/webbertakken/rigacar/zip/cbca442c7685ec373ec836d7746fea4a9d421e1c"
+    }
+  },
+  {
+    "name": "Building Tools",
+    "row": 202,
+    "domain": "إضافات أخرى",
+    "module": "building_tools",
+    "kind": "مرشح للفحص",
+    "description": "مخططات وأبواب معمارية",
+    "call": "bpy.ops.btools.add_floorplan()",
+    "requires": "تحقق من النسخة والترخيص والتبعيات على الجهاز قبل التفعيل",
+    "check": "تحقق من مساحة المخطط وتحديد وجه قبل الباب",
+    "fallback": "Archimesh",
+    "route": "candidate",
+    "recorded_status": "SOURCE_REVIEW",
+    "link": "https://github.com/ranjian0/building_tools",
+    "install": {
+      "commit": "0216534645b15b3f8aac0bd1d7e6674e2972b9b3",
+      "from": "GitHub",
+      "sha256": "630f6c14d448fabd38f0f76a7f0542351e8e3f3db4e496fb5f84e75e6767244f",
+      "url": "https://codeload.github.com/ranjian0/building_tools/zip/0216534645b15b3f8aac0bd1d7e6674e2972b9b3"
+    }
+  },
+  {
+    "name": "GeoNodes",
+    "row": 203,
+    "domain": "إضافات أخرى",
+    "module": "geonodes",
+    "kind": "مرشح للفحص",
+    "description": "عقد مختصرة عبر Python",
+    "call": "import geonodes",
+    "requires": "تحقق من النسخة والترخيص والتبعيات على الجهاز قبل التفعيل",
+    "check": "طابق حزمة API مع نسخة Blender ثم قيّم شبكة مولدة",
+    "fallback": "gn_builder",
+    "route": "candidate",
+    "recorded_status": "SOURCE_REVIEW",
+    "link": "https://github.com/al1brn/geonodes",
+    "install": {
+      "commit": "8d5ef64f7da3b0aeb12ea4e1e2d5633b5999fc94",
+      "from": "GitHub"
+    }
+  },
+  {
+    "name": "Camera Shakify",
+    "row": 204,
+    "domain": "إضافات أخرى",
+    "module": "bl_ext.user_default.camera_shakify",
+    "kind": "مرشح للفحص",
+    "description": "اهتزاز يدوي مسجل للكاميرا",
+    "call": "bpy.ops.object.camera_shake_add()",
+    "requires": "تحقق من النسخة والترخيص والتبعيات على الجهاز قبل التفعيل",
+    "check": "كاميرا نشطة. تحقق من ظهور متحكم ومن تغير الحركة",
+    "fallback": "bl_camera_shake",
+    "route": "candidate",
+    "recorded_status": "SOURCE_REVIEW",
+    "link": "https://github.com/DeccyBee/camera_shakify",
+    "install": {
+      "commit": "a5d06e77aa86094faac7c21d2e9f3eeebd07f029",
+      "from": "GitHub",
+      "sha256": "8e3f1cb16f9e04bd646d6dd821a7e022d15112c70784cb5fc6668667ec89905b",
+      "url": "https://codeload.github.com/DeccyBee/camera_shakify/zip/a5d06e77aa86094faac7c21d2e9f3eeebd07f029"
+    }
+  },
+  {
+    "name": "BuildingNodes",
+    "row": 205,
+    "domain": "إضافات أخرى",
+    "module": "building_nodes",
+    "kind": "مرشح للفحص",
+    "description": "شبكات تصميم واجهات",
+    "call": "bpy.data.node_groups.new('Facade', 'bn_BuildingStyleTree')",
+    "requires": "تحقق من النسخة والترخيص والتبعيات على الجهاز قبل التفعيل",
+    "check": "افحص مبنى مولدًا بالقياس",
+    "fallback": "Geometry Nodes",
+    "route": "candidate",
+    "recorded_status": "SOURCE_REVIEW",
+    "link": "https://github.com/Durman/BuildingNodes",
+    "install": {
+      "commit": "30d54052261de75d07b92e3381a777ce6afbe0b6",
+      "from": "GitHub"
+    }
+  },
+  {
+    "name": "Mountain Road Creator",
+    "row": 206,
+    "domain": "إضافات أخرى",
+    "module": "mountain_road",
+    "kind": "مرشح للفحص",
+    "description": "طرق وجسور",
+    "call": "bpy.ops.road.create_mountain_road()",
+    "requires": "تحقق من النسخة والترخيص والتبعيات على الجهاز قبل التفعيل",
+    "check": "في نسخة اختبار فقط، تراجع مجموعات العقد المتشاركة",
+    "fallback": "bl_build_road",
+    "route": "candidate",
+    "recorded_status": "SOURCE_REVIEW",
+    "link": "https://github.com/OS0DEVELOPER/road-creator-addon-free-blender",
+    "install": {
+      "commit": "579094db437c8b43b0da49ced799a815c3623b9a",
+      "from": "GitHub"
+    }
+  },
+  {
+    "name": "BlenderProc",
+    "row": 207,
+    "domain": "إضافات أخرى",
+    "module": "blenderproc",
+    "kind": "مرشح للفحص",
+    "description": "تشغيل آلي منفصل للتصيير",
+    "call": "blenderproc run scene.py",
+    "requires": "تحقق من النسخة والترخيص والتبعيات على الجهاز قبل التفعيل",
+    "check": "تحقق من إصدار Blender الخاص بالأداة ومخرجات المستشعر",
+    "fallback": "render_batch",
+    "route": "candidate",
+    "recorded_status": "SOURCE_REVIEW",
+    "link": "https://github.com/DLR-RM/BlenderProc",
+    "install": {
+      "commit": "76bd8b82ee19489843578ff045298642197bf883",
+      "from": "GitHub"
+    }
+  },
+  {
+    "name": "svgpathtools",
+    "row": 208,
+    "domain": "إضافات أخرى",
+    "module": "svgpathtools",
+    "kind": "مرشح للفحص",
+    "description": "قراءة منحنيات شعارات SVG",
+    "call": "svgpathtools.parse_path(data)",
+    "requires": "تحقق من النسخة والترخيص والتبعيات على الجهاز قبل التفعيل",
+    "check": "طول نصف دائرة يساوي π تقريبًا",
+    "fallback": "import_curve.svg",
+    "route": "candidate",
+    "recorded_status": "SOURCE_REVIEW",
+    "link": "https://github.com/mathandy/svgpathtools",
+    "install": {
+      "commit": "15b500ef3dc23336b114f40fb18d957483d3968f",
+      "from": "PyPI",
+      "package": "svgpathtools"
+    }
+  },
+  {
+    "name": "OpenTimelineIO",
+    "row": 209,
+    "domain": "إضافات أخرى",
+    "module": "opentimelineio",
+    "kind": "مرشح للفحص",
+    "description": "نقل توقيت اللقطات",
+    "call": "opentimelineio.adapters.read_from_file(path)",
+    "requires": "تحقق من النسخة والترخيص والتبعيات على الجهاز قبل التفعيل",
+    "check": "مجموع 72 إطارًا وبدء اللقطة الثانية عند 49",
+    "fallback": "VSE",
+    "route": "candidate",
+    "recorded_status": "SOURCE_REVIEW",
+    "link": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+    "install": {
+      "commit": "8d601ce3c8591942306ffb65d46acddec9c6fb7b",
+      "from": "PyPI",
+      "package": "opentimelineio"
+    }
+  },
+  {
+    "name": "LeoMoon LightStudio",
+    "row": 210,
+    "domain": "إضافات أخرى",
+    "module": "bl_ext.user_default.leomoon_lightstudio",
+    "kind": "مرشح للفحص",
+    "description": "بناء استوديو وإضاءة منتجات",
+    "call": "bpy.ops.scene.create_leomoon_light_studio()",
+    "requires": "تحقق من النسخة والترخيص والتبعيات على الجهاز قبل التفعيل",
+    "check": "اختبر ضوءًا وأثره بعد إنشاء الاستوديو داخل VIEW_3D",
+    "fallback": "turntable",
+    "route": "candidate",
+    "recorded_status": "SOURCE_REVIEW",
+    "link": "https://github.com/leomoon-studios/leomoon-lightstudio",
+    "install": {
+      "commit": "fe279acb544f297ac2c14cbd900db00f45091db7",
+      "from": "GitHub",
+      "url": "https://github.com/leomoon-studios/leomoon-lightstudio/releases/download/v3.2.1/leomoon-lightstudio-3.2.1_blender-5.1.0.zip",
+      "sha256": "c90ff824c6daceb2c4d31662a575014f82a08f0a9504297395a776ad227235a3",
+      "version": "3.2.1"
+    }
+  }
+]
