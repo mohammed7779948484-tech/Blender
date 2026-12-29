@@ -1,0 +1,35 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Blender backups, local renders and scratch projects
+*.blend[0-9]*
+*.blend@
+*.blend~
+blendcache_*/
+/projects/
+/renders/
+/reports/
+/dist/
+/tmp/
+*.log
+
+# Machine-specific settings and credentials
+.env
+.env.*
+!.env.example
+.mcp.json
+private-token
+session-*.lock
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
