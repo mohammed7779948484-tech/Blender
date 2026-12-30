@@ -16,7 +16,9 @@ description: "إعداد أو تحديث أو إزالة منظومة Blender AI
 .\scripts\Install.ps1 -Agent Both -DryRun
 .\scripts\Install.ps1 -Agent Both
 .\scripts\Verify.ps1 -Agent Both
-py -3 scripts/project.py Orbit --agent-notes
+py -3 scripts/project.py Orbit
 ~~~
+
+يطبع أمر الإنشاء مسار المشروع. افتح هذا المجلد في العميل ليقرأ قواعد الإنتاج. يُنشئ الأمر `AGENTS.md` و`CLAUDE.md` من [قالب المشروع](assets/project-instructions.md) افتراضيًا، ويحتفظ بأي تعليمات موجودة. استخدم `--no-agent-notes` لتخطي إنشائهما. عند إعطاء مسار مشروع قائم التزم بتنظيمه، ولا تنفّذ التهيئة لتعديل ملف Blender منفرد دون حاجة.
 
 يستخدم التثبيت روابط مجلدات لكل مستخدم إلى هذه النسخة. تراجع عن الروابط فقط باستعمال Uninstall.ps1 مع SkipMcp. راجع [الضمانات والحدود](references/start-ar.md) قبل إزالة خادم مسجّل أو تحديثه. راجع [مصادر الإصدار](references/sources.md) عند تحديث التخصصات.

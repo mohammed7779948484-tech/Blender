@@ -5,7 +5,7 @@ from pathlib import Path
 from manage import STATE, SKILLS
 
 
-def create(root, agent_notes=False):
+def create(root, agent_notes=True):
     root = root.resolve()
     for folder in (
         "references",
@@ -74,8 +74,9 @@ if __name__ == "__main__":
     )
     p.add_argument(
         "--agent-notes",
-        action="store_true",
-        help="Add AGENTS.md and CLAUDE.md if missing",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Create missing AGENTS.md and CLAUDE.md by default. Existing files are preserved.",
     )
     a = p.parse_args()
     if not a.project.is_absolute() and (".." in a.project.parts or not a.project.name):

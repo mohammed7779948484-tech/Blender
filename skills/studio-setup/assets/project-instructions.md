@@ -1,7 +1,27 @@
-# Blender production workspace
+# قواعد مشروع إنتاج Blender
 
-For Blender work, use staged-production-director. Read studio.json and briefs/continuity.json, inspect the source and preserve the last accepted version. Use studio-mcp for the active Blender session, or blender-core on a saved copy. Search studio-toolkit for a verified capability before writing custom code. Load only the artistic and technical specialties needed for the current decision.
+هذا مجلد العمل للّقطة أو المشهد. اجعل ملفات المشروع هنا، وأبقِ مكتبة المهارات المشتركة وأمثلتها سليمة. إذا طلب المستخدم تطوير المنظومة نفسها، انتقل إلى مستودع Blender AI Studio واقرأ قواعد جذره.
 
-Keep scripts under src by responsibility. Record the current task, unchanged constraints, evidence and next decision in briefs. Work on one measurable change at a time. If delegation is requested, give the executor only the current brief, then inspect its result before writing the next brief. Never run disposable probes in the working scene. Keep one writer per Blender session. Put previews and reports in this project. Reopen deliverables and describe remaining limits in the user's language.
+## ابدأ من هنا
 
-For saved revisions, the director can optionally record observed review decisions with scripts/review.py in the existing continuity file. Check dependencies before reusing a result. For an unfamiliar Blender symbol, use studio-toolkit/scripts/api.py and verify the effect on a working copy. Keep the project's existing structure and choose the next task from the actual review.
+1. افتح مهارة `staged-production-director` ثم `references/routing.md` داخلها. تجد المهارات عادةً في `~/.agents/skills/` لدى Codex أو `~/.claude/skills/` لدى Claude Code. إذا اختلف موقع التثبيت، استخدم المسار الذي يعرضه العميل أو مجلد `skills/` في حزمة الاستوديو. اقرأ `SKILL.md` للتخصصات التي تحتاجها الآن فقط.
+2. اقرأ `studio.json` و`briefs/continuity.json` و`briefs/shot.md` و`briefs/review-log.md`. تحقّق من الملف والإطار والقيود المعتمدة قبل تعديل مشهد قائم. احمِ الأصل واعمل على نسخة. حدّد ما سيُرى وما الذي ستفحصه. عند طلب خطة أو شرح فقط لا تبدأ التنفيذ.
+3. عند الحاجة للإعداد استخدم `studio-setup`. ابحث في `studio-toolkit` عن دالة أو إضافة قبل كتابة كود جديد، واستعلم عن التواقيع عبر `scripts/api.py` داخلها. تحقّق من الأثر في نسخة اختبار. استخدم `studio-mcp` لجلسة متصلة بعد فحص الاتصال، أو `blender-core` لملف محفوظ. احفظ تغييرات الجلسة في نسخة قبل تشغيل عملية خلفية.
+
+## أين تبني؟
+
+| المكان | المحتوى |
+|---|---|
+| `briefs/` و`references/` | التكليف والقيود والمراجع وسجل القرارات |
+| `assets/models/` و`assets/materials/` و`assets/lighting/` | الأصول ومصادرها وحقوق استخدامها |
+| `src/` | وحدات بحسب المسؤولية مثل `props/` و`shading/` و`lighting/` و`camera/` و`validation/` |
+| `scene/` و`shots/` | نسخ مشهد محفوظة وملفات اللقطات بأسماء وظيفية وإصدارات واضحة |
+| `cache/` و`previews/` و`reports/` | بيانات المحاكاة والمعاينات وأدلة الفحص |
+| `renders/` و`delivery/` | التصيير والملفات الجاهزة للتسليم |
+
+## كيف تنتقل إلى المهمة التالية؟
+
+- اختر تغييرًا واحدًا قابلًا للقياس وحدّد ما يجب أن يبقى ثابتًا. عند التفويض المصرح به أعطِ المنفذ المهمة الحالية ومدخلاتها ومعيار القبول فقط. استخدم كاتبًا واحدًا لكل مشهد. افصل الوحدات الوظيفية وتجنّب تجميع المشروع في سكربت واحد.
+- افتح المعاينة وقارنها بالمصدر والمرجع. اختبر الحركة والاحتكاك والحجب والتوقيت عند وجود تحريك. سجّل ما شاهدته وقرار القبول أو التصحيح في `briefs/review-log.md`. افصل قرار المدير عن موافقة المستخدم.
+- حدّث `briefs/continuity.json` في الحقول `approved` و`locked` و`proof` و`next_task` مع الحفاظ على بقية الحقول. يمكنك استخدام `scripts/review.py` داخل مهارة المدير لتتبّع تغيّر الملفات والتبعيات. أعد فحص ما تأثّر ثم اختر المهمة التالية.
+- عند التسليم أعد فتح الملف الناتج وتحقّق من الأصول والإعدادات المطلوبة. أبلغ المستخدم بمسار التسليم وما جرى فحصه وأي حدود متبقية.

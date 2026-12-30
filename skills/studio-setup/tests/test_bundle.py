@@ -49,13 +49,75 @@ class Bundle(unittest.TestCase):
             ast.parse(p.read_text("utf-8-sig"), filename=str(p))
         for p in ROOT.rglob("*.json"):
             json.loads(p.read_text("utf-8-sig"))
-        for p in ROOT.rglob("*.md"):
+        guides = [
+            ROOT.parent / name for name in ("README.md", "AGENTS.md", "CLAUDE.md")
+        ]
+        for p in [*guides, *ROOT.rglob("*.md")]:
             for dest in re.findall(r"\]\(([^ )#]+)", p.read_text("utf-8")):
                 if ":" not in dest:
                     self.assertTrue((p.parent / dest).exists(), (p, dest))
 
+    def test_repository_entrypoints(self):
+        repo = ROOT.parent
+        agents = (repo / "AGENTS.md").read_text("utf-8")
+        claude = (repo / "CLAUDE.md").read_text("utf-8")
+        readme = (repo / "README.md").read_text("utf-8")
+        self.assertIn("@AGENTS.md", claude.splitlines())
+        self.assertIn("](AGENTS.md)", readme)
+        self.assertIn("](CLAUDE.md)", readme)
+        manifest = json.loads(
+            (ROOT / "studio-setup/references/distribution.json").read_text("utf-8")
+        )
+        self.assertIn("v" + manifest["version"], readme)
+        for skill in (
+            "studio-setup",
+            "studio-toolkit",
+            "studio-mcp",
+            "staged-production-director",
+            "blender-core",
+        ):
+            self.assertIn(f"skills/{skill}/SKILL.md", agents)
+            self.assertIn(skill, manifest["skills"])
+        self.assertIn("skills/staged-production-director/references/routing.md", agents)
+
+    def test_default_project_rules(self):
+        template = (ROOT / "studio-setup/assets/project-instructions.md").read_bytes()
+        self.assertIn(b"staged-production-director", template)
+        self.assertIn(b"briefs/continuity.json", template)
+        self.assertNotEqual(template, (ROOT.parent / "AGENTS.md").read_bytes())
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "منتج تجريبي"
+            self.call(SCRIPTS / "project.py", root)
+            for name in ("AGENTS.md", "CLAUDE.md"):
+                self.assertEqual((root / name).read_bytes(), template)
+
+    def test_preserve_custom_project_rules(self):
+        for custom, missing in (("AGENTS.md", "CLAUDE.md"), ("CLAUDE.md", "AGENTS.md")):
+            with self.subTest(custom=custom), tempfile.TemporaryDirectory() as d:
+                root = Path(d) / "Existing project"
+                self.call(SCRIPTS / "project.py", root, "--no-agent-notes")
+                self.assertFalse((root / custom).exists())
+                self.assertFalse((root / missing).exists())
+                (root / custom).write_bytes(b"Project-specific instructions")
+                self.call(SCRIPTS / "project.py", root)
+                self.assertEqual(
+                    (root / custom).read_bytes(), b"Project-specific instructions"
+                )
+                self.assertIn(
+                    "staged-production-director", (root / missing).read_text("utf-8")
+                )
+                (root / missing).write_bytes(b"Another custom instruction")
+                self.call(SCRIPTS / "project.py", root, "--agent-notes")
+                self.assertEqual(
+                    (root / missing).read_bytes(), b"Another custom instruction"
+                )
+                self.assertEqual(
+                    (root / custom).read_bytes(), b"Project-specific instructions"
+                )
+
     def test_catalogue(self):
         entries = rows()
+        self.assertTrue(json.loads(self.call(TOOLKIT / "scripts/search.py", "أشجار")))
         self.assertEqual(len({r["row"] for r in entries}), 171)
         self.assertEqual(len({r["name"].casefold() for r in entries}), 171)
         self.assertEqual(

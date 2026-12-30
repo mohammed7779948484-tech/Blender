@@ -12,7 +12,7 @@ description: "اختيار مكتبات وإضافات Blender القابلة ل
 عند الحاجة إلى أمر أو معامل من Python استخدم [البحث المحلي في API](references/api.md) عبر `py -3 -B scripts/api.py --search "مصباح"` ثم استعلم عن الرمز المطلوب. تحقّق من توافقه مع البيئة الفعلية قبل الاعتماد عليه.
 
 ~~~powershell
-py -3 scripts/search.py شجرة
+py -3 scripts/search.py أشجار
 py -3 scripts/search.py 210 --details
 py -3 scripts/discover.py --out inventory.json
 py -3 scripts/verify.py --out native.json --strict
