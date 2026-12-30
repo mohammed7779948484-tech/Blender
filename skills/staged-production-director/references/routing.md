@@ -4,7 +4,7 @@
 
 | Decision | Skills to consult | Evidence to request |
 |---|---|---|
-| Brief and capabilities | studio-setup, blender-core, studio-mcp, studio-toolkit | Protected source, units, version, tested live or file route, available operations |
+| Brief and capabilities | studio-setup, blender-core, studio-mcp, studio-toolkit, studio-projects | Protected source, units, version, tested live or file route, available operations |
 | Art direction | realistic-style, environment-artist | Reference with scale cues, palette, value hierarchy and protected features |
 | Story and reading time | camera-cinematography, blender-video-editing | Timed boards showing when each idea becomes clear |
 | Layout | archviz, scene-assembly, blender-scene-setup, blender-environment-kits | Dimensions, depth layers, clear paths and sightlines |
@@ -17,6 +17,10 @@
 | Finishing and review | blender-compositing, blender-asset-qa, blender-rendering | Controlled comparison, independent file check and measured frame cost |
 | Delivery | blender-export-pipelines, blender-pipeline-automation, blender-video-editing | Reopened package, reimported asset or decoded movie |
 | Conditional work | blender-stylized-npr for stylization, blender-game-optimization for engine budgets, blender-gaussian-splats for capture data, blender-addon-development for a recurring gap | Demonstrate a need and verify version support, especially native Gaussian Splats on 5.3 |
+
+## When to involve an upstream project
+
+Use [studio-projects](../../studio-projects/SKILL.md) for a decision that benefits from a specialized implementation. Start with the [task map](../../studio-projects/references/routing.md). The P prefix distinguishes projects from toolkit rows. Check a matching installed tool before acquiring another copy. Read the exact project record for scope, license and fallback, then verify the intended operation. The director keeps responsibility for visual acceptance.
 
 ## From decision to assignment
 

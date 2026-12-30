@@ -1,6 +1,6 @@
-# Blender AI Studio 5.1.4 on Windows
+# Blender AI Studio 6.0.0 on Windows
 
-Use Codex, Claude Code or both on the same computer as Blender. The local bundle includes 43 skills, a tool catalogue and an editable metro example. Install Blender separately. MifBlender setup and optional downloads require network access.
+Use Codex, Claude Code or both on the same computer as Blender. The local bundle includes 44 skills, a tool catalogue and an editable metro example. Install Blender separately. MifBlender setup and optional downloads require network access.
 
 **Choose permissions first.** MifBlender's default setup allows Python execution inside Blender. Disable **Allow run_python** in add-on preferences to restrict live use to specialized commands. For saved-file work only, add `-SkipMcp` to installation and verification.
 
@@ -14,7 +14,7 @@ Keep the previous folder and extract the new archive to a separate permanent loc
 .\skills\studio-setup\scripts\Verify.ps1 -Agent Both -SkipMcp
 ~~~
 
-Check for 43 linked skills per selected client and restart those clients. To return to V4, run the same update from the retained V4 folder. Keep the active target folder in place. The installer uses `studio-v4.json` to track managed links without changing projects. Existing project instructions remain intact. Compare them to the [new template](../assets/project-instructions.md) to adopt changes while keeping local rules.
+Check for 44 linked skills per selected client and restart those clients. To return to V4, run the same update from the retained V4 folder. Keep the active target folder in place. The installer uses `studio-v4.json` to track managed links without changing projects. Existing project instructions remain intact. Compare them to the [new template](../assets/project-instructions.md) to adopt changes while keeping local rules.
 
 ## First installation
 
@@ -68,6 +68,20 @@ Use fresh output paths on subsequent runs. You can also open a copy of `skills/s
 > Use staged-production-director to inspect the current Orbit scene at frame 72. Keep the train shape and lens fixed. Improve only the glass lighting. Search studio-toolkit before writing code and test the lighting operation on a copy. Show two frames at matching exposure, your decision and any remaining differences.
 
 Invoke `$staged-production-director` in Codex or `/staged-production-director` in Claude Code if needed. If discovery fails, inspect the selected client's links, check the target version and restart the session.
+
+## Prepare an upstream project only when needed
+
+Installation links `studio-projects` alongside the other skills. It downloads no project code or GPU packages. Use the [project workflow](../../studio-projects/SKILL.md) for a specific need. The [offline project browser](../../studio-projects/references/projects.html) supports search and filtering. The [evidence table](../../studio-projects/references/evidence.md) distinguishes the reference tests from a local check. The CLI uses the studio's registered Blender or `BLENDER_EXE`.
+
+~~~powershell
+$projects = "skills/studio-projects/scripts/projects.py"
+py -3 -B $projects find "fluid"
+py -3 -B $projects show P063
+py -3 -B $projects doctor
+py -3 -B $projects test P063
+~~~
+
+After reviewing the plan, use `test P063 --apply` to fetch the pinned source if missing and verify a small CPU solve. The test leaves user preferences unchanged. For interactive extensions, close Blender after saving and follow the separate [installation instructions](../../studio-projects/references/windows.md). Test CUDA independently of the CPU and Cycles.
 
 ## Update, remove or recover
 

@@ -24,7 +24,7 @@ class Bundle(unittest.TestCase):
 
     def test_inventory(self):
         names = [p.parent.name for p in ROOT.glob("*/SKILL.md")]
-        self.assertEqual(len(names), 43)
+        self.assertEqual(len(names), 44)
         self.assertEqual(sum(name.startswith("blender-") for name in names), 28)
         for name in names:
             content = (ROOT / name / "SKILL.md").read_text("utf-8")
@@ -34,6 +34,7 @@ class Bundle(unittest.TestCase):
             self.assertTrue((ROOT / name / "agents/openai.yaml").exists())
             if name not in (
                 "studio-toolkit",
+                "studio-projects",
                 "studio-mcp",
                 "studio-setup",
                 "staged-production-director",
@@ -71,6 +72,7 @@ class Bundle(unittest.TestCase):
         self.assertIn("v" + manifest["version"], readme)
         for skill in (
             "studio-setup",
+            "studio-projects",
             "studio-toolkit",
             "studio-mcp",
             "staged-production-director",

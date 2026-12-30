@@ -8,7 +8,7 @@ Find skills under `~/.agents/skills/` for Codex, `~/.claude/skills/` for Claude 
 
 - Read `studio.json`, `briefs/continuity.json`, `briefs/shot.md` and `briefs/review-log.md`. Confirm the accepted scene version, frame, units and constraints. Work on a copy. Match a reference frame before editing an existing scene.
 - State what the viewer should notice, when it should happen and how you will verify it. Use precise English production terminology in internal briefs, source and logs. Preserve requested on-screen text and respond in the user's language.
-- Use `studio-setup` for missing prerequisites. Search `studio-toolkit` and its `scripts/api.py` before writing a custom operation. Test the effect on a disposable copy. Use `studio-mcp` for a verified live session or `blender-core` for a saved file. Save live changes to a new snapshot before background work. Allow one writer per scene.
+- Use `studio-setup` for missing prerequisites. Search `studio-toolkit` and its `scripts/api.py` before writing a custom operation. For specialized work consult `studio-projects`. Search by the current effect, reuse compatible installations, prepare only the chosen project and verify its smallest operation. Keep upstream guides scoped to that operation. Save the project ID, revision, rights, test and fallback in `reports/`. Test the effect on a disposable copy. Use `studio-mcp` for a verified live session or `blender-core` for a saved file. Save live changes to a new snapshot before background work. Allow one writer per scene.
 
 ## Keep production files here
 

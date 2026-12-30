@@ -62,10 +62,10 @@ class Native(unittest.TestCase):
             )
         )
         self.assertEqual(skills, set(manifest["skills"]))
-        self.assertEqual(len(skills), 43)
+        self.assertEqual(len(skills), 44)
         self.assertEqual(
             {name for name in skills if name.startswith("studio-")},
-            {"studio-setup", "studio-toolkit", "studio-mcp"},
+            {"studio-setup", "studio-projects", "studio-toolkit", "studio-mcp"},
         )
         self.record("shot")
         self.command(SETUP, self.job)

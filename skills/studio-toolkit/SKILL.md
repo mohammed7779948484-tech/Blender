@@ -9,6 +9,8 @@ description: "Find, test and use Blender APIs, libraries, extensions, add-ons an
 
 Start with the intended visible change and the required execution context. Search by name, task or row number. Selected Arabic keywords are also supported. Read requirements, acceptance criteria and fallback. Test the smallest suitable operation on a disposable example in the target environment. Consult [operations](references/operations.md) and [installation policy](references/catalogue.md) as needed.
 
+For specialized upstream projects, use [studio-projects](../studio-projects/SKILL.md). Run `py -3 scripts/search.py "fluid" --projects` to search that separate inventory, or `py -3 scripts/search.py P063 --projects --details` for one project. Compare its `toolkit` row when present. Source revisions can differ from installed add-ons.
+
 For Python names or parameters, use [local API lookup](references/api.md). Try `py -3 -B scripts/api.py --search "light source"` and inspect the exact symbol. Confirm compatibility with the actual runtime.
 
 ~~~powershell

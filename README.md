@@ -1,8 +1,8 @@
 # Blender AI Studio
 
-**43 skills for directing, building and reviewing Blender projects with Codex or Claude Code.** Describe the result you want, from a product still to a character performance or an architectural walkthrough. The [Production Director](skills/staged-production-director/SKILL.md) starts each creative task, selects specialists and checks the result before commissioning the next change.
+**44 skills for directing, building and reviewing Blender projects with Codex or Claude Code.** Describe the result you want, from a product still to a character performance or an architectural walkthrough. The [Production Director](skills/staged-production-director/SKILL.md) starts each creative task, selects specialists and checks the result before commissioning the next change.
 
-[Release v5.1.4](https://github.com/mohammed7779948484-tech/Blender/releases/tag/v5.1.4) · [Windows setup](skills/studio-setup/references/start.md) · [Codex rules](AGENTS.md) · [Claude Code rules](CLAUDE.md) · [Sources and licenses](skills/studio-setup/references/sources.md)
+[Release v6.0.0](https://github.com/mohammed7779948484-tech/Blender/releases/tag/v6.0.0) · [Windows setup](skills/studio-setup/references/start.md) · [Codex rules](AGENTS.md) · [Claude Code rules](CLAUDE.md) · [Sources and licenses](skills/studio-setup/references/sources.md)
 
 ![Orbit train arriving at a station](skills/studio-toolkit/examples/Orbit.png)
 
@@ -61,6 +61,7 @@ For a live session, follow [MifBlender setup](skills/studio-mcp/SKILL.md) and th
 | Setup | [studio-setup](skills/studio-setup/SKILL.md) | Windows installation, project templates and [distribution manifest](skills/studio-setup/references/distribution.json) |
 | Live control | [studio-mcp](skills/studio-mcp/SKILL.md) | Connection, permissions and verification |
 | Tools | [studio-toolkit](skills/studio-toolkit/SKILL.md) | 171 catalogue records and [5,804 searchable API records](skills/studio-toolkit/references/api.md) |
+| Upstream projects | [studio-projects](skills/studio-projects/SKILL.md) | [Offline project browser](skills/studio-projects/references/projects.html), [91 project evaluations](skills/studio-projects/references/evidence.md), pinned downloads, scoped guide discovery and local tests |
 | 28 implementation skills | [blender-core](skills/blender-core/SKILL.md) and the other `blender-` skills | Python, modeling, shading, rigging, simulation, rendering and export |
 | 11 artistic specialists | Includes [cinematography](skills/camera-cinematography/SKILL.md), [lighting](skills/lighting/SKILL.md) and [scene assembly](skills/scene-assembly/SKILL.md) | Visual decisions, shot-specific examples and acceptance checks |
 
@@ -71,6 +72,19 @@ py -3 -B skills/studio-toolkit/scripts/search.py tree
 py -3 -B skills/studio-toolkit/scripts/api.py --search "light source"
 py -3 -B skills/studio-toolkit/scripts/api.py --symbol bpy.ops.mesh.primitive_cube_add --parameter size
 ~~~
+
+## Use a specialized project on demand
+
+The director can choose a project for one specific effect. Examples include editable buildings, shader graphs, character motion and liquid simulation. Use the [task map](skills/studio-projects/references/routing.md) to compare approaches. P numbers belong to a separate namespace from toolkit rows. The [Windows guide](skills/studio-projects/references/windows.md) explains release packages, isolated dependency folders, hardware checks and recovery.
+
+~~~powershell
+$projects = "skills/studio-projects/scripts/projects.py"
+py -3 -B $projects find "building"
+py -3 -B $projects show P042
+py -3 -B $projects test P042
+~~~
+
+After reviewing the plan, `test P042 --apply` checks the cached snapshot or retrieves it and builds a three-storey test in a disposable process. The [worked examples](skills/studio-projects/references/examples.md) take an editable building and a liquid surface through file reopening. Third-party projects are fetched individually. The 44-skill installer does not install all 91 projects or change the default MCP server.
 
 ## Production files
 
@@ -101,6 +115,7 @@ git switch -c feature/camera-review origin/main
 ~~~powershell
 py -3 -B skills/studio-setup/tests/test_bundle.py
 py -3 -B skills/studio-setup/tests/test_native.py
+py -3 -B skills/studio-projects/tests/test_projects.py
 git diff --check
 ~~~
 

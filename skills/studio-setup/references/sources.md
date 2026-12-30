@@ -10,3 +10,7 @@
 ## Studio 5.1
 
 The director separates intent from implementation and links [review decisions](../../staged-production-director/references/continuity.md) to project files. The toolkit provides [API lookup and data provenance](../../studio-toolkit/references/api.md). Version 5.1.3 standardized the studio guides in English. Version 5.1.4 restores detailed checks and worked examples from the earlier guides while preserving multilingual lookup and user-authored project instructions.
+
+## Studio 6.0
+
+The [project registry](../../studio-projects/catalog/projects.json) retains the numbering of the supplied 91-project inventory. The [evidence table](../../studio-projects/references/evidence.md) links to the revision tested for each project. Results are new observations. The package includes Studio probes and an index of upstream guide paths. The original source archives, models, unreviewed agent instructions, third-party wheels and release binaries stay outside the distribution. Licenses for code, generated assets, data and paid editions can differ. Read the upstream files for the exact revision and intended use before adoption.

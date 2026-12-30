@@ -28,7 +28,7 @@ Keep these questions alongside the detailed production sequence. Several can be 
 
 ## Choose a technique and a tool
 
-Consult the [routing guide](references/routing.md) for the current decision. Load a visual specialist for judgment and an implementation skill for the operation. For first-time configuration or missing prerequisites use [studio-setup](../studio-setup/SKILL.md). Check [studio-toolkit](../studio-toolkit/SKILL.md) and [blender-core](../blender-core/SKILL.md) before writing custom code. For a live session, verify [studio-mcp](../studio-mcp/SKILL.md). Test availability and actual effects on a disposable copy.
+Consult the [routing guide](references/routing.md) for the current decision. Load a visual specialist for judgment and an implementation skill for the operation. For first-time configuration or missing prerequisites use [studio-setup](../studio-setup/SKILL.md). Check [studio-toolkit](../studio-toolkit/SKILL.md) and [blender-core](../blender-core/SKILL.md) before writing custom code. For a project-specific capability, search [studio-projects](../studio-projects/SKILL.md) by effect. Review its limitations and upstream guidance. Reuse an existing installation or prepare one pinned source on demand. Record the operation tested and its local evidence. For a live session, verify [studio-mcp](../studio-mcp/SKILL.md). Test availability and actual effects on a disposable copy.
 
 Use [production vocabulary](references/production-language.md) and [realism techniques](references/terms.md) to turn adjectives into actions. For example, ask for a broad reflection that reveals the shoulder of a glass bottle without covering the label. Lock camera, floor brightness and exposure. Compare frames at the start, overlap and end of the reflection.
 

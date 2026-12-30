@@ -1,6 +1,6 @@
 """Look up a capability without invoking Blender or assuming it is available."""
 
-import argparse, json
+import argparse, json, subprocess, sys
 from pathlib import Path
 from catalogue import rows, output
 from api_terms import catalogue_terms
@@ -14,7 +14,21 @@ p.add_argument(
 p.add_argument("--report", type=Path, action="append", default=[])
 p.add_argument("--passed", action="store_true")
 p.add_argument("--details", action="store_true")
+p.add_argument(
+    "--projects",
+    action="store_true",
+    help="Search the separate upstream project inventory",
+)
 a = p.parse_args()
+if a.projects:
+    if a.route or a.report or a.passed or (a.details and not a.query):
+        p.error("Project search accepts a query and optional --details for one project")
+    cli = Path(__file__).resolve().parents[2] / "studio-projects/scripts/projects.py"
+    raise SystemExit(
+        subprocess.call(
+            [sys.executable, "-B", str(cli), "show" if a.details else "find", a.query]
+        )
+    )
 if a.passed and not a.report:
     p.error("Supply a local --report before filtering passes")
 status = {}

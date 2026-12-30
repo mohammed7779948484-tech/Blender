@@ -45,7 +45,7 @@ def create(root, agent_notes=True):
         if asset.is_file() and not dest.exists():
             dest.write_bytes(asset.read_bytes())
     for name, payload in [
-        ("studio.json", dict(version=5, units="m", fps=24, seed=42, source=None)),
+        ("studio.json", dict(version=6, units="m", fps=24, seed=42, source=None)),
         (
             "briefs/continuity.json",
             dict(approved=[], locked=[], next_task=None, proof=[]),
