@@ -13,7 +13,7 @@
 |-------|-----|
 | Holes in mesh | Fill with grid fill / sculpt patch |
 | Floating noise | Select by loose parts; delete |
-| Decimation artifacts | Remesh at 0.5mm voxel; shrinkwrap to original |
+| Decimation artifacts | Remesh with a voxel size near the smallest detail to keep, then shrinkwrap to the original. Start at 1/500 of the longest side. Halving the voxel roughly quadruples the faces |
 | Color baked in albedo | Rebake albedo with flat lighting or color correct |
 | Wrong scale | Measure two known points; apply scale |
 | Non-manifold | 3D Print Toolbox or manual edge cleanup |

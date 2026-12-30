@@ -77,10 +77,11 @@ Polycount on high-poly: unlimited for bake source; never exported to game.
 | Fresh concrete | 0.5 gray | 0.85 | 0 |
 | Polished chrome | 0.8 | 0.05 | 1 |
 | Human skin | photographic | 0.4–0.6 | 0 |
-| Clean glass | 0.9 | 0 | 0 (transmission) |
-| Old iron | 0.3 dark | 0.7 | 1 |
+| Clean glass | 1.0 | 0 | 0 (transmission) |
+| Bare iron | 0.56 | 0.5 | 1 |
+| Rust | 0.2–0.3 red-brown | 0.9 | 0 |
 
-Use photographic reference for albedo; never guess saturated colors.
+Values are linear, as in the Principled BSDF socket. Rust is an oxide, so mask it as a dielectric over the metal. Use photographic reference for albedo and avoid guessing saturated colors.
 
 ## Micro-Detail Strategy
 
@@ -112,13 +113,11 @@ Use photographic reference for albedo; never guess saturated colors.
 | Lighting | HDRI + area | Baked + dynamic |
 | Detail | Full geometry | Baked normal |
 
-## MCP Integration
+## Blender operations
 
-1. Import/cleanup scan meshes via MCP
-2. Setup bake high/low pairs via MCP
-3. Assign PBR materials with accurate values via MCP
-4. Query dimensions for scale validation via MCP
-5. Export with full texture set via [blender-export-pipelines](../blender-export-pipelines/SKILL.md)
+- `build_pbr_material --preset` in [blender-pbr-materials](../blender-pbr-materials/SKILL.md) assigns the metals and common dielectrics. Its `--color` option takes sRGB and converts to linear.
+- `bake_maps --low Asset --high Asset_high` transfers the detail. `qa_check --profile render` measures scale and shading faults.
+- Export the finished set through [blender-export-pipelines](../blender-export-pipelines/SKILL.md).
 
 ## Constraints
 

@@ -53,6 +53,12 @@ Reference → Scale blockout → Primary volumes → Secondary forms
 | Standard | 500–2k | Clean forms, shared mats | Midground |
 | Background | 100–500 | Block forms, atlas mats | Far / dense dressing |
 
+## Blender operations
+
+- `apply_stack --objects Bench --preset midpoly --width 0.004` adds a non-destructive bevel and weighted normals.
+- `qa_check --objects Bench --profile game` measures scale, open edges, overlaps and ground contact.
+- `review_shots --objects Bench --out bench.png` renders the inspection views on one sheet.
+
 ## Kitbash Rules
 
 - Name parts `SM_KB_[Category]_[Part]`
@@ -89,6 +95,6 @@ Reference → Scale blockout → Primary volumes → Secondary forms
 
 | Topic | Reference | Load When |
 |-------|-----------|----------|
-| Prop Tiers | `references/prop-tiers.md` | When needed |
-| Kitbash Library | `references/kitbash-library.md` | When needed |
-| Everyday Prop Checklist | `references/everyday-prop-checklist.md` | When needed |
+| Prop Tiers | `references/prop-tiers.md` | Budget, pivot or collision decision |
+| Kitbash Library | `references/kitbash-library.md` | Building or extending a parts library |
+| Everyday Prop Checklist | `references/everyday-prop-checklist.md` | Final check before delivery |

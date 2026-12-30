@@ -21,64 +21,28 @@ Place large objects first. Group a seat, sign and planter around a plausible wai
 
 For implementation, consult [blender-environment-kits](../blender-environment-kits/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
-Story through placement. Controlled clutter. Readable clusters.
+Use after the layout works, for interior and exterior dressing, narrative prop clusters and spaces that feel empty or overfilled.
 
-## When to Use
+## Build a cluster
 
-- Interior/exterior dressing passes
-- Narrative prop clusters
-- Avoiding empty or overstuffed spaces
-- After modular layout is locked
-
-## Workflow
-
-```
-Layout locked → Hero narrative props → Secondary clusters
-  → Background filler → Decals/wear → Lighting check → QA
-```
-
-## Density Rules
+1. Name one story beat, such as a rushed exit or a workbench in use.
+2. Place three to seven props that show it. Examples include an abandoned meal, a tipped chair, an open drawer or a single shoe.
+3. Add one or two wear marks or decals that the action would leave.
+4. Stop. Leave the surrounding surface quiet so the cluster reads.
 
 | Zone | Density |
 |------|---------|
-| Hero interact zone | High intent, low noise |
-| Midground | Supporting story clusters |
-| Background | Sparse; silhouette only |
-| Traversal path | Clearance for player/camera |
+| Hero or interaction zone | High intent, low noise |
+| Midground | Supporting clusters |
+| Background | Sparse silhouettes |
+| Path of the camera or player | Clear, with room for the near clip and motion |
 
-## Cluster Method
+## Blender operations
 
-1. Pick a story beat (meal abandoned, workbench used, escape rushed)
-2. Place 3–7 props that sell the beat
-3. Add 1–2 wear/decal cues
-4. Stop — do not fill every surface
+- Duplicate with linked data so one mesh edit updates every copy. Vary Z rotation fully and scale by 5–10%.
+- Use `scatter` with `--min-distance`, `--seed` and `--mask` for litter, gravel or leaves. Place story props by hand.
+- Run `qa_check --profile render` on the dressed set. Read `floating` and `zfighting` before judging the composition.
 
-## Prop Sources
+Use [prop-artist](../prop-artist/SKILL.md) for unique pieces and modular libraries for filler. For horror or sparse scenes use fewer props with more negative space and coordinate with [horror lighting setups](../lighting/references/horror-lighting-setups.md).
 
-- [prop-artist](../prop-artist/SKILL.md) for unique pieces
-- Kitbash / modular libraries for filler
-- Instance repeats; vary rotation/scale slightly
-
-## Horror / Sparse Styles
-
-- Fewer props, more meaning
-- Negative space intentional
-- Coordinate with [horror lighting setups](../lighting/references/horror-lighting-setups.md)
-
-## Constraints
-
-### MUST DO
-- Dress after greybox navigation works
-- Keep player/camera paths clear
-- Instance repeated meshes
-
-### MUST NOT DO
-- Uniform clutter wallpaper
-- Block doors/windows without story reason
-
-## Reference Guide
-
-| Topic | Reference | Load When |
-|-------|-----------|----------|
-| Story Clusters | `references/story-clusters.md` | When needed |
-| Density Map | `references/density-map.md` | When needed |
+Avoid uniform clutter and blocked doors or windows that the story does not explain.

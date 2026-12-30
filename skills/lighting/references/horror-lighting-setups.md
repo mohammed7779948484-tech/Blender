@@ -1,13 +1,15 @@
 # Horror Lighting Setups
 
+Power values are starting points for a room about 3m high. Meter them with the [power and distance](../SKILL.md#power-and-distance) table. Fog values belong in a mesh volume around the room, never in the World.
+
 ## Fluorescent Corridor
 
 ```
 LGT_Key: Area light, 6500K, strength 50W, size 1.2m × 0.1m (tube shape)
 Position: Ceiling, every 3m
-Flicker: Noise modifier on strength, random per fixture
+Flicker: Key the light energy once, then add an F-Curve Noise modifier with a different phase per fixture
 Fill: None or 5% ambient only
-Volumetrics: Density 0.03
+Volumetrics: Box volume, density 0.03 (about 130m visibility)
 ```
 
 ## Single Bare Bulb Room

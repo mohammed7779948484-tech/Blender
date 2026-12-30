@@ -21,80 +21,35 @@ Separate a repeatable platform module from the collection of platform instances.
 
 For implementation, consult [blender-pipeline-automation](../blender-pipeline-automation/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
-Layouts that scale. Clear collections. Linking/overrides for big sets.
+Use for levels, dioramas and film sets, for assembling modular kits and for organizing shared scenes.
 
-## When to Use
-
-- Levels, dioramas, cinematic sets
-- Assembling modular kits into spaces
-- Library linking / collection instances
-- Outliner structure for team scenes
-
-## Workflow
+## Collections
 
 ```
-Block layout (greybox) → Modular assemble → Set dressing
-  → Lighting volumes → Cameras → QA pass → Optimize visibility
+COL_Layout  COL_Modular_Geo  COL_SetDressing  COL_Vegetation
+COL_Lights  COL_Cameras      COL_FX           COL_Collision
+COL_Ref     COL_Trash
 ```
 
-## Collection Structure
+Greybox scale and navigation first. Snap modules to the kit grid, keep the world origin at ground level and hide heavy collections while dressing. Leave nothing important loose in the Scene Collection.
 
-```
-COL_Layout
-COL_Modular_Geo
-COL_SetDressing
-COL_Lights
-COL_Cameras
-COL_FX
-COL_Collision
-COL_Trash / COL_Ref
-```
+## Choose the data relationship
 
-## Linking Strategy
+| Method | Use when | Consequence |
+|---|---|---|
+| Collection instance | A module repeats in this file | One edit updates every copy |
+| Library link | Several files share an asset | The source file remains the only place to edit |
+| Library override | One linked property must differ here | Override only that asset's hierarchy. Resync after structural changes to the source |
+| Append | This file takes ownership | Later source fixes no longer arrive |
 
-| Approach | When |
-|----------|------|
-| Collection instance | Repeated modular pieces |
-| Library link + override | Shared hero assets across scenes |
-| Append | One-off ownership transfer |
+## Blender operations
 
-Prefer non-destructive linking for repeated kits.
-
-## Layout Rules
-
-1. Greybox scale and navigation first
-2. Snap to grid for modular kits
-3. Hide heavy collections while dressing
-4. Keep world origin meaningful (level zero)
-
-## Performance Hygiene
-
-- Instance repeated meshes
-- Cull unseen interiors
-- Separate streaming volumes if game-oriented
-- Avoid unique high materials on every duplicate
+- Run `scene_audit` for missing files, absolute paths and objects in the root collection. `--fix paths` changes paths on a saved copy.
+- Link with relative paths, then move the whole delivery folder and reopen it. This exposes a hidden absolute path.
+- Give each writer a separate file. Assemble by linking.
 
 ## Handoff
 
 - Dressing → [set-dressing](../set-dressing/SKILL.md)
 - Mood → [lighting](../lighting/SKILL.md), with [realistic-style](../realistic-style/SKILL.md) or [blender-stylized-npr](../blender-stylized-npr/SKILL.md) for the chosen look
 - Gate → [blender-asset-qa](../blender-asset-qa/SKILL.md)
-
-## Constraints
-
-### MUST DO
-- Establish collection hierarchy early
-- Greybox before final dressing
-- Name cameras and light groups
-
-### MUST NOT DO
-- Dump everything in Scene Collection
-- Apply library overrides casually without need
-- Duplicate hero meshes instead of instancing
-
-## Reference Guide
-
-| Topic | Reference | Load When |
-|-------|-----------|----------|
-| Collection Template | `references/collection-template.md` | When needed |
-| Linking Overrides | `references/linking-overrides.md` | When needed |

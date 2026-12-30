@@ -21,59 +21,28 @@ Measure door height and tile width against a human reference. Lock the horizon. 
 
 For implementation, consult [blender-scene-setup](../blender-scene-setup/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
-Real-world scale architecture. Clean cameras. Believable materials. Delivery stills.
+Use for interior and exterior presentations, real estate stills and simple walkthroughs.
 
-## When to Use
+## Camera
 
-- Interior/exterior architectural presentations
-- Real-estate style stills and simple walkthroughs
-- Material/lighting lookdev for spaces
+- Set the eye height to 1.5–1.7 m unless the brief asks for a dramatic view. Interiors usually need 24–35 mm.
+- Keep the camera level with `rotation_euler.x` at 90°. Recompose with `camera.data.shift_y`. Tilting makes verticals converge, while shift keeps them parallel.
+- Consult [camera-cinematography](../camera-cinematography/SKILL.md) for the move and [blender-camera-framing](../blender-camera-framing/SKILL.md) to measure the crop.
 
-## Workflow
+## Modeling and materials
 
-```
-CAD/scale check → Greybox → Final modeling → Materials
-  → Cameras → Lighting (HDRI + practicals) → Render → Comp
-```
+- Work from the specified dimensions to the millimeter where they exist. Run `scene_audit` for unit and unapplied scale errors before placing furniture.
+- Bevel edges the camera can see. A perfectly sharp corner has no highlight and reads as a model.
+- Keep glass, frames and furniture in separate collections. Give window glass real thickness or use a thin-surface material. Avoid a single plane with refraction.
+- Vary tile and board joints by a small measured amount. Keep saturation below that of the reference swatch until the light is approved.
 
-## Scale & Modeling
+## Light
 
-- Millimeter–meter accuracy where specs exist
-- Straight verticals; controlled bevels on visible edges
-- Separate glass, frames, furniture collections
-
-## Cameras
-
-- Verticals corrected (shift) for exteriors when needed
-- 24–35mm interiors common; avoid extreme wide unless intentional
-- Use [camera-cinematography](../camera-cinematography/SKILL.md)
-
-## Lighting
-
-- HDRI for exteriors / window light
-- Practical lamps as mesh lights
-- Soft GI; avoid game-style single harsh key unless styled
+- Start with the sky or HDRI and the sun direction from the site. Add practical lamps after daylight works.
+- For a room lit through windows in Cycles, fit an Area light to each opening and enable `light.data.cycles.is_portal`. A portal guides sampling toward the opening and adds no light. Compare noise at equal render time.
+- Balance interior and exterior with exposure and the lamps. Keep a hard key only when direct sun explains it.
 
 ## Delivery
 
-- High-res stills; optional depth/mist for comp
-- [blender-compositing](../blender-compositing/SKILL.md) for exposure polish
-- Keep layered EXR for revisions
-
-## Constraints
-
-### MUST DO
-- Verify real-world scale early
-- Lock cameras before heavy grade
-- Keep glass/IOR plausible
-
-### MUST NOT DO
-- Game lowpoly shortcuts on hero archviz plates
-- Over-saturate materials
-
-## Reference Guide
-
-| Topic | Reference | Load When |
-|-------|-----------|----------|
-| Archviz Camera | `references/archviz-camera.md` | When needed |
-| Archviz Lighting | `references/archviz-lighting.md` | When needed |
+- Lock the cameras before grading. Render still masters as EXR with depth or mist when compositing needs them, then use [blender-compositing](../blender-compositing/SKILL.md) for exposure.
+- Avoid low-poly shortcuts on objects near the camera.
