@@ -18,8 +18,8 @@
     "use": "Author typed Geometry Nodes, material or compositor graphs and reconstruct Python from an existing tree.",
     "entry": "Import geometry as g from nodebpy. Use g.tree, g.Grid and tree.to_python().",
     "setup": "Match the generated API to Blender and Python 3.13. Install a matching nodebpy wheel in a private module directory. The source probe supplies only the distribution version from pyproject.toml.",
-    "check": "Evaluate the modifier on a mesh. A 3 by 4 vertex grid must produce 12 vertices and six faces. Compile the exported Python and compare socket defaults on rebuild.",
-    "result": "Built and evaluated the grid with 12 vertices and six faces. tree.to_python() emitted 209 characters of syntactically valid code.",
+    "check": "Inspect the two vertex sockets, evaluate the modifier and read its warnings. Rebuild the generated fixture in a separate group. Require 12 vertices and six faces on both groups, then recheck the original.",
+    "result": "The original and rebuilt 3 × 4 grids each produced 12 vertices, six faces and no modifier warnings. Both vertex counts survived export, including the omitted X default. The original still evaluated after reconstruction.",
     "limits": "Version 530.0.3 passed this subset on 5.2.6. Newer generated nodes may be absent there. Keep networked asset commands out of graph builds.",
     "fallback": "Use geometry-script for a generated API or bpy.types.NodeTree for native graph construction.",
     "license": "GPL-3.0-or-later",
@@ -27,7 +27,14 @@
     "guidance": "Read skills/nodebpy/SKILL.md for typed sockets and rebuild semantics. Inspect the evaluated mesh after linking. Use lookup for ambiguous node classes.",
     "runtime": "blender",
     "probe": "probes/nodebpy.py",
-    "access": "no-charge"
+    "access": "no-charge",
+    "context7": {
+      "library_id": "/bradyajohnston/nodebpy",
+      "evidence": "docs",
+      "topic": "How do I validate a g.Grid modifier after tree.to_python() export and reconstruction, including socket defaults and node warnings?",
+      "language": "Python",
+      "version": "530.0.3"
+    }
   },
   {
     "repo": "BradyAJohnston/databpy",
@@ -373,7 +380,13 @@
     "level": "functional",
     "runtime": "blender",
     "probe": "probes/sverchok.py",
-    "access": "no-charge"
+    "access": "no-charge",
+    "context7": {
+      "library_id": "/nortikin/sverchok",
+      "evidence": "index",
+      "topic": "How do I create a SverchCustomTreeType with SvBoxNodeMk2 and inspect the evaluated mesh locally?",
+      "language": "Python"
+    }
   },
   {
     "repo": "MartinPuli/geoblender",
@@ -748,7 +761,13 @@
     ],
     "probe": "probes/molecularnodes.py",
     "wheel_python": "3.13",
-    "access": "no-charge"
+    "access": "no-charge",
+    "context7": {
+      "library_id": "/bradyajohnston/molecularnodes",
+      "evidence": "index",
+      "topic": "How does Camera.frame_points calculate the margin for a local point set?",
+      "language": "Python"
+    }
   },
   {
     "repo": "soswow/blender-perspective-match",
@@ -829,7 +848,13 @@
     ],
     "probe": "probes/blendify.py",
     "wheel_python": "3.13",
-    "access": "no-charge"
+    "access": "no-charge",
+    "context7": {
+      "library_id": "/ptrvilya/blendify",
+      "evidence": "index",
+      "topic": "How do I configure a perspective camera to render a depth pass with scene.render?",
+      "language": "Python"
+    }
   },
   {
     "repo": "HTDerekLiu/BlenderToolbox",
@@ -888,7 +913,13 @@
     "level": "partial",
     "runtime": "blender",
     "probe": "probes/blenderproc.py",
-    "access": "no-charge"
+    "access": "no-charge",
+    "context7": {
+      "library_id": "/dlr-rm/blenderproc",
+      "evidence": "index",
+      "topic": "How does the sphere sampler define its radius and coordinate frame?",
+      "language": "Python"
+    }
   },
   {
     "repo": "OllieBoyne/BlenderSynth",
@@ -1237,7 +1268,13 @@
     ],
     "probe": "probes/infinigen.py",
     "wheel_python": "3.13",
-    "access": "no-charge"
+    "access": "no-charge",
+    "context7": {
+      "library_id": "/princeton-vl/infinigen",
+      "evidence": "index",
+      "topic": "How do I generate a deterministic leaf_sheet mesh without a full scene build?",
+      "language": "Python"
+    }
   },
   {
     "repo": "savannah-i-g/fi-shipkit",
@@ -1505,7 +1542,13 @@
     "runtime": "blender",
     "probe": "probes/blosm.py",
     "local_scope": "Use file-based OSM import only. Disable missing-member downloads, imagery and tile providers.",
-    "access": "no-charge"
+    "access": "no-charge",
+    "context7": {
+      "library_id": "/vvoovv/blosm",
+      "evidence": "index",
+      "topic": "How do I import a local OSM file in 3Dsimple mode with all remote downloads disabled?",
+      "language": "Python"
+    }
   },
   {
     "repo": "noahsabaj/falcon9-blender",
@@ -1727,7 +1770,13 @@
     "guidance": "PIPELINE.md marks structural seams before local subdivision, caps triangle counts, bevels only tagged edges and checks mesh health before export.",
     "probe": "probes/anymachine.py",
     "local_scope": "Use only hardsurface geometry helpers on local meshes. Exclude generation, image processing services and remote baking.",
-    "access": "no-charge"
+    "access": "no-charge",
+    "context7": {
+      "library_id": "/apekshik/anymachine",
+      "evidence": "index",
+      "topic": "How do I check mesh health after a local boolean operation in hardsurface/hs_ops.py?",
+      "language": "Python"
+    }
   },
   {
     "repo": "maikramer/AiGameKit",
@@ -2023,7 +2072,13 @@
     ],
     "probe": "probes/splashsurf.py",
     "wheel_python": "3.12",
-    "access": "no-charge"
+    "access": "no-charge",
+    "context7": {
+      "library_id": "/interactivecomputergraphics/splashsurf",
+      "evidence": "index",
+      "topic": "How do particle_radius and cube_size affect a local pysplashsurf.reconstruction_pipeline surface?",
+      "language": "Python"
+    }
   },
   {
     "repo": "InteractiveComputerGraphics/SPlisHSPlasH",
@@ -2053,7 +2108,13 @@
     "license": "MIT",
     "runtime": "python",
     "probe": "probes/splishsplash.py",
-    "access": "no-charge"
+    "access": "no-charge",
+    "context7": {
+      "library_id": "/interactivecomputergraphics/splishsplash",
+      "evidence": "index",
+      "topic": "How do I set the radius of SPH::CubicKernel before evaluating the kernel?",
+      "language": "C++"
+    }
   },
   {
     "repo": "u3dreal/molecular-plus",
@@ -2528,7 +2589,14 @@
     "guidance": "Follow the failure-reproduction convention in the development guides. Retain the scene, checkpoint, seed, backend and frame interval so that a failing step can be replayed.",
     "wheel_python": "3.12",
     "local_scope": "Use a local simulator and locally available assets. Disable cloud logging and provider integrations.",
-    "access": "no-charge"
+    "access": "no-charge",
+    "context7": {
+      "library_id": "/genesis-embodied-ai/genesis-world",
+      "evidence": "docs",
+      "topic": "How do I build and step a local CPU scene containing a falling sphere without opening a viewer?",
+      "language": "Python",
+      "version": "1.7.0"
+    }
   },
   {
     "repo": "devanshutak25/3d-resources",
@@ -2591,7 +2659,13 @@
     "license": "MIT",
     "runtime": "python",
     "probe": "probes/three_pinata.py",
-    "access": "no-charge"
+    "access": "no-charge",
+    "context7": {
+      "library_id": "/dgreenheck/three-pinata",
+      "evidence": "index",
+      "topic": "How are the fragments of DestructibleMesh.fracture added to the Three.js scene?",
+      "language": "TypeScript"
+    }
   },
   {
     "repo": "HoldMyBeer-gg/blenderwright",
@@ -2635,7 +2709,13 @@
     "runtime": "blender",
     "probe": "probes/blenderwright.py",
     "local_scope": "Use local typed Blender handlers only. Leave other connections off.",
-    "access": "no-charge"
+    "access": "no-charge",
+    "context7": {
+      "library_id": "/holdmybeer-gg/blenderwright",
+      "evidence": "index",
+      "topic": "How can I verify dimensions using handle_get_object_info after local primitive creation?",
+      "language": "Python"
+    }
   },
   {
     "repo": "danielsobrado/Codex-and-Blender",

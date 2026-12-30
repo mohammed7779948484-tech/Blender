@@ -33,6 +33,14 @@ def card(p, result):
         ("Reference host", " ".join(result["host"])),
         ("Reference evidence", " ".join(result["evidence"]) or result.get("error")),
     ]
+    if hint := p.get("context7"):
+        flags.append("context7")
+        label = "Public index match"
+        if hint["evidence"] == "docs":
+            flags.append("docs")
+            label = "Documentation retrieved"
+        rows.append(("Context7", f"{label} · {hint['library_id']}"))
+        rows.append(("Suggested API question", hint["topic"]))
     if p.get("wheels"):
         rows.append(
             (
@@ -57,7 +65,7 @@ def card(p, result):
     terms = escape(" ".join([slug, p["repo"], p["tags"], p["use"], p["entry"]]).lower())
     src = escape(f"https://github.com/{p['repo']}/tree/{p['rev']}")
     cli = "py -3 -B skills/studio-projects/scripts/projects.py "
-    commands = [cli + "show " + slug]
+    commands = [cli + "show " + slug, cli + "docs " + slug]
     if p.get("guide_count"):
         commands.append(cli + "guides " + slug)
     commands.append(cli + "test " + slug + (" --with-deps" if p.get("wheels") else ""))
@@ -112,7 +120,7 @@ pre{padding:15px;overflow:auto;background:#143438;color:#f5fcf8;border-radius:4p
 <main><form id="filters">
 <label>Search projects<input type="search" id="query" placeholder="Building, fluid, shader, P063…" autocomplete="off"></label>
 <label>Evidence<select id="status"><option value="">All results</option>{{stats}}</select></label>
-<label>Capability<select id="flag"><option value="">All capabilities</option><option value="guidance">Indexed guides</option><option value="gpu">GPU considerations</option><option value="extension">Extension installer</option><option value="package">Verified ZIP</option><option value="wheels">Wheel plan</option><option value="rights_review">Rights review</option></select></label>
+<label>Capability<select id="flag"><option value="">All capabilities</option><option value="context7">Context7 index match</option><option value="docs">Context7 docs retrieved</option><option value="guidance">Indexed guides</option><option value="gpu">GPU considerations</option><option value="extension">Extension installer</option><option value="package">Verified ZIP</option><option value="wheels">Wheel plan</option><option value="rights_review">Rights review</option></select></label>
 <button type="reset">Clear filters</button></form>
 <aside><output id="found" aria-live="polite">{{count}} of {{count}}</output> · Functional covers the stated operation. Partial covers a smaller component. Failed identifies a reproduced blocker.</aside>
 """

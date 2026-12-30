@@ -74,7 +74,7 @@ def select(rows, name):
     return options[0]
 
 
-def search(rows, query, level=None, gpu=False):
+def search(rows, query, level=None, gpu=False, context7=False):
     if re.fullmatch("p?[0-9]+", query.strip().lower()):
         rows = [select(rows, query.strip())]
         query = ""
@@ -84,6 +84,8 @@ def search(rows, query, level=None, gpu=False):
     ]
 
     def score(p):
+        if context7 and not p.get("context7"):
+            return -1
         key = (p["id"] + " " + p["repo"] + " " + p["tags"]).casefold()
         desc = (p["use"] + " " + p["entry"]).casefold()
         scores = [2 if t in key else 1 if t in desc else 0 for t in terms]
@@ -103,10 +105,33 @@ def search(rows, query, level=None, gpu=False):
             toolkit=r.get("toolkit"),
             rights_review=r.get("rights_review"),
             local_scope=r.get("local_scope"),
+            context7=r.get("context7"),
         )
         for s, r in sorted(found, key=lambda x: -x[0])
         if s >= 0
     ]
+
+
+def documentation(project):
+    """Build an offline reference plan. The optional lookup belongs to the client."""
+    hint = project.get("context7")
+    if hint and hint["library_id"] != "/" + project["repo"].lower():
+        raise ValueError("Context7 path does not match the reviewed repository")
+    return dict(
+        id=project["id"],
+        repo=project["repo"],
+        source=f"https://github.com/{project['repo']}/tree/{project['rev']}",
+        entry=project["entry"],
+        local_scope=project.get("local_scope"),
+        probe=project["probe"],
+        check=project["check"],
+        context7=hint,
+        next_step=(
+            "If already available at no charge, resolve the exact repository before querying this public API topic. Verify against the pinned source."
+            if hint
+            else "Use the pinned source, local guides and probe. No exact index match was recorded."
+        ),
+    )
 
 
 def guides(project, query):
@@ -130,6 +155,14 @@ def parser():
         "--level", choices=["functional", "partial", "static", "blocked", "failed"]
     )
     find.add_argument("--gpu", action="store_true")
+    find.add_argument(
+        "--context7", action="store_true", help="Only exact Context7 index matches"
+    )
+    docs = sub.add_parser(
+        "docs",
+        help="Show the local source and optional Context7 lookup plan without network access",
+    )
+    docs.add_argument("id")
     read = sub.add_parser(
         "read-guide",
         help="Read one indexed upstream guide from a verified local source",
@@ -194,8 +227,10 @@ def perform(args):
         return runtime.devices(args.timeout)
     rows = catalogue()
     if args.action == "find":
-        return search(rows, args.query, args.level, args.gpu)
+        return search(rows, args.query, args.level, args.gpu, args.context7)
     item = select(rows, args.id)
+    if args.action == "docs":
+        return documentation(item)
     if args.action == "guides":
         return guides(item, args.query)
     if args.action == "read-guide":

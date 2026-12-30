@@ -147,6 +147,26 @@ class Projects(unittest.TestCase):
         )
         self.cli("read-guide", "1", "../README.md", fail=True)
 
+    def test_offline_documentation_routes(self):
+        matches = self.cli("find", "--context7")
+        self.assertEqual(len(matches), 13)
+        self.assertEqual(
+            {m["id"] for m in matches if m["context7"]["evidence"] == "docs"},
+            {"P001", "P079"},
+        )
+        for m in matches:
+            self.assertEqual(m["context7"]["library_id"], "/" + m["repo"].lower())
+            self.assertTrue(m["context7"]["topic"])
+        self.assertEqual(self.cli("find", "P063", "--context7"), [])
+        self.assertIsNone(self.cli("docs", "P063")["context7"])
+        self.assertEqual(self.cli("docs", "nodebpy")["context7"]["version"], "530.0.3")
+        self.assertEqual(self.cli("docs", "79")["context7"]["version"], "1.7.0")
+        self.cli("docs", "P062", fail=True)
+        wrong = dict(self.rows[0], context7={"library_id": "/unrelated/repo"})
+        with self.assertRaises(ValueError):
+            projects.documentation(wrong)
+        self.assertFalse(snapshots.cache().exists())
+
     def test_plans_are_inert(self):
         for command in ["prepare", "package", "install", "test"]:
             self.assertEqual(self.cli(command, "P063")["status"], "plan")

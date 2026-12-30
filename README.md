@@ -88,6 +88,10 @@ py -3 -B $projects test P042
 
 After reviewing the plan, `test P042 --apply` checks the cached snapshot or retrieves it and builds a three-storey test in a disposable process. The [worked examples](skills/studio-projects/references/examples.md) take an editable building and a liquid surface through file reopening. Third-party projects are fetched individually. The installer links 44 skills. Project downloads are separate and the default bridge remains MifBlender.
 
+### Check an unfamiliar API
+
+Run `py -3 -B $projects find --context7` to see 13 exact index matches or `py -3 -B $projects docs P001` to inspect one [documentation plan](skills/studio-projects/references/context7.md). Both commands work offline. The optional Context7 connector returned documentation for nodebpy and Genesis World. The other 11 paths are index matches. For an unmatched project such as ST-FLIP, use the pinned source and local probe. The client never needs to enroll in a service to run the Studio.
+
 ## Production files
 
 Keep the brief, references and decision log in `briefs/` and `references/`. Organize `src/` by responsibility, such as `props/`, `shading/` and `camera/`. Put source assets in `assets/` and simulations in `cache/`. Save scenes in `scene/` or `shots/`, comparisons in `previews/` and measurements in `reports/`. Separate `renders/` from the verified files in `delivery/`.

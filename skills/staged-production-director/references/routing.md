@@ -20,7 +20,7 @@
 
 ## When to involve an upstream project
 
-Use [studio-projects](../../studio-projects/SKILL.md) for a decision that benefits from a specialized implementation. Start with the [task map](../../studio-projects/references/routing.md). The P prefix distinguishes projects from toolkit rows. Check a matching installed tool before acquiring another copy. Read the exact project record for scope, license and fallback, then verify the intended operation. The director keeps responsibility for visual acceptance.
+Use [studio-projects](../../studio-projects/SKILL.md) for a decision that benefits from a specialized implementation. Start with the [task map](../../studio-projects/references/routing.md). The P prefix distinguishes projects from toolkit rows. Check a matching installed tool before acquiring another copy. Read the exact project record for scope, license and fallback. For an unfamiliar callable, use the [documentation workflow](../../studio-projects/references/context7.md), then verify the intended operation locally. The director keeps responsibility for visual acceptance.
 
 ## From decision to assignment
 

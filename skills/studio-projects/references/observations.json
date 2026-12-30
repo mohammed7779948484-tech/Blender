@@ -13,9 +13,9 @@
       ],
       "exit_code": 0,
       "evidence": [
-        "STUDIO_OK 12 6"
+        "STUDIO_OK 12 6 rebuild verified no modifier warnings"
       ],
-      "probe_sha256": "aacfec8a8c4c7bc87e6cb2e63793b14bb5856439c5f8563e944e9ead524fcf25"
+      "probe_sha256": "01be36184439814ab1e145515acba7d8855039e74ba96e3800e20ecab620cbc3"
     },
     {
       "id": "P002",

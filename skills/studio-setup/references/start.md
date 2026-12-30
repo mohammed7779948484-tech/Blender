@@ -78,8 +78,11 @@ $projects = "skills/studio-projects/scripts/projects.py"
 py -3 -B $projects find "fluid"
 py -3 -B $projects show P063
 py -3 -B $projects doctor
+py -3 -B $projects docs P063
 py -3 -B $projects test P063
 ~~~
+
+The `docs` command prepares an offline lookup plan. See [Context7 and local documentation](../../studio-projects/references/context7.md) for identity and version checks. The optional connector requires no Studio configuration. Use the source and local guides whenever a lookup is unavailable at no charge.
 
 After reviewing the plan, use `test P063 --apply` to fetch the pinned source if missing and verify a small CPU solve. The test leaves user preferences unchanged. For interactive extensions, close Blender after saving and follow the separate [installation instructions](../../studio-projects/references/windows.md). Test CUDA independently of the CPU and Cycles.
 
