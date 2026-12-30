@@ -1,0 +1,134 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Blender AI Studio 5 | تقرير الدمج</title><style>
+*{box-sizing:border-box}body{margin:0;background:#e7ecea;color:#183839;font:17px/1.95 'Segoe UI',Tahoma,Arial,sans-serif}
+main{max-width:1020px;margin:auto;background:#fff}header,article,footer{padding:4% 6%}article{padding-top:1%;overflow:auto}
+header{background:#092d32;color:#fbfaf2}header img{width:100%;display:block;margin-top:1.8rem}header p{color:#cfe9de;font-size:1.1rem;max-width:39rem}
+small{color:#efc284;letter-spacing:.05em}h1,h2{line-height:1.45}h1{font-size:clamp(1.8rem,4vw,3rem);margin:.6rem 0}h2{margin:2.1rem 0 1rem;border-top:2px solid #dbdfd4;padding-top:1.1rem;font-size:1.43rem}
+a{color:#006761}strong{color:#8a471f}code,pre{direction:ltr;unicode-bidi:isolate;font-family:Consolas,monospace}
+code{font-size:.9em;overflow-wrap:anywhere}pre{overflow:auto;text-align:left;background:#0c3335;padding:1rem;color:white}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th{background:#125458;color:white;text-align:right}th,td{padding:.65rem;vertical-align:top}
+tr:nth-child(even){background:#f0f5f2}figure{margin:0}figure img{width:100%;display:block}figcaption{font-size:.87rem;line-height:1.6;margin-top:.5rem}
+section{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}footer{background:#ecf2ed}li{margin-bottom:.7rem}
+@media(max-width:640px){section{grid-template-columns:1fr}th,td{padding:.3rem}body{font-size:16px}table{font-size:.8rem}}
+</style><main><header><small dir="ltr">BLENDER AI STUDIO &nbsp; / &nbsp; V5.0.0</small><h1>من المواصفات إلى لقطة معتمدة</h1><p>كيف استفدنا من مشروعك السابق، وماذا يحدث عندما يرفض المدير لقطة بعد اكتمال بناء المجسّم؟</p><img src="images/halo.png" alt="مصباح من النحاس وقاعدة خضراء"></header><article><p>فحصت محتويات أرشيف 2026-09-28 واستخدمته أساسًا لتطوير مهارة <a href="../SKILL.md">studio-workflow</a>. أهم ما يستحق النقل هو فصل قرار التصميم عن طريقة تنفيذه وربط كل قرار بملف يمكن فحصه. يحدد <a href="../../staged-production-director/SKILL.md">مدير الإنتاج</a> ما يجب أن يراه المشاهد، ويحوّل الوكيل ذلك إلى مكوّنات وفحوص. يظل بإمكانه تنفيذ طلب بسيط مباشرة.</p>
+<h2>نطاق الفحص</h2>
+<p>البصمة SHA-256 للأرشيف هي <code>5908db6806ac2af0fd9e3cff1dbf679b73745dac608cc39ac99be8227b1c9675</code>. يغطي <a href="foundation-inventory.json">جرد الأرشيف</a> 329 ملفًا. قُرئت ملفات البيانات، وفُحص بناء 129 ملف Python وتسعة ملفات تواقيع، ورُوجعت الشيفرة الأساسية والقوالب ومصادر المثالين، وفُحصت 21 صورة و43 سجل تشغيل. فُتحت ملفات Blender الخمسة عشر في عمليات مستقلة دون التنفيذ التلقائي للسكربتات المضمّنة. تطابقت بصمات ملفات المراحل الثلاث عشرة وصور المعاينة مع سجلات الأرشيف، وطابقت الفهارس الأحد عشر البصمات المسجلة. هذا جرد وفحص للعقود والنتائج، ولا يعني تنفيذ كل دالة أو تجربة كل إضافة.</p>
+<h2>ما الذي نُقل وكيف تغيّر؟</h2>
+<table>
+<thead>
+<tr>
+<th>الفكرة في المشروع المرفق</th>
+<th>قرار V5</th>
+<th>الأثر على الوكيل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ModelSpec وExecutionDraft</td>
+<td>فصل النتيجة عن أسلوب التنفيذ مع فحص تطابق العناصر والتغطية وترتيب الاعتماد</td>
+<td>يغيّر الوكيل طريقة صنع العنصر دون فقد قيوده أو نسيان جزء من الطلب.</td>
+</tr>
+<tr>
+<td>مخطط معماري مستقل</td>
+<td>مساران يشتركان بالمشغّل، scene العام وarchitecture_interior للفراغات</td>
+<td>تتفعل فحوص الجدران والفتحات عند الحاجة. يستخدم المصباح القواعد الخاصة بالاتزان والتمركز.</td>
+</tr>
+<tr>
+<td>ملفات مخصصة لكل مكوّن</td>
+<td>إنشاء ملفات ناقصة فقط وربط المكوّن بمرحلة وملكية في المشهد</td>
+<td>يستطيع الوكيل إصلاح الإضاءة من دون إعادة كتابة النموذج.</td>
+</tr>
+<tr>
+<td>سجل .blskill</td>
+<td>ربط بصمات المدخلات والمسودة والخطة والكود والمخرجات ونتائج الفحص والمراجعة</td>
+<td>يرصد التعديل القديم عند العودة، ويبدأ من أول مرحلة متأثرة.</td>
+</tr>
+<tr>
+<td>بناء من آخر نسخة مقبولة</td>
+<td>جلسة خلفية لكل عمل، فحص تصادم أسماء المجموعات، حفظ المخرجات السابقة، وقفل للكاتب</td>
+<td>يحمي الأصل ويتيح العمل على نسخة محفوظة.</td>
+</tr>
+<tr>
+<td>معاينة ثم قبول</td>
+<td>مهمة حالية عبر brief ورفض معلّل وقبول مرتبط بالمشهد والصورة ومراجعة نهائية منفصلة</td>
+<td>يحافظ المدير على التدرّج، ويتلقى المنفذ سبب التصحيح.</td>
+</tr>
+<tr>
+<td>فهرس Blender وإضافاته</td>
+<td>تحديث فهرس النواة والعُقد من 5.2.6 وربط ستة مخططات إضافات بصفوف كتالوج V4 وإضافة بحث عربي</td>
+<td>يجد الوكيل المعامل ووحدته وطريق التحقق من توفر الأداة قبل كتابة كود بديل.</td>
+</tr>
+<tr>
+<td>سكربتات قبول تجريبية</td>
+<td>مصادر مثالين مع قواعدهما ومثال منتج جديد واختبارات إبطال الأدلة</td>
+<td>يمكن إعادة إنتاج النتيجة دون وراثة أي اعتماد قديم.</td>
+</tr>
+<tr>
+<td>فحص الشبكات والتصوير</td>
+<td>إعادة فتح الملف وحساب القياسات الاختيارية ثم أربع صور مستقلة</td>
+<td>يفصل الوكيل الدليل الهندسي عن تقييم العين.</td>
+</tr>
+</tbody>
+</table>
+<h2>نقاط عالجها الإصدار الخامس</h2>
+<ul>
+<li>لم تكن كل تغييرات المسودة والمصادر المشتركة وحالة الفحص النهائي تظهر بدقة في حالة الاستئناف القديمة. يعيد <code>status</code> التحقق من الملفات الحالية بما فيها صور QA وتقارير الفحص. إعادة التخطيط الصريحة تحفظ السجلات القديمة وتبدأ اعتمادًا جديدًا.</li>
+<li>لم يكن أمر قبول المرحلة يطلب وصف ما رآه المراجع. أضفنا الملاحظة الإجبارية وقرار الرفض وإعادة العمل. يستطيع برنامج إدخال نص، لذلك يبقى واجب فتح الصورة والتحقق منها على المراجع.</li>
+<li>استُبدلت مسارات التشغيل الثابتة المخصصة للبيئة السابقة بمدخل Python مشترك لا يحتاج Bash، وأُضيف تمرير مشروع الاستوديو وخيار تحديث روابط العميلين. احتُفظ باسم سجل الملكية <code>studio-v4.json</code> لدعم الانتقال الآمن.</li>
+<li>لم تنتقل مجلدات العمل المؤقتة أو ملفات السجل الأصلية أو مفاتيح اعتماد جاهزة. تُستورد مصادر التصميم المطلوبة وتُبنى في مشروع نظيف. لا تُضمّن الحزمة برامج إضافات Blender الخارجية.</li>
+</ul>
+<h2>مثال قرار حقيقي</h2>
+<p>في <a href="images/halo-rejected.png">المعاينة الأولى</a> مرّ طرف الطاولة خلف الكرة. غُيّر ملف التصوير فقط لإنشاء خلفية مستمرة. أظهرت <a href="images/halo-banding.png">المعاينة الثانية</a> شرائط على الانحناء. عولجت نعومة السطح والخشونة ثم اعتُمدت <a href="images/halo.png">النتيجة</a>. ظلّت <a href="images/halo-form.png">مرحلة الشكل</a> معتمدة في المرتين. هذه طريقة عملية لتقليل إعادة البناء مع إبقاء النقد البصري بيد المدير.</p>
+<section><figure><img src="images/halo-form.png" alt="اعتماد الشكل بعد فحص تمركز الكرة والقاعدة."><figcaption>اعتماد الشكل بعد فحص تمركز الكرة والقاعدة.</figcaption></figure><figure><img src="images/halo-rejected.png" alt="رفض اللقطة لظهور طرف الطاولة خلف الكرة."><figcaption>رفض اللقطة لظهور طرف الطاولة خلف الكرة.</figcaption></figure><figure><img src="images/halo-banding.png" alt="رفض الخلفية المنحنية لظهور خطوط عليها."><figcaption>رفض الخلفية المنحنية لظهور خطوط عليها.</figcaption></figure><figure><img src="images/halo.png" alt="اعتماد الصورة بعد معالجة التنعيم والخشونة."><figcaption>اعتماد الصورة بعد معالجة التنعيم والخشونة.</figcaption></figure></section><h2>الحدود</h2>
+<p>يحفظ المحرّك سلسلة مرتبة، لذلك قد يعيد فحص مرحلة لاحقة حتى إن كانت مستقلة فنيًا. لا يتحقق تلقائيًا من تغيّر موارد عشوائية خارج المشروع أو إصدار كل إضافة. احتفظ بالأصول في assets أو ثبّت نسخها وراجع الاعتمادات الخارجية. القالب الداخلي يختبر علاقات وحدودًا أساسية. لا يقدّم اعتماد سلامة هندسية أو نظام BIM. لا يُضاف في V5 أي محرك خارجي لمحاكاة السوائل أو توليد المباني. تلك القرارات مؤجلة لتعليمات V6.</p>
+<p><a href="operations-ar.md">دليل التشغيل</a> · <a href="validation.md">نتائج التحقق</a> · <a href="API_SOURCES.md">مصادر فهرس API</a></p>
+<h2>نتائج التحقق</h2><section><figure><img src="images/office.png" alt="المكتب، ست مراحل و42 شبكة هندسية."><figcaption>المكتب، ست مراحل و42 شبكة هندسية.</figcaption></figure><figure><img src="images/market.png" alt="المتجر، سبع مراحل و56 شبكة هندسية."><figcaption>المتجر، سبع مراحل و56 شبكة هندسية.</figcaption></figure></section><p>بيئة الاختبار Linux x64 وBlender 5.2.6 LTS وPython 3.12. استُخدمت جلسة نظيفة مستقلة في كل عملية Blender، وأعيد بناء الأمثلة من المصدر ومراجعة الصور على مراحل. تبيّن الأعداد التالية النتائج الفعلية لهذه الأمثلة.</p>
+<table>
+<thead>
+<tr>
+<th>المشروع</th>
+<th style="text-align:right">المراحل المعتمدة</th>
+<th style="text-align:right">عناصر Blender</th>
+<th style="text-align:right">شبكات قاسها Trimesh</th>
+<th style="text-align:right">صور المراجعة النهائية</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="images/office.png">مكتب</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">45</td>
+<td style="text-align:right">42</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td><a href="images/market.png">متجر</a></td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">56</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td><a href="images/halo.png">مصباح</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">4</td>
+</tr>
+</tbody>
+</table>
+<p>كانت كل شبكة من الـ108 مغلقة ومتصلة عند القياس. تُؤخذ العينات من بيانات المجسم الأساسية قبل تطبيق المعدّلات، للشبكات دون 10,000 وجه، وبحد أقصى 80 عينة للمسار العام. لا تثبت هذه النتيجة غياب تقاطعات بين أجسام مستقلة أو جودة الإخراج. المكتب والمتجر نموذجان مبسطان للتوزيع. يمتلك المصباح إعدادات رندر مستقلة عن المعاينة.</p>
+<h2>الأدلة التي راجعناها</h2>
+<ul>
+<li>أُعيد فتح كل ملف نهائي، ثم فُحصت اللقطة الرئيسية والواجهة والمسقط العلوي والخامة المحايدة. تصوّر أداة الفحص إطارًا واحدًا بدقة 600 × 400 ونسبة 3 إلى 2، وتستخدم 480 × 320 للمراحل. تغييرات الكاميرا والإخفاء والفحص مؤقتة. لا تختبر الأداة تصدير الفيديو أو الصوت أو حركة الكادر أو دقة التسليم.</li>
+<li>اختُبر كل مشروع في نسخة مؤقتة عبر 18 تغييرًا متعمدًا للمواصفات والمسودة والخطة والكود وملف المرحلة ومعاينتها وإيصالاتها والملف النهائي والعينات وصور QA والمراجعة. اكتُشفت الحالات الـ54 وعادت حالة الاعتماد عند استعادة الملفات الأصلية.</li>
+<li>أُعيد فحص بصمات 11 فهرسًا، وتوليد تواقيع BMesh وmathutils وbpy.data من مدخلاتها، والبحث برمز كامل أو عبارة عربية. لا تمثل هذه النتائج اختبار كل رمز أو كل إضافة.</li>
+<li>في بيئة مؤقتة ومستقلة شغّلنا PowerShell مع SkipMcp، وثبّتنا V4 ثم حدّثنا إلى V5 وتحققنا من 44 رابطًا لكل من Codex وClaude. أُلحقت وصفة المترو بمشروع قائم دون تغيير studio.json أو AGENTS.md. جُرّبت الإزالة وإعادة التثبيت. لم يُختبر على Windows فعلي أو مع اتصال MCP حي في هذه الجولة. يُستكمل اختبار الوكيل والروابط على الجهاز الهدف بحسب <a href="../../studio-setup/references/start-ar.md">دليل Windows</a>.</li>
+</ul>
+<h2>إعادة الاختبار</h2>
+<p>من مجلد هذه المهارة، مع BLENDER_EXE عند طلب فحوص Blender. السطر الأخير اختياري ويتطلب مشروعًا مكتمل المراجعة محليًا ومساحة لنسخة مؤقتة. يتوقف عند أي نتيجة غير متوقعة. استخدم Python عاديًا دون خيار تحسين يحذف عبارات assert.</p>
+<pre><code class="language-powershell">py -3 -B ..\studio-setup\tests\test_bundle.py
+py -3 -B scripts/tests/test_contract.py
+py -3 -B tests/test_workflow.py
+py -3 -B tests/check_completed.py &quot;$HOME\StudioJobs\Halo&quot;
+</code></pre>
+</article><footer>دليل التشغيل مرفق في حزمة الإصدار داخل <bdi dir="ltr">skills/studio-workflow/references/operations-ar.md</bdi></footer></main></html>

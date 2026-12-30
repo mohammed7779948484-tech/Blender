@@ -1,0 +1,8 @@
+{
+  "schema_version": 5, "workflow": "scene", "name": "Halo",
+  "intent": "Studio portrait of a small brass halo lamp with a suspended warm opal globe on a jade foot.",
+  "elements": [
+    {"id":"lamp","capability":"product","description":"Closed stepped base, round frame and central globe","parameters":{"ring_radius":0.145,"globe_radius":0.064}},
+    {"id":"portrait","capability":"camera","description":"Three-quarter portrait with soft side lighting and a dark floor"}
+  ]
+}

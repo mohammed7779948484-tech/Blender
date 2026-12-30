@@ -1,0 +1,11 @@
+{
+ "schema_version":1,
+ "components":[
+   {"id":"lamp","capability":"product","method":"lathe and torus","depends_on":[],"expected_objects":["Sole","Jade","Halo","Opal"]},
+   {"id":"portrait","capability":"camera","method":"studio_tools.camera and area","depends_on":["lamp"],"expected_objects":["Portrait","Rim"]}
+ ],
+ "stages":[
+   {"id":"form","capability":"product","method":"lamp","components":["lamp"],"depends_on":[],"expected_objects":[],"validation":["Foot rests on the floor. Globe centre aligned with the hoop."],"preview":"front"},
+   {"id":"studio","capability":"camera","method":"portrait","components":["portrait"],"depends_on":["form"],"expected_objects":[],"validation":["Active camera. Check the curved brass highlight and negative space."],"preview":"hero"}
+ ]
+}

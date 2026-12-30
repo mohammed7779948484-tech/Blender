@@ -1,0 +1,252 @@
+{
+  "schema_version": 2,
+  "workflow": "architecture_interior",
+  "name": "Corporate Office",
+  "intent": "Small corporate workplace with open reception, four desks, enclosed glazed meeting area and kitchenette",
+  "units": "METRIC",
+  "envelope": {
+    "width": 12.0,
+    "depth": 14.0,
+    "height": 3.4,
+    "wall_thickness": 0.2
+  },
+  "spaces": [
+    {
+      "id": "office",
+      "use": "workplace",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 12,
+        "depth": 14
+      }
+    },
+    {
+      "id": "reception_zone",
+      "use": "entry and reception",
+      "bounds": {
+        "x": 0,
+        "y": -5.1,
+        "width": 9,
+        "depth": 3.2
+      }
+    },
+    {
+      "id": "meeting_zone",
+      "use": "private meeting",
+      "bounds": {
+        "x": 3.6,
+        "y": 1.8,
+        "width": 4.3,
+        "depth": 6.4
+      }
+    },
+    {
+      "id": "work_zone",
+      "use": "open workstations",
+      "bounds": {
+        "x": -2.8,
+        "y": 0.3,
+        "width": 5.3,
+        "depth": 7.5
+      }
+    },
+    {
+      "id": "service_zone",
+      "use": "kitchenette",
+      "bounds": {
+        "x": -3.4,
+        "y": 5.5,
+        "width": 3.5,
+        "depth": 2.2
+      }
+    }
+  ],
+  "openings": [
+    {
+      "id": "front_entry",
+      "wall": "front",
+      "offset": 0,
+      "width": 2.4,
+      "height": 2.5,
+      "sill": 0,
+      "kind": "door"
+    },
+    {
+      "id": "rear_window",
+      "wall": "back",
+      "offset": -1.2,
+      "width": 3.0,
+      "height": 1.6,
+      "sill": 0.95,
+      "kind": "window"
+    },
+    {
+      "id": "meeting_door",
+      "wall": "partitions",
+      "offset": -1.0,
+      "width": 1.15,
+      "height": 2.45,
+      "sill": 0,
+      "kind": "interior_door"
+    }
+  ],
+  "elements": [
+    {
+      "id": "floor",
+      "capability": "floor",
+      "description": "floor slab",
+      "space": "office",
+      "parameters": {}
+    },
+    {
+      "id": "walls",
+      "capability": "wall",
+      "description": "perimeter with entry and rear window",
+      "space": "office",
+      "parameters": {}
+    },
+    {
+      "id": "ceiling",
+      "capability": "ceiling",
+      "description": "overhead slab",
+      "space": "office",
+      "parameters": {}
+    },
+    {
+      "id": "partitions",
+      "capability": "partition",
+      "description": "meeting enclosure with open doorway",
+      "space": "office",
+      "parameters": {}
+    },
+    {
+      "id": "glazing",
+      "capability": "glazing",
+      "description": "glass partition and rear window",
+      "space": "office",
+      "parameters": {}
+    },
+    {
+      "id": "reception",
+      "capability": "counter",
+      "description": "reception desk",
+      "space": "office",
+      "parameters": {}
+    },
+    {
+      "id": "workstations",
+      "capability": "repeated_fixture",
+      "description": "four workstations",
+      "space": "office",
+      "parameters": {
+        "count": 4,
+        "desk_width": 1.25
+      }
+    },
+    {
+      "id": "meeting_furniture",
+      "capability": "furniture_blockout",
+      "description": "meeting table and chairs",
+      "space": "office",
+      "parameters": {}
+    },
+    {
+      "id": "kitchenette",
+      "capability": "cabinetry",
+      "description": "back kitchenette with lower cabinets",
+      "space": "office",
+      "parameters": {
+        "bounds": {
+          "x": -4.1,
+          "y": 5.6,
+          "width": 2.7,
+          "depth": 0.65
+        }
+      }
+    },
+    {
+      "id": "lookdev",
+      "capability": "lookdev",
+      "description": "warm neutral finish palette",
+      "space": "office",
+      "parameters": {}
+    },
+    {
+      "id": "presentation",
+      "capability": "presentation",
+      "description": "camera and lights",
+      "space": "office",
+      "parameters": {}
+    }
+  ],
+  "relationships": [
+    {
+      "source": "meeting_door",
+      "target": "meeting_zone",
+      "kind": "passable access"
+    },
+    {
+      "source": "glazing",
+      "target": "partitions",
+      "kind": "partition window"
+    },
+    {
+      "source": "reception",
+      "target": "front_entry",
+      "kind": "entry circulation clear"
+    },
+    {
+      "source": "kitchenette",
+      "target": "rear_window",
+      "kind": "must not obscure"
+    }
+  ],
+  "requirements": [
+    "Reception, four workstations, enclosed meeting room, kitchenette, glazing"
+  ],
+  "constraints": [
+    "Maintain clear front entry and meeting doorway",
+    "Schematic furniture; no product details"
+  ],
+  "assumptions": [
+    "Metric meters",
+    "Front is negative Y and origin centered on footprint"
+  ],
+  "materials": {
+    "floor": "warm_grey",
+    "wall": "off_white",
+    "furniture": "oak",
+    "glass": "clear"
+  },
+  "presentation": {
+    "views": [
+      "hero",
+      "top",
+      "front",
+      "clay"
+    ]
+  },
+  "project_data": {
+    "meeting_divider_x": 1.3,
+    "desk_centers": [
+      [
+        -3.8,
+        -1.1
+      ],
+      [
+        -2.0,
+        -1.1
+      ],
+      [
+        -3.8,
+        1.3
+      ],
+      [
+        -2.0,
+        1.3
+      ]
+    ],
+    "entrance_clear_width": 2.4
+  }
+}

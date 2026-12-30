@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "stages": [
+    {
+      "id": "shell",
+      "depends_on": [],
+      "components": [
+        "floor",
+        "walls",
+        "ceiling"
+      ],
+      "method": "data-block solids and explicit placement",
+      "capability": "shell",
+      "expected_objects": [
+        "Floor",
+        "Ceiling",
+        "Wall_Left",
+        "Wall_Right"
+      ],
+      "validation": [
+        "owned objects",
+        "finite geometry",
+        "opening/circulation project rules"
+      ],
+      "preview": "perspective"
+    },
+    {
+      "id": "openings",
+      "depends_on": [
+        "shell"
+      ],
+      "components": [
+        "storefront"
+      ],
+      "method": "data-block solids and explicit placement",
+      "capability": "openings",
+      "expected_objects": [
+        "Storefront_LeftPane",
+        "Window_Glass"
+      ],
+      "validation": [
+        "owned objects",
+        "finite geometry",
+        "opening/circulation project rules"
+      ],
+      "preview": "perspective"
+    },
+    {
+      "id": "circulation",
+      "depends_on": [
+        "openings"
+      ],
+      "components": [
+        "circulation"
+      ],
+      "method": "data-block solids and explicit placement",
+      "capability": "circulation",
+      "expected_objects": [
+        "Zone_Entry"
+      ],
+      "validation": [
+        "owned objects",
+        "finite geometry",
+        "opening/circulation project rules"
+      ],
+      "preview": "top"
+    },
+    {
+      "id": "shelving",
+      "depends_on": [
+        "circulation"
+      ],
+      "components": [
+        "shelves"
+      ],
+      "method": "data-block solids and explicit placement",
+      "capability": "shelving",
+      "expected_objects": [
+        "Shelf_Row_0"
+      ],
+      "validation": [
+        "owned objects",
+        "finite geometry",
+        "opening/circulation project rules"
+      ],
+      "preview": "top"
+    },
+    {
+      "id": "fixtures",
+      "depends_on": [
+        "shelving"
+      ],
+      "components": [
+        "checkouts",
+        "fridges"
+      ],
+      "method": "data-block solids and explicit placement",
+      "capability": "fixtures",
+      "expected_objects": [
+        "Checkout_0",
+        "Fridge_0"
+      ],
+      "validation": [
+        "owned objects",
+        "finite geometry",
+        "opening/circulation project rules"
+      ],
+      "preview": "top"
+    },
+    {
+      "id": "lookdev",
+      "depends_on": [
+        "fixtures"
+      ],
+      "components": [
+        "lookdev"
+      ],
+      "method": "named material/camera data-blocks",
+      "capability": "lookdev",
+      "expected_objects": [],
+      "validation": [
+        "owned objects",
+        "finite geometry",
+        "opening/circulation project rules"
+      ],
+      "preview": "perspective"
+    },
+    {
+      "id": "presentation",
+      "depends_on": [
+        "lookdev"
+      ],
+      "components": [
+        "presentation"
+      ],
+      "method": "named material/camera data-blocks",
+      "capability": "presentation",
+      "expected_objects": [
+        "Camera_Interior",
+        "Light_Key"
+      ],
+      "validation": [
+        "owned objects",
+        "finite geometry",
+        "opening/circulation project rules"
+      ],
+      "preview": "perspective"
+    }
+  ],
+  "components": [
+    {
+      "id": "floor",
+      "capability": "floor",
+      "method": "project-specific layout over BMesh solids",
+      "depends_on": [],
+      "expected_objects": [
+        "Floor"
+      ]
+    },
+    {
+      "id": "walls",
+      "capability": "wall",
+      "method": "project-specific layout over BMesh solids",
+      "depends_on": [],
+      "expected_objects": [
+        "Floor"
+      ]
+    },
+    {
+      "id": "ceiling",
+      "capability": "ceiling",
+      "method": "project-specific layout over BMesh solids",
+      "depends_on": [],
+      "expected_objects": [
+        "Floor"
+      ]
+    },
+    {
+      "id": "storefront",
+      "capability": "glazing",
+      "method": "project-specific layout over BMesh solids",
+      "depends_on": [],
+      "expected_objects": [
+        "Storefront_LeftPane"
+      ]
+    },
+    {
+      "id": "circulation",
+      "capability": "circulation",
+      "method": "project-specific layout over BMesh solids",
+      "depends_on": [],
+      "expected_objects": [
+        "Zone_Entry"
+      ]
+    },
+    {
+      "id": "shelves",
+      "capability": "shelving",
+      "method": "project-specific layout over BMesh solids",
+      "depends_on": [],
+      "expected_objects": [
+        "Shelf_Row_0"
+      ]
+    },
+    {
+      "id": "checkouts",
+      "capability": "counter",
+      "method": "project-specific layout over BMesh solids",
+      "depends_on": [],
+      "expected_objects": [
+        "Checkout_0"
+      ]
+    },
+    {
+      "id": "fridges",
+      "capability": "cabinetry",
+      "method": "project-specific layout over BMesh solids",
+      "depends_on": [],
+      "expected_objects": [
+        "Checkout_0"
+      ]
+    },
+    {
+      "id": "lookdev",
+      "capability": "lookdev",
+      "method": "project-specific layout over BMesh solids",
+      "depends_on": [],
+      "expected_objects": []
+    },
+    {
+      "id": "presentation",
+      "capability": "presentation",
+      "method": "project-specific layout over BMesh solids",
+      "depends_on": [],
+      "expected_objects": [
+        "Camera_Interior"
+      ]
+    }
+  ],
+  "assumptions": [
+    "Materials and fixture details remain schematic"
+  ]
+}

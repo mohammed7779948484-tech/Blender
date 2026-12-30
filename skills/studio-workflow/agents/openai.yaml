@@ -1,0 +1,4 @@
+interface:
+  display_name: "سير عمل Blender"
+  short_description: "بناء مشاهد Blender على مراحل وفحص كل نسخة واستئناف العمل"
+  default_prompt: "استخدم $studio-workflow لاستئناف مشروع Blender أو تنظيمه ثم تنفيذ أول مهمة متاحة ومراجعة نتيجتها."

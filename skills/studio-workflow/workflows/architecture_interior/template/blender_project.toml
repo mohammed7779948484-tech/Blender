@@ -1,0 +1,8 @@
+[blender]
+version = "5.2.6"
+mode = "background"
+
+[coordinates]
+units = "METRIC"
+up = "Z"
+front = "negative_Y"
