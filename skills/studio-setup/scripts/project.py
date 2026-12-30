@@ -1,6 +1,6 @@
 """Repeat-safe studio workspace. Keep scripts split by production responsibility."""
 
-import argparse, json
+import argparse, json, sys
 from pathlib import Path
 from manage import STATE, SKILLS
 
@@ -66,6 +66,8 @@ def create(root, agent_notes=True):
 
 
 if __name__ == "__main__":
+    # Redirected output on Windows defaults to a legacy code page.
+    sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser()
     p.add_argument(
         "project",

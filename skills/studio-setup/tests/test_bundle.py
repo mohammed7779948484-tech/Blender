@@ -197,6 +197,25 @@ class Bundle(unittest.TestCase):
             for name in ("AGENTS.md", "CLAUDE.md"):
                 self.assertEqual((root / name).read_bytes(), template)
 
+    def test_arabic_paths_on_legacy_code_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            home = Path(d) / "محمد"
+            env = dict(
+                os.environ,
+                PYTHONIOENCODING="cp1252",
+                HOME=str(home),
+                USERPROFILE=str(home),
+                STUDIO_HOME=str(home / "state"),
+            )
+            shown = self.call(SCRIPTS / "project.py", "كرسي", env=env)
+            self.assertIn("كرسي", shown)
+            shown = self.call(
+                *(SCRIPTS / "manage.py", "Uninstall", "--agent", "Both"),
+                *("--skip-mcp", "--dry-run"),
+                env=env,
+            )
+            self.assertIn("محمد", shown)
+
     def test_preserve_custom_project_rules(self):
         for custom, missing in (("AGENTS.md", "CLAUDE.md"), ("CLAUDE.md", "AGENTS.md")):
             with self.subTest(custom=custom), tempfile.TemporaryDirectory() as d:

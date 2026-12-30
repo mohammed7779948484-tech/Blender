@@ -3,6 +3,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
+from unittest.mock import patch
 
 RUNNER = Path(__file__).resolve().parents[1] / "scripts/run_in_blender.py"
 
@@ -31,6 +32,12 @@ class Tools(unittest.TestCase):
                     self.assertEqual(p.returncode, 0, p.stdout[-500:] + p.stderr[-500:])
                     self.assertTrue(result.get("ok"))
                     self.assertIn("options", result)
+
+    def test_printed_text_survives_legacy_code_page(self):
+        with patch.dict(os.environ, PYTHONIOENCODING="cp1252"):
+            p, _ = run("--expr", "print('كرسي')")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("كرسي", p.stdout)
 
     def test_edit_check_and_export(self):
         with tempfile.TemporaryDirectory() as d:
