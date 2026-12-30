@@ -1,19 +1,21 @@
-# كيف تقرأ الفهرس
+# Selecting and verifying a capability
 
-هناك 148 بندًا في الجرد الأصلي، بينها أوامر مدمجة ومكتبات وإضافات ووظائف خارجية. خُصصت 13 خانة منفصلة لأدوات الاتصال، وأُضيفت عشر نتائج من البحث خارج الأرشيف. اتبع اسم الأداة أو رقم الصف، فالأرقام غير متصلة. لا تجعل رقم الصف معرّفًا لأولوية الاستخدام.
+The original 148 entries cover Blender operations, libraries, add-ons and external processes. Ten additional candidates and 13 connection references bring the total to 171. Search by name or original row number. Gaps in row numbers are intentional.
 
-| route | عدد | القاعدة |
+| Route | Count | How to use it |
 |---|---:|---|
-| background | 104 | مرشح لعملية مستقلة في Blender. أعد الفحص بالنسخة والمكتبات المتوفرة |
-| ui | 11 | أمر برمجي قد يحتاج نافذة أو محررًا أو سياقًا خاصًا. [دليل النافذة](ui-probes.md) |
-| external | 14 | يُختبر في Python المضيف أو برنامج مستقل. [دليل العمليات الخارجية](external-probes.md) |
-| hold | 19 | معلومات فقط. لا تثبيت آلي، لوجود قيد أو نقص دليل أو حاجة لدراسة منفصلة |
-| reference | 13 | مقارنة مراجع الاتصال، خارج حساب 148 |
-| candidate | 10 | إضافات ومكتبات اكتشفناها. سجل فحصها منفصل عن الأرشيف |
+| background | 104 | Test in a separate Blender process with the current version and libraries. |
+| ui | 11 | A scripted operation may require an editor or window. See [UI probes](ui-probes.md). |
+| external | 14 | Use host Python or a standalone program. See [external probes](external-probes.md). |
+| hold | 19 | Informational only. Restrictions or missing evidence preclude automatic installation. |
+| reference | 13 | Compare connection options separately from the original inventory. |
+| candidate | 10 | Verify newly identified extensions and libraries independently. |
 
-الحقول call وrequires وcheck وfallback توضح الاستدعاء وشروطه واختباره والبديل. قد يكون call صيغة مختصرة تحتاج سياقًا ومعاملات. لا تنفّذ نصوص الفهرس آليًا. recorded_status وevidence يصفان أدلة المصدر. بعض اختبارات المصدر تثبت التسجيل فقط. اعتمد على دليل العملية المحلية المحددة. اجتياز إنشاء لوحة لا يثبت نجاح تصدير HDRI أو التوافق مع أي إصدار لاحق.
+Read `call` as a pattern that may need additional context and arguments. Review `requires`, `check` and `fallback`. Never execute catalogue text blindly. Historical `recorded_status` and `evidence` may demonstrate registration alone. A successful panel creation test cannot establish HDRI export support or compatibility with a later build.
 
-## من البحث إلى التشغيل
+## From search to execution
+
+Run from the studio-toolkit folder. Preview installation first. Review source, license and Blender compatibility before applying. Close Blender for installation. The apply step may change local add-on preferences. Enable the component where needed and verify its effect separately.
 
 ~~~powershell
 py -3 scripts/search.py "LeoMoon" --details
@@ -23,23 +25,21 @@ py -3 scripts/verify.py --tool 210 --strict --out light.json
 py -3 scripts/search.py --report light.json --passed --details
 ~~~
 
-المعاينة هي الافتراضية. راجع الكود والمصدر والترخيص وملاءمة إصدار Blender قبل --apply. أغلق Blender قبل تثبيت المكونات، وثبّت ما يحتاجه المشهد فقط. عند استخدام --apply قد تتغير تفضيلات الإضافات المحلية. في جلسة مفتوحة فعّل الإضافة بعد التثبيت عند الحاجة، ثم اختبرها من جديد. لا يتم تسجيل نجاح محلي لمجرد اكتمال التثبيت.
+- Rows 201, 202, 204 and 210 use pinned GitHub archives. The installer verifies SHA-256 for downloaded and supplied ZIPs. Rigacar and Building Tools use legacy user add-on locations and preserve existing directories. Extensions use `user_default`.
+- When extensions.blender.org is reachable, the installer synchronizes and uses the official identifier. The store can choose a compatible version different from the archive. For a trusted local ZIP, match `blender_manifest.toml` and compare the checksum to an independent trusted source first.
 
-- الأربعة 201 و202 و204 و210 لها حزم GitHub مثبتة ببصمة SHA-256. يتحقق المثبت من البصمة سواء نزّل بنفسه أو استلم ملف ZIP مطابقًا. يضع Rigacar وBuilding Tools في إضافات المستخدم التقليدية دون استبدال مجلد قائم. يمرر إضافات الامتدادات إلى user_default. لا تُفعّل إضافة مجهولة.
-- عند توفر extensions.blender.org تتم المزامنة والتثبيت بالمعرّف الرسمي. قد يختار متجر Blender نسخة متوافقة تختلف عن الإصدار المسجل في الأرشيف. عند الحجب استعمل ZIP موثوقًا ببيان blender_manifest.toml مطابق. مثال بعد مقارنة البصمة بمرجع موثوق مستقل.
-  
 ~~~powershell
 py -3 scripts/install.py 63 --zip D:\Downloads\archimesh.zip --sha256 $trustedHash --apply
 ~~~
 
-- حزم PyPI تحتاج أمر uv وملف wheel متوافقًا مع Python الخاص بـBlender. يكتشف المثبّت مسار المفسّر ويلتزم بإصدار NumPy المدمج. يُنشئ مكتبة معزولة حسب إصدار Blender وPython ويعيد حل تبعيات الحزم المختارة. يحتاج مساحة لتخزين نسختين مؤقتًا. يعيد النسخة السابقة إذا فشل فحص الحزمة المضافة. أعد فحص الحزم السابقة بعد التغيير. لا تشغّل مثبّتَين على المسار نفسه معًا. المسارات المتقدمة عبر STUDIO_LIBS مخصصة لمجلد فارغ أو مملوك لهذه الأداة.
-- عند الحاجة لمكتبة خارجية ثقيلة استخدم بيئة مستقلة يديرها المشروع ومرّر مفسّرها إلى scripts/external/verify.py. لا يثبّت هذا الفاحص برامج خارجية. لا يحتاج المثال الأساسي أي إضافة.
-- شغّل scripts/discover.py مع --out ثم scripts/verify.py مع --all --jobs 2 --timeout 200 --out fresh.json لجرد كامل. يفتح كل اختبار خلفية عملية مصنع منفصلة وقد تستغرق الدفعة دقائق. بعض الفحوص تتطلب دعم الرسوميات. سجّل الفحوص الخارجية والواجهة بملفين آخرين. لتجنّب نتائج قديمة كرر الفحص بعد تحديث Blender أو الإضافة. لا تستعمل --strict مع --all إن كنت تتوقع بنودًا مستبعدة.
-- passed يعني أن الأثر المعيّن لوحظ. missing يعني تبعية غير متاحة. skipped يعني غياب اختبار مناسب أو مسار مختلف أو تخطيًا موضحًا بالسبب. failed يعني خطأ أو عدم تحقق النتيجة أو مهلة. استعمل --strict مع الأداة المطلوبة ووثّق الاختبار والنسخة في المشروع.
+- PyPI support requires `uv` and a wheel compatible with Blender's Python. The installer locates the interpreter, respects bundled NumPy and resolves dependencies into a Blender/Python-specific library. Allow space for two copies during replacement. A failed new-package check restores the previous library. Recheck earlier packages after a change. Avoid concurrent installers on the same path. Use `STUDIO_LIBS` only with an empty or installer-owned location.
+- Use a separate project environment for heavy external libraries. Pass its interpreter to `scripts/external/verify.py`. The probe installs nothing. The core Orbit recipe needs no add-on.
+- For a full inventory, run `py -3 scripts/discover.py --out inventory.json` followed by `py -3 scripts/verify.py --all --jobs 2 --timeout 200 --out fresh.json`. Background tests use separate factory-startup processes. Some require graphics support. Collect UI and external reports separately. Recheck after upgrades.
+- `passed` means the specific effect was observed. `missing` indicates an unavailable dependency. `skipped` requires reading the reason, such as a different execution route or absent probe. `failed` means an error, timeout or unmet condition. Use `--strict` for required tools. Avoid strict full runs when exclusions are expected.
 
-## تقرير قابل للبحث
+## Searchable reports
 
-افتح [الفهرس التجريبي](catalogue-ar.html) محليًا. لإنشاء نسخة من جهازك اجمع تقارير التشغيل من نفس البيئة. أضف تقرير النافذة عند توفره. عند تكرار الصف يُستخدم آخر تقرير لذلك الصف، فضع تقرير الخلفية أولًا. لا تُدخل تقارير تحتوي بيانات خاصة في ملفات ستشاركها.
+Open the [reference catalogue](catalogue.html) locally. Build a device report using results from the same environment. For duplicate rows, the last input wins, so supply background results first. Omit unavailable reports and remove private data before sharing.
 
 ~~~powershell
 py -3 scripts/report.py --report fresh.json --report external.json --report ui.json --out my-catalogue.html

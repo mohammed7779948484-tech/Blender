@@ -1,6 +1,6 @@
 ---
 name: archviz
-description: التصوير المعماري في Blender. Architectural visualization in Blender for interiors/exteriors with real-world scale, camera composition, PBR materials, and still/animation delivery.
+description: Architectural visualization in Blender for interiors/exteriors with real-world scale, camera composition, PBR materials, and still/animation delivery.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -13,13 +13,13 @@ metadata:
 
 # Archviz
 
-## قرار اللقطة
+## Shot decision
 
-قِس ارتفاع الباب وعرض البلاط وقارن بسياق البشر. ثبّت الأفق واختبر إزاحة العدسة الرأسية قبل إمالتها للعمارة.
+Use a known doorway, tile size and human reference to establish scale. Lock the horizon and test vertical lens shift before tilting the camera.
 
-**دليل القبول** — افحص عمودًا قرب الحافة وآخر في الوسط ووضوح فواصل المواد. في مشهد نزول متعمّد وثّق التقارب المنظوري المقصود.
+**Acceptance test.** Compare upright joints at the center and edges. Keep convergence only when it supports the intended view.
 
-للتنفيذ اقرأ [blender-scene-setup](../blender-scene-setup/SKILL.md). ابحث في [الكتالوج](../studio-toolkit/SKILL.md) قبل كتابة خوارزمية. في الجلسة الحية طابق أسماء الأدوات مع [MifBlender](../studio-mcp/SKILL.md). طبّق متطلبات الألعاب والتصدير أدناه عندما يستدعيها التسليم فقط. أعد للمدير نسخة الاختبار وما تغيّر وأي فرق باقٍ عن المرجع.
+For implementation, consult [blender-scene-setup](../blender-scene-setup/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
 
 Real-world scale architecture. Clean cameras. Believable materials. Delivery stills.
 

@@ -151,22 +151,26 @@ class Native(unittest.TestCase):
             API, "--symbol", "bpy.ops.mesh.primitive_cube_add", "--parameter", "size"
         )
         self.assertEqual(detail["details"]["property"]["unit"], "LENGTH")
-        self.assertEqual(
-            self.command(API, "--search", "مصباح")[0]["symbol"],
-            "bpy.ops.object.light_add",
-        )
-        self.assertIn(
-            "InstanceOnPoints",
-            self.command(
-                API, "--search", "توزيع عناصر على نقاط", "--source", "geometry_nodes"
-            )[0]["symbol"],
-        )
-        rows = self.command(API, "--search", "فتحة جدار")
-        self.assertTrue(
-            any(
-                r.get("toolkit_row") == 58 and r.get("local") == "unknown" for r in rows
+        for query in ("light source", "مصباح"):
+            self.assertEqual(
+                self.command(API, "--search", query)[0]["symbol"],
+                "bpy.ops.object.light_add",
             )
-        )
+        for query in ("instance objects on points", "توزيع عناصر على نقاط"):
+            self.assertIn(
+                "InstanceOnPoints",
+                self.command(API, "--search", query, "--source", "geometry_nodes")[0][
+                    "symbol"
+                ],
+            )
+        for query in ("wall opening", "فتحة جدار"):
+            rows = self.command(API, "--search", query)
+            self.assertTrue(
+                any(
+                    r.get("toolkit_row") == 58 and r.get("local") == "unknown"
+                    for r in rows
+                )
+            )
         self.command(API, "--symbol", "not.an.operator", fail=True)
 
 

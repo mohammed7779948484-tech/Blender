@@ -1,17 +1,17 @@
-# التحقق من أدوات واجهة Blender على Windows
+# Windows Blender UI checks
 
-استخدم هذا المسار لأدوات الكتالوج ذات التصنيف `ui` فقط. يتطلب Python 3.11 أو أحدث ونسخة Blender موثوقة وسطح مكتب Windows تفاعليًا عند التشغيل الفعلي. افتح PowerShell في جذر مهارة `studio-toolkit`.
+Some `ui` operations require an editor, selection or graphics context. Use Python 3.11+ and a local Windows Blender installation. Run these PowerShell examples from studio-toolkit.
 
-## معاينة من دون فتح Blender أو كتابة تقرير
+## Preview without opening a window
 
 ```powershell
 py -3 -B scripts/ui/verify.py --all
 py -3 -B scripts/ui/verify.py --tool 86 --tool "Node Wrangler"
 ```
 
-تعرض المعاينة أسماء الأدوات ومتطلبات الإثبات والبدائل. تعني `planned` أن الاختبار متاح للمحاولة. تفحص المعاينة ملفات تعريف الإضافات المحلية فقط ولا تستورد كودها. المسار الافتراضي هو مجلد `blender_org` داخل `BLENDER_USER_EXTENSIONS` ثم `BLENDER_USER_RESOURCES\extensions` ثم `%APPDATA%\Blender Foundation\Blender\5.2\extensions`. مرّر `--extensions` لتحديد مجلد `blender_org` الصحيح إذا تغيرت نسخة Blender أو موقع التخزين.
+A dry run returns `planned`. It writes no report and establishes no operation success. The runner looks for `blender_org` in `BLENDER_USER_EXTENSIONS`, `BLENDER_USER_RESOURCES\extensions` and `%APPDATA%\Blender Foundation\Blender\5.2\extensions`. Supply `--extensions` with the correct `blender_org` folder for another location or Blender version.
 
-## تشغيل اختياري في نوافذ معزولة
+## Optional isolated execution
 
 ```powershell
 $exe = Join-Path $env:ProgramFiles "Blender Foundation\Blender 5.2\blender.exe"
@@ -20,25 +20,25 @@ py -3 -B scripts/ui/verify.py --blender $exe --tool "Motion Tracking" --tool "No
 (Get-Content -Raw -Encoding UTF8 $report | ConvertFrom-Json).results | Format-Table row,name,status,evidence,reason -Wrap
 ```
 
-- استبدل خياري `--tool` بـ `--all` لتغطية الأدوات الإحدى عشرة. أعطِ كل جولة اسم تقرير جديدًا. يقبل `--blender` ملف التنفيذ، أو استخدم `BLENDER_EXE`.
-- يفتح المشغّل نافذة مستقلة لكل اختبار متاح، باستخدام إعدادات المصنع ومشهد مؤقت ومجلدات تفضيلات مؤقتة ونسخة من الإضافة المعنية. لا يفتح مشروعك ولا يتصل بجلسة MCP ولا يحفظ تفضيلاتك. اترك النافذة دون تدخل إلى أن تغلق.
-- يطلب المشغّل من Blender العمل دون اتصال وتعطيل التشغيل التلقائي. تظل الإضافات برامج تعمل بصلاحيات حسابك. استخدم إضافات موثوقة فقط. يمتنع المشغّل عن نسخ الملفات المرتبطة ويترك UVgami بحالة `skipped` حتى تراجع محرّكه الأصلي وتضيف `--allow-helpers`.
-- المهلة الافتراضية 150 ثانية لكل عملية، قابلة للضبط عبر `--timeout`. الفشل يعيد رمز الخروج 2. مع `--strict` يشمل ذلك الحالات المفقودة والمتخطاة. افحص السجل لكل صف حتى عند رمز خروج صفر.
+- Repeat `--tool` for individual tests or use `--all`. Give each run a fresh report path. Supply `--blender` or `BLENDER_EXE`.
+- Each available test uses a separate window, factory settings, a temporary scene and preferences, and a copy of the relevant add-on. It leaves the user project, MCP session and saved preferences alone. Let each window close on its own.
+- The runner requests offline mode and disables automatic execution. Extensions still run with user permissions. Use trusted components only. Linked files are excluded. UVgami stays skipped until its native helper has been reviewed and `--allow-helpers` supplied.
+- Each process has a 150-second default timeout, adjustable with `--timeout`. Failures return 2. Strict mode also treats missing and skipped items as unsuccessful. Read each record even when the process exits successfully.
 
-## متى يجوز استعمال النتيجة
+## Interpret the evidence
 
-اقبل فقط تقريرًا حديثًا من `mode=ui` وصفًا حالته `passed` مع دليل `evidence` مطابق للعملية المطلوبة ونسخة البرنامج والإضافة على الجهاز. لا ترقِّ صلاحية الأداة تلقائيًا إلى العمل بالخلفية. لا تغيّر ملفات الكتالوج الأصلية. اختبر مجددًا بعد تغيير الإصدار. عند `missing` أو `skipped` أو `failed` اقرأ `reason` واستخدم `fallback` أو عالج المتطلب قبل إعادة الاختبار. لا يثبت نجاح اختبار واحد بقية أوامر الإضافة.
+Require a recent `mode=ui` report with `passed`, relevant `evidence` and matching Blender and extension versions. A UI result applies only to the tested operation and context. Keep the source catalogue unchanged. Retest after upgrades. Read `reason` and `fallback` for missing, skipped or failed entries.
 
-| الأداة | الدليل المطلوب في الاختبار |
+| Tool | Required result |
 |---|---|
-| Motion Tracking | مسار نقطة تتحرك 6 بكسلات في الإطار في ملف AVI محلي، مع خطأ لا يزيد عن بكسلين في كل محور عبر 11 إطارًا متتاليًا على الأقل. لا يشمل حل الكاميرا. |
-| ND | ربط معدّل الفرق بالقاطع وتطابق الحجم المتبقي مع حجم التقاطع المتوقع. |
-| EdgeFlow | تحريك رؤوس الحلقة المحددة وحدها بعد استدعاء واحد. |
-| Modern Primitive | إنشاء ترس ذي أوجه ومدخلات Geometry Nodes قابلة للتعديل. |
-| Extra Curve Objects | قياس أربع لفّات من إحداثيات المنحنى والبقاء في وضع الكائن. |
-| Node Arrange | فصل العقد إلى ثلاثة أعمدة على الأقل مع سلامة الوصلات الثلاث. |
-| Node Wrangler | إدراج عقدة Reroute بين Noise وRamp وبقاء الاتصال بالمخرج. |
-| MeasureIt | تخزين القياس على رأسي الحافة الصحيحة بطول وحدتين. ظهور القياس في الرندر يحتاج مراجعة مستقلة. |
-| Ucupaint | وجود طبقة Rust بنوع NOISE ومزج MULTIPLY في المجموعة المتصلة بلون الخامة. |
-| UVgami Lite | انطلاقًا من مجسّم بلا UV، انتهاء المحرّك وتطابق عدد الحلقات ووجود مساحة فعلية. افحص التداخل لاحقًا. |
-| Mat-Baker | انتهاء المهمة واستقرار أربع خرائط قابلة للفك بالأبعاد نفسها للون والخشونة والمعدنية والاتجاهات. راجع محتوى الصور بصريًا بعد ذلك. |
+| Motion Tracking | A local AVI point moving 6 px per frame stays within two pixels per axis for at least 11 consecutive frames. Camera solving is separate. |
+| ND | A difference modifier references its cutter and leaves the expected volume. |
+| EdgeFlow | Only the selected loop vertices move after one call. |
+| Modern Primitive | A gear has evaluated faces and editable Geometry Nodes inputs. |
+| Extra Curve Objects | Curve coordinates demonstrate four turns and Object Mode is preserved. |
+| Node Arrange | At least three node columns with all three links intact. |
+| Node Wrangler | A reroute connects Noise to Ramp while preserving the output path. |
+| MeasureIt | The record references the correct two vertices of a two-unit edge. Render visibility requires a separate check. |
+| Ucupaint | A Rust layer with NOISE and MULTIPLY exists in the group connected to material color. |
+| UVgami Lite | From a mesh without UVs, the helper completes with matching loops and positive area. Inspect overlap separately. |
+| Mat-Baker | Four stable, decodable maps of equal dimensions cover base color, roughness, metallic and normals. Inspect image content visually. |

@@ -1,4 +1,4 @@
 interface:
-  display_name: إعداد الاستوديو
-  short_description: إعداد الاستوديو للأعمال السينمائية وفحص النتيجة في Blender
-  default_prompt: استخدم $studio-setup من أجل إعداد الاستوديو، وتحقق من النتيجة على نسخة العمل.
+  display_name: "Studio Setup"
+  short_description: "Install studio skills and prepare Blender workspaces"
+  default_prompt: "Use $studio-setup to verify the selected client's installation and prepare a resumable project without overwriting existing files."

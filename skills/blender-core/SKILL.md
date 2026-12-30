@@ -1,13 +1,15 @@
 ---
 name: blender-core
-description: Run bpy in Blender 5.2 LTS or 5.3 via MCP or headless CLI. Inspect a .blend, find tools, resolve API errors or plan a complete project from blockout or generated mesh to a game-ready character, baked prop with LODs, or finished shot.
+description: "Execute and verify Blender 5.2 LTS or 5.3 operations through bpy, MCP or the headless CLI. Use for technical inspection, file execution, tool discovery and API troubleshooting. Creative projects start with staged-production-director."
 license: MIT
 metadata:
   author: blender-agent-skills
   version: "2.1.3"
 ---
 
-# Blender for agents
+# Blender execution and diagnostics
+
+For creative work, start with the [Production Director](../staged-production-director/SKILL.md). Use this skill to execute its current assignment, resolve technical dependencies and return evidence. Standalone technical inspections can begin here.
 
 Supports Blender 5.2 LTS and 5.3. Prefer 5.3.1 for work in the 5.3 series. [Patch guidance](references/api-changes-5x.md#blender-531) covers differences from 5.3.0. Choose one execution path and load only the specialist relevant to the next decision.
 

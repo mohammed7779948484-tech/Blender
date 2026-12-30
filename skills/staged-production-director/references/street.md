@@ -1,33 +1,32 @@
-# مثال تطبيقي من شارع فارين
+# Varenne street workflow
 
-استخدم الجدول خريطة تبعيات للمدير. اختر العمود المناسب للمشروع. إذا كان ملف المدينة موجودًا وطلب المستخدم تحريكه، ابدأ بتدقيق الملف في العمود الثاني. لا تُعد بناء المدينة. غيّر الترتيب عند اختلاف التبعيات.
+Choose the column that matches the actual starting point. For an existing city, audit the saved scene and preserve its architecture. These two rounds illustrate dependencies. Adjust the order to fit the project.
 
-| ترتيب المراجعة | شارع من الصفر ← دليل القبول | تحريك شارع قائم ← دليل القبول |
+| Review | Build a new street | Animate an existing street |
 |---|---|---|
-| ١ | كتل ومقياس وكاميرا ← صورة رمادية وخطوط رأسية سليمة | جرد المدينة ← خريطة العوائق ووحدات القياس |
-| ٢ | الطريق والأرصفة ← معبر يصل إلى رصيفين | صلاحية مسار القيادة ← قياس خلو الحارات وصورة علوية |
-| ٣ | تقسيم الواجهات ← فتحات ذات عمق وواجهات أرضية متاحة | هيكل السيارة ← لقطة خلفية تكشف النسب والانعكاسات |
-| ٤ | الأسقف ← خط سماء واضح | العجلات ← اختبار دورة كاملة وتلامس الطريق |
-| ٥ | الشرفات والمصاريع ← تنويع دون حجب الفتحات | المسارات ← إحداثيات واتجاهات وهوامش خلو |
-| ٦ | المقاهي والمتاجر ← مدخل واضح ولافتة مقروءة | قيادة السيارة الرئيسية ← مسافة وسرعة ودوران متّسقة |
-| ٧ | الضوء العام ← مقارنة اتجاهات بنفس الكاميرا | حركة المرور ← قياس أقرب تقابل مع المرايا |
-| ٨ | الخامات ← فحص المقياس والتكرار واللمعان | انتقال الكاميرا ← مسار سلس يخلو من الاصطدام |
-| ٩ | الأثاث ← ممر صالح للمشاة | توجيه العدسة ← لقطات عند الدخول والتجاوز والخروج |
-| ١٠ | الأشجار والنباتات ← ظلال وخلو مسار الحركة | تصحيح ما ظهر عن قرب ← مقارنة بنفس الإطار |
-| ١١ | المركبات والدراجات ← تموضع وظلال تماس | الإضاءة السينمائية ← اتساق اللقطة المرتفعة والمنخفضة |
-| ١٢ | إخراج صورة ← إعادة فتح المصدر وفحص الدقة | تجميع اللقطة ← إعادة فتح الحركة، ثم تصيير واختبار التصدير |
+| 1 | Check masses, scale and verticals in a clay view. | Inventory units, obstacles and exposed surfaces. |
+| 2 | Connect a crossing to both sidewalks. | Measure lane clearance in a plan view. |
+| 3 | Give openings depth and keep shopfronts accessible. | Check hero proportions and reflections from behind. |
+| 4 | Assess the roofline against the sky. | Test a full wheel turn and road contact. |
+| 5 | Vary balconies and shutters without blocking openings. | Measure route coordinates, directions and clearance. |
+| 6 | Check shop entrances and sign readability. | Match hero distance, speed and wheel rotation. |
+| 7 | Compare light directions from a locked view. | Measure opposing traffic clearance including mirrors. |
+| 8 | Inspect material scale, repetition and gloss. | Test smooth camera travel and collision clearance. |
+| 9 | Preserve pedestrian access around furniture. | Inspect framing at entry, pass and exit. |
+| 10 | Verify tree shadows and clear movement paths. | Repair visible close-up defects and match the test frame. |
+| 11 | Check parked vehicle placement and contact shadows. | Match light and atmosphere across high and low views. |
+| 12 | Reopen the still scene and verify output resolution. | Reopen the assembled animation, render and test the export. |
 
-## كيف تقود الملاحظة إلى التكليف
+## Let the preview determine the next brief
 
-في التجربة كشف منظر التتبع ضعف تفاصيل السيارات المركونة. كانت مقبولة من بعيد. عالج الوكيل السيارات القريبة واختبر الإطار 145 قبل متابعة الإضاءة. هذه صياغة عربية توضيحية لذلك القرار:
+The tracking view exposed shallow parked cars that had looked adequate from a distance. The director requested a matched comparison before lighting work.
 
-> افتح نسخة التصوير الحالية. عند الإطار 145 تبدو مؤخرات السيارات القريبة مسطحة. استبدل النماذج القريبة ضمن أول 40 مترًا بنسخ ثابتة مشتقة من هندسة السيارة المفصّلة. ضع التعديل في curbside.py. نوّع الطلاء والحمولات، واترك موقفًا فارغًا. ثبّت حركة السيارات والكاميرا. لا تنسخ مفاتيح الحركة إلى النسخ الثابتة. أعد تصيير الإطار نفسه وتحقق من بقاء الحارة خالية. أعد الصورة وقياس الخلو ثم توقف.
+> At frame 145, the nearest parked cars have flat rear panels. Replace the first 40 m of nearby proxies with static variants derived from the detailed vehicle. Work in `curbside.py`. Vary paint and loads and leave one empty space. Preserve moving traffic and camera animation. Strip animation from the parked copies. Render the same frame and measure lane clearance. Return both results, then stop.
 
-إذا ظهر تداخل، حدّد السيارة والإطار وحدودها ومقدار التداخل. صحّح موضع النسخة الثابتة ثم افحص اللقطة من جديد. لا تغيّر العدسة لإخفاء الخطأ.
+If a car intersects traffic, identify the frame, bounds and overlap. Move the static copy and rerun the test. Keep framing fixed.
 
-## ما تعلّمناه من التجربة
+## Lessons from this production
 
-- في النسخة الثابتة تجمعت الأوامر في ملف إنشاء واحد. احتُفظ بنسخ تاريخية مرقمة منه. اعتمد في المشاريع الجديدة البنية الوظيفية التي استُخدمت عند التحريك منذ البداية.
-- في تجربة الحركة عبرت السيارة الرئيسية 54 مترًا تقريبًا، وانتقلت الكاميرا من ارتفاع 22 مترًا إلى 1.91 متر. كانت النتيجة 192 إطارًا بمعدل 24 إطارًا في الثانية. هذه قياسات مثال وليست إعدادات افتراضية لكل مشروع.
-- تحقق المدير من الملفات وتولّى الصوت والتصيير والترميز بعد تجميع المنفّذ. ميّز دائمًا بين انتهاء التكليف الأخير وتسليم منتج صالح للمشاهدة.
-- راجع [نصوص التكليفات الفعلية للتحريك](motion-briefs.md) عند الحاجة إلى أمثلة باللغة الإنجليزية. المسارات والأرقام خاصة بالتجربة. عدّلها لتطابق البيئة الحالية. احتفظ بهذا المرجع عند المدير فقط.
+The still used one large script with numbered backups. The motion project separated responsibilities. Start new projects with functional modules. In this example the hero traveled about 54 m and the camera descended from 22 m to 1.91 m over 192 frames at 24 fps. These measurements belong to this shot.
+
+After assembly the director verified files and handled sound, rendering and encoding. Delivery still required playback checks. Keep the [archived motion briefs](motion-briefs.md) with the director as examples. Replace their paths and assumptions for new work.

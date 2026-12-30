@@ -1,35 +1,37 @@
-# تقرير قبول الإصدار الرابع
+# Reference run and evidence limits
 
-اختبارات فعلية على Linux x86_64 مع Blender 5.2.6 LTS وPython 3.13.13 داخله وPython 3.12.14 خارجه. هذا سجل للمراجعة، ولا يمنح إذن التفعيل على جهاز آخر. [الفهرس العربي القابل للبحث](catalogue-ar.html) · [دليل كل صف وإصدارات المكتبات](validation.json).
+These archived observations come from Linux x86_64, Blender 5.2.6 LTS, Blender Python 3.13.13 and external Python 3.12.14. Recheck the intended operation on the target machine. See the [searchable catalogue](catalogue.html) and [per-row evidence and library versions](validation.json).
 
-| المجموعة | بنود | نجح | غير متاح | متخطى |
+| Group | Entries | Passed | Missing | Skipped |
 |---|---:|---:|---:|---:|
-| خلفية Blender من الأرشيف | 104 | 74 | 29 | 1 |
-| عمليات خارجية من الأرشيف | 14 | 10 | 0 | 4 |
-| نافذة Windows | 11 | 0 | 0 | 11 |
-| معلّق | 19 | 0 | 0 | 19 |
-| **إجمالي الجرد الأصلي** | **148** | **84** | **29** | **35** |
-| اكتشافات جديدة | 10 | 6 | 0 | 4 |
-| مراجع اتصال منفصلة | 13 | 0 | 0 | 13 |
+| Original Blender background | 104 | 74 | 29 | 1 |
+| Original external processes | 14 | 10 | 0 | 4 |
+| Windows UI | 11 | 0 | 0 | 11 |
+| On hold | 19 | 0 | 0 | 19 |
+| **Original inventory** | **148** | **84** | **29** | **35** |
+| Additional candidates | 10 | 6 | 0 | 4 |
+| Connection references | 13 | 0 | 0 | 13 |
 
-المجموع 90 نجاحًا لوظيفة محددة من 158 بندًا وظيفيًا. فحص MCP حي مستقل عن هذا المجموع. كان الأرشيف يسجّل PASS لـ143 بندًا وPARTIAL لبند واحد وNOT_TESTED لأربعة. لا نقارن هذه الأرقام كمعدل تراجع لأن البيئة ونوع الفحص مختلفان. يتضمن الجرد أدوات Blender المدمجة ومكتبات Python، وبعض الفحوص تتناول إعداد وظيفة فقط. مثال Mantaflow أثبت إعداد نطاق غاز، دون خبز محاكاة طويلة.
+In total, 90 of 158 functional entries passed a specific probe. Live MCP checks are separate. The supplied archive listed 143 PASS, one PARTIAL and four NOT_TESTED. Different environments and test definitions prevent a direct regression comparison. Some probes establish configuration only. For example, the Mantaflow check configured a gas domain without baking a long simulation.
 
-## أمثلة من أدلة الاختبار
+## Selected observations
 
-| المصدر أو الوظيفة | المشاهدة | ما لم يُثبت |
+| Tool or project | Observed | Still unverified |
 |---|---|---|
-| 201 Rigacar | هيكل من 5 إلى 55 عظمة مع تحكم بالعجلات | ربط مركبة جاهزة وخبز مسار كامل |
-| 202 Building Tools | مساحة مخطط 16 وحدة مربعة | بناء مبنى بكل تفاصيله |
-| 204 Camera Shakify | إضافة طبقة وتغيّر مصفوفة الكاميرا عبر 3 عينات | ملاءمة شدة الاهتزاز للقطتك |
-| 208 svgpathtools | طول نصف دائرة بنصف قطر متر يساوي 3.14103 م | استيراد SVG كامل |
-| 209 OpenTimelineIO | تحويل 72 إطارًا والعودة وظهور القطع التالي عند 49 | تبادل ملفات الوسائط |
-| 210 LeoMoon LightStudio | إنشاء استوديو ولوحة وضبط شدة عقدة الخامة إلى 3.5 | كل أوامر الإضافة أو جودة إضاءة منتج بعينه |
-| MifBlender 1.5.8 | اتصال محلي حقيقي عبر stdio، اكتشاف أوامر، قراءة المشهد، وبناء شجرة ثم إعادة قياسها | إعدادات العميلين على Windows |
-| مشروع المترو | إعادة فتح 1159 عنصرًا وقياس 72 إطارًا، وفحص ثلاثة أجزاء عبر qa_check، ومراجعة صورة بالكاميرا | تصيير فيديو نهائي، أو فحص كل جسم في اللقطة |
-| مشروع الشارع | إنشاء وحفظ مشهد تجريبي من 794 عنصرًا | واقعية شارع مكتمل أو محاكاة مرور |
+| 201 Rigacar | Armature grew from 5 to 55 bones with wheel controls. | Binding a finished vehicle and baking a full path |
+| 202 Building Tools | Floor plan area of 16 square units | A fully detailed building |
+| 204 Camera Shakify | Added a layer and observed a camera matrix change across three samples. | Appropriate shake for a specific shot |
+| 208 svgpathtools | A semicircle of radius 1 m measured 3.14103 m. | Full SVG import |
+| 209 OpenTimelineIO | A 72-frame round trip retained the next cut at 49. | Media exchange |
+| 210 LeoMoon LightStudio | Created a studio and panel and set material node intensity to 3.5. | Other operations and product lighting quality |
+| MifBlender 1.5.8 | Local stdio connection, discovery, scene read, tree creation and readback | Live Windows client setup |
+| Orbit | Reopened 1,159 objects, measured 72 frames, checked three parts with qa_check and reviewed one camera image. | Final movie and every object in the scene |
+| Street | Generated and saved a 794-object test scene. | Finished realism and traffic simulation |
 
-فشل تنـزيل حزم من متجر Blender في البيئة الحالية بخطأ HTTP 403. ثبّتنا حزمًا مستقلة في بيئة تجريبية وفُحص مسار ZIP المحلي، مع اختبار تثبيت Rigacar وCamera Shakify بهذه الطريقة. لم تكن 29 تبعية متاحة أو قابلة للتسجيل في جلسات الخلفية. غاب اختبار مخصص لبند Molecular Nodes. اختبارات الأدوات الخارجية المتخطاة تخص PyTorch وTransformers وDiffusers ونسخة bpy المستقلة. لا تحتاج وصفة المترو هذه الحزم.
+## Environment limits
 
-تحققنا من تشغيل خطة فحص الواجهة دون تنفيذ على Windows. نجح منطق تجربتي Motion Tracking وNode Wrangler بسياق محرر على Linux. لا يدخلان في أرقام نجاح نافذة Windows. اختُبرت دورة الربط والمعاينة والتكرار والتحقق والتحديث والإزالة ببيئة منزلية مؤقتة عبر PowerShell 7 على Linux مع تخطي تثبيت MCP. اختُبر خادم MifBlender نفسه في جلسة محلية معزولة. لم تُختبر روابط NTFS أو تسجيل عميل Windows فعليًا. لم يُجر تثبيت على جهاز المستخدم.
+The extension store returned HTTP 403 in the reference environment. Separate packages were tested in isolation, including local ZIP installation of Rigacar and Camera Shakify. Background sessions lacked 29 dependencies or could not register them. Molecular Nodes lacked a dedicated probe. External checks skipped PyTorch, Transformers, Diffusers and standalone bpy. Orbit runs without them.
 
-أُعيد بناء وصفة المترو من الملفات النهائية. تحقق الاختبار من حفظ نسخة مشتقة دون تغيير بايتات المصدر، ومن رفض طلب غير معروف. نجحت دورة تسجيل Mif في ملف إعداد Codex مؤقت ثم فحصه وإزالة مدخل Mif مع بقاء مدخل تجريبي آخر. تم ذلك على Linux مع --no-addon بصورة منفصلة عن اختبار خادم Blender.
+UI planning was checked without an actual Windows run. Motion Tracking and Node Wrangler logic worked in a Linux editor context and remain outside the Windows pass count. PowerShell 7 on Linux exercised link planning, repeated installation, verification, update and removal with an isolated home and MCP setup skipped. The MifBlender server was checked separately in a local session. NTFS junctions and actual Windows client registration remain unverified.
+
+Rebuilding Orbit demonstrated a derived scene without changing source bytes and rejection of an unknown operation. In a separate Linux test with `--no-addon`, Mif registration in a temporary Codex configuration was verified and removed while preserving another entry. These historical tests made no installation on a user's computer.

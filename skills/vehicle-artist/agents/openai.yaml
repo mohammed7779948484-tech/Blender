@@ -1,4 +1,4 @@
 interface:
-  display_name: تصميم المركبات
-  short_description: تصميم المركبات للأعمال السينمائية وفحص النتيجة في Blender
-  default_prompt: استخدم $vehicle-artist من أجل تصميم المركبات، وتحقق من النتيجة على نسخة العمل.
+  display_name: "Vehicle Design"
+  short_description: "Build vehicle proportions, panels and wheel assemblies"
+  default_prompt: "Use $vehicle-artist to build vehicle proportions, panels and wheel assemblies and return a comparison for the Production Director."

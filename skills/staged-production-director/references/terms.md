@@ -1,82 +1,78 @@
-# اختيار المصطلح من أثره
+# Realism techniques in context
 
-ابدأ بالملاحظة ثم فرضية السبب ثم التقنية ثم الفحص. اختر أقل تدخل يحل المشكلة. اقرأ الأقسام بالترتيب عند التعلّم، وارجع إلى القسم المعني عند التنفيذ. الأرقام أدناه أمثلة تجريبية.
+Choose a technique because it changes something the audience can see or a constraint you can measure. The order follows dependencies. The [broader glossary](production-language.md) covers planning, geometry, editorial and delivery.
 
-## كيف ترتّب تقنيات الواقعية في لقطة واحدة؟
+## A connected example with twelve techniques
 
-العدد 12 في قائمة المؤثرات يصف تقنيات ممكنة. عدد قرارات الإنتاج أو تكليفات الوكيل يتبع هدف المشروع. قد يتطلب تصحيح عجلة أكثر من تكليف، وقد تنجح لقطة كاملة بلا محاكاة.
+Consider a vehicle crossing uneven ground in a storm. First approve the reference, blockout and rough motion. The twelve techniques below are optional. The number of assignments depends on the shot, and a single contact problem may require several tests.
 
-تخيّل طريقًا ممطرًا عليه سيارة تمر قرب مظلّة. البطل هو السيارة. بعد اعتماد المرجع والكتل والحركة التقريبية، رتّب العمل كما يأتي.
+1. Establish terrain scale before **Noise Displacement**. Limit amplitude, preserve intentional flat areas and verify the evaluated contact surface. Keep asphalt grain in the shader unless it changes the silhouette or contact.
+2. Use **PBR Materials** for surface response and **Normal Maps** for fine detail. Check roughness before considering **Planar Reflections** on a flat wet area. Test actual renderer support. Cycles can trace the reflection directly.
+3. Populate repeating objects with instances after scale and exclusion zones are stable. In Blender, use linked data or Geometry Nodes. Claim **GPU Instancing** only after verifying the renderer and device actually use that path.
+4. Sample the finished road for **Raycast Suspension**. Use **Inverse Kinematics** to hold a driver's hands on the steering wheel once the controls move.
+5. Drive **Cloth Simulation** from the accepted motion and collision geometry. Trigger spray at contact. Treat **GPU Particles** as an implementation choice requiring runtime evidence.
+6. Build **Volumetric Clouds** only if the sky is visible. Synchronize **Fractal Lightning** with an illumination change. Use **Voronoi Fracture** only for a motivated break, with impact timing, interior faces and debris motion.
 
-1. ابدأ بمقطع طريق قصير. استخدم **Noise Displacement** للنتوء الذي يغيّر الهندسة فعلًا. ثبّت سطح التصادم. إن كانت التفاصيل بحجم حبّات الإسفلت أبقها في التظليل.
-2. عاير **PBR Materials** ثم **Normal Maps** فوق هندسة معتمدة. افحص انعكاس أعمدة الشارع. إذا كانت بركة مستوية ويفقد المحرك انعكاسًا خارج الشاشة فاختبر **Planar Reflections**. في Cycles افحص انعكاس الخامة ومسارات الضوء أولًا.
-3. بعد صحة أصل المصباح اختبر **GPU Instancing** حيث يدعمه المحرك. في Blender ابدأ بنسخ هندسية مشتركة. مشاركة الشبكة لا تثبت آلية تنفيذ محددة على الجهاز.
-4. اربط العجلة بسطح الطريق باستخدام **Raycast Suspension** إن كانت التضاريس تستدعيه. بعد ثبات المقود استخدم **Inverse Kinematics** ليد سائق مرئي فقط. عند تغيير التعليق راجع المقود وتماس اليد.
-5. الآن ثبّت اتجاه الريح ونقاط تعليق المظلة لـ**Cloth Simulation**. استخرج لحظات ملامسة الماء من العجلة لتوقيت الرذاذ. **GPU Particles** اختيار مرتبط بدعم النظام، ويصلح بديل جسيمات آخر عند تطابق الهدف وغياب شرط العتاد.
-6. إذا كانت السماء تقود الضوء، اختبر **Volumetric Clouds** مبكرًا بنسخة خفيفة قبل إقفال الإضاءة، ثم ثبّت حسابها. لا تستدعِ **Fractal Lightning** من مجرد المطر، ولا **Voronoi Fracture** من مجرد مرور سيارة. إذا نصّ الحدث على صدمة تكسر زجاجًا، جهّز القطع قبل حساب التصادم وأطلقها عند الصدمة ثم زامن الجسيمات التابعة.
+If the brief changes to a parked vehicle in clear weather, retain the surface, contact and image checks. Remove unused effects.
 
-**اختبار فهم الترتيب**. إذا استبدلت الإزاحة بخريطة اتجاه سطح على طريق مسطح بالفعل، فلن يتغير ارتفاع العجلة استجابة للنقش. إذا بدأ الرذاذ قبل تلامس العجلة، راجع مصدر الانبعاث والزمن قبل زيادة عدد الجسيمات.
+## Form and composition
 
-## التخطيط والحجم
-
-| المصطلح | متى ولماذا | ما تطلبه وكيف تختبره |
+| Term | Action | Proof |
 |---|---|---|
-| Silhouette — الهيئة الخارجية | قبل النقوش حين يلتبس شكل البطل | اعرضه بلون موحد بحجم مصغّر. إن اختفى تميّزه فعدّل النسب أو زاوية الرؤية |
-| Negative Space — الفراغ المحيط | حين يحتاج العنوان لمكان أو يندمج البطل بالخلفية | احجز مساحة هادئة وافحص النص الأطول في النسب الأفقية والعمودية المطلوبة |
-| Leading Lines — خطوط توجيه النظر | إذا تشابكت الواجهات ولم يظهر اتجاه الطريق | اجعل حواف الرصيف تقود إلى الهدف وتحقق أين تتلاقى في الصورة |
-| Blocking — توزيع الكتل | قبل التفاصيل لإثبات الحجم والعلاقات | ضع سيارة بديلة بالأبعاد الصحيحة. قارن عرضها بالمسار والأبواب |
-| Bevel — شطف الحواف | عندما تبدو حافة صلبة حادة بلا انعكاس | اضبط الشطف بحجم يوافق المادة. اختبر شريط الضوء عن قرب |
-| GPU Instancing — رسم نسخ مشتركة على المعالج الرسومي | عند تكرار مصابيح وأشجار بعد قبول الأصل | شارك الهندسة وغيّر التحويلات. قارن الذاكرة وزمن الإطار بنفس الكادر. تحقّق من آلية المحرك قبل نسبة التحسن إلى GPU |
-| LOD — مستويات التفصيل | بعد معرفة أقرب ظهور وحجم العنصر بالبكسل | استخدم نسخة أخف بعيدًا وافحص الانتقال أثناء الاقتراب بحثًا عن قفزة |
+| Silhouette | Read the object as a filled outline before adding details. | Identify it from front, side and three-quarter views at display size. |
+| Negative Space | Preserve quiet areas around the focal point and text. | Check that edges and moving props never merge with the subject unintentionally. |
+| Leading Lines | Use rails, curb edges or light bands to guide attention. | Trace where the lines lead in the final crop. |
+| Blocking | Set major masses, poses and movement with proxies. | Test opening, closest approach and exit before investing in detail. |
+| Bevel | Round a manufactured edge to a plausible radius. | Sweep a highlight across it and inspect the silhouette for inflated proportions. |
+| GPU Instancing | Reuse geometry with per-instance transforms. | Compare memory and render cost for the same view. Linked objects alone establish data sharing only. |
+| LOD | Select levels of detail by projected size. | Inspect transitions in motion for silhouette popping and material changes. |
 
-## السطح والانعكاس
+## Surface response
 
-| المصطلح | القرار | الاختبار |
+| Term | Action | Proof |
 |---|---|---|
-| PBR Materials — خامات قائمة على مبادئ فيزيائية | ابدأ بلون أساسي بلا ظلال مرسومة واضبط المعدنية والخشونة وفق المادة. عالج خرائط القيم كبيانات وفق ترميزها | حرّك ضوء الاختبار. تحقق أن اللمعة تتحرك وأن الخرسانة لا تعكس كالمعدن |
-| UV Mapping وTexel Density — توزيع الخريطة وكثافتها | قبل إضافة التآكل وحّد مقياس نسيج الطوب | ضع شبكة اختبار ثم قارن حجم البلاطة بين واجهتين وافحص التمدد |
-| Roughness — الخشونة | إذا بدا الطلاء بلاستيكيًا، غيّر انتشار الانعكاس وفق اللمس أو البلل | ثبّت اللون والضوء وقارن عرض اللمعة قبل التعديل وبعده |
-| Normal Maps — خرائط اتجاه السطح | للتفاصيل الدقيقة التي تغيّر استجابة الضوء مع ثبات الحدود | اختبر بإضاءة جانبية. إذا بدت الحفر مرتفعة افحص اتجاه القناة الخضراء وتوافق الفضاء المماسي |
-| Bump — نتوء من ارتفاع | عند توفر خريطة ارتفاع لتضاريس دقيقة | قارن بزاوية مائلة. يبقى محيط الجسم ثابتًا |
-| Noise Displacement — إزاحة هندسية بضوضاء إجرائية | إذا وجب كسر استقامة الحافة أو إظهار تضاريس فعلية، وفّر تقسيمًا مناسبًا وحدّد السعة والطول الموجي بوحدات المشهد | قارن الظل والمحيط. طابق سطح التصادم مع النتوءات المؤثرة على العجلة واستبعد الحبيبات المجهرية منه |
-| Planar Reflections — انعكاسات على مستوى | لمرآة أو بركة مستوية عندما يفقد الانعكاس عناصر خارج الشاشة ويدعم المحرك هذه الطريقة | حرّك الكاميرا حتى يخرج الجسم من الكادر ويبقى انعكاسه متوقعًا. قارن التكلفة بتتبّع الأشعة المتاح |
+| PBR Materials | Separate base color, roughness, metallic and normal inputs. | Check under neutral and shot light with exposure locked. |
+| UV Mapping / Texel Density | Match texture resolution per unit of surface and align directional details. | Compare a checker across seams, corners and adjacent parts. |
+| Roughness | Adjust microfacet spread to control reflection sharpness. | Compare the width of the same light reflection at fixed exposure. |
+| Normal Maps | Read tangent-space normals as non-color data through a Normal Map node. | Check tangent orientation and seams. The outer contour should stay fixed. |
+| Bump | Convert a scalar height signal into a shading perturbation. | Check highlight relief in grazing light. Contact geometry stays unchanged. |
+| Noise Displacement | Move real geometry using a band-limited height field at a measured scale. | Inspect the silhouette and collision surface with enough subdivisions. |
+| Planar Reflections | Use a supported plane-based solution for flat reflectors when appropriate. | Inspect edge clipping, off-screen objects and camera movement. |
 
-مثال تكليف مستقل
+Example brief — Keep the painted panel and lens fixed. Broaden the reflected strip by adjusting roughness alone. Return neutral and grazing views at matching exposure. If the highlight breaks at a mesh seam, inspect normals before adding scratches.
 
-> في جدار المدخل تظهر الفواصل من الأمام وتختفي حدوده المكسورة من الجانب. احتفظ بخامة الطوب. طبّق إزاحة هندسية مقنّعة على الحافة المتضررة فقط، واترك المسام لخريطة الاتجاه. أعد صورتين من زاوية مماسّة قبل التغيير وبعده بنفس الضوء، وأثبت بقاء فتحة الباب بعرضها.
+## Motion and interaction
 
-## الحركة والفيزياء
-
-| المصطلح | متطلبه ودوره | اختبار حاسم |
+| Term | Action | Proof |
 |---|---|---|
-| Pivot وRigging — محور الدوران وتجهيز التحكم | افصل دوران الإطار عن توجيهه وعن حركة الهيكل | أدر العجلة دورة في مكانها وتأكد أن مركزها لم يرسم دائرة |
-| Arc Length — طول المسار | بعد تثبيت الطريق، اربط التقدم بالمسافة الفعلية لتفادي تغير السرعة بتفاوت نقاط المنحنى | قس المسافات في أزمنة متساوية على الجزء ثابت السرعة |
-| Raycast Suspension — تعليق بقياس المسافة بشعاع | بعد سطح التصادم، قِس من نقطة تثبيت كل عجلة باتجاه التعليق واستبعد جسم السيارة. اطرح نصف القطر على أرض أفقية واضبط حدود الانضغاط والتخميد | مر فوق مطب ثم حافة. افحص التماس وعودة الهيكل دون اهتزاز مستمر. الشعاع المفرد قد يفوّت حافة حادة |
-| Inverse Kinematics (IK) — الحركيات العكسية | بعد تثبيت الهيكل والهدف، حلّ وضع المفاصل لإبقاء قدم على الأرض أو يد على مقود | راقب انزلاق نقطة التماس وانقلاب المرفق عند أقصى امتداد. اضبط اتجاه الانثناء |
-| Easing وSpacing — التسارع والتباعد | وزّع المسافات بين الإطارات وفق العطالة. حافظ على السرعة الخطية في السير المنتظم | افحص منحنى السرعة وشاهد التوقف بسرعة العرض |
-| Stagger وFollow Through — تعاقب البدايات واستمرار الحركة | افصل الحدث عن استجابة العناصر التابعة | ابدأ الضوء ثم التفات الجسم بعده. تحقق أن التأخر مقروء بلا انفصال |
-| Overshoot وSettle — تجاوز الهدف والاستقرار | في بطاقة مرنة تتوقف بسرعة، جرّب تجاوزًا صغيرًا ثم عودة | افحص استقرار النص قبل بدء وقت القراءة. تجنّب الارتداد في القياسات الدقيقة |
-| Cloth Simulation — محاكاة القماش | ثبّت نقاط التعليق والمصادمات والجاذبية والمقياس قبل حساب المظلة | اختبر السكون وأقوى هبّة. افحص الاختراق بعد إعادة فتح النسخة المحسوبة |
-| Voronoi Fracture — تقسيم إلى خلايا حول بذور | إذا تطلب الحدث تكسّرًا، وزّع البذور حول الصدمة وجهّز الأسطح الداخلية ثم فعّل حركة القطع عند الاصطدام | لا شقوق ظاهرة قبل الحدث. افحص الاختراق وتوقيت الانفصال. التقسيم وحده لا يحاكي الكسر |
-| GPU Particles — جسيمات محسوبة على المعالج الرسومي | بعد تحديد مصدر الغبار أو الشرر وتوقيته، اربط الانبعاث بحدث فعلي وتحقق من دعم المحاكاة على الجهاز | قارن الكثافة والعمر والكلفة في مقطع متصل. افحص ثبات البذرة أو التخزين عند إعادة التشغيل |
-| Bake وCache — حساب الحركة وتخزينها | بعد تثبيت المدخلات احفظ النتيجة القابلة للتكرار | افتح إطارًا وسط الحركة في جلسة جديدة. أعد الحساب عند تغير المصادمات أو معدل الزمن |
+| Pivot / Rigging | Put the origin at the mechanical joint and separate control from mesh. | Sweep the complete range and check the hinge or axle stays centered. |
+| Arc Length | Integrate traveled distance along the curve for speed and rotation. | Compare equal-time distances on straights and bends. |
+| Raycast Suspension | Cast toward the evaluated road, solve wheel center from the hit and radius, limit travel, then filter body motion. | Measure tire gap, spring limits and recovery over a bump. Define behavior for a missed ray. |
+| Inverse Kinematics (IK) | Position an endpoint and control the bend plane with a pole target. | Test reach limits, planted contact and joint flips. |
+| Easing / Spacing | Shape acceleration with the distances traveled between successive frames. | Compare displacements against intended weight and braking distance. |
+| Stagger / Follow Through | Delay related actions and allow flexible parts to continue after the driver stops. | Check the sequence reads without synchronized starts or stray late motion. |
+| Overshoot / Settle | Let an elastic system pass the target and decay toward rest. | Verify decreasing amplitude and final alignment. |
+| Cloth Simulation | Establish scale, pin weights, collision thickness and motion before caching. | Inspect folds, penetration and stability over a continuous range. |
+| Voronoi Fracture | Place fracture seeds around the impact and assign convincing interior surfaces. | Confirm parts stay joined until impact, then separate with credible mass and contact. |
+| GPU Particles | Drive emission, velocity and lifetime from the event. Verify the compute backend. | Check onset, count, collisions and playback. Use a CPU or instanced alternative when needed. |
+| Bake / Cache | Freeze expensive evaluated results once inputs are stable. | Reopen the saved project, sample different frames and invalidate caches after upstream changes. |
 
-مثال عددي عند دحرجة بلا انزلاق، نصف قطر 0.32 م ومسافة 2.011 م تقابل دورة تقريبًا وفق θ = s/r بالراديان. اختبر علامة على الإطار عند ربع الدورة أيضًا، فصورة البداية والنهاية وحدهما قد تخفي عجلة ثابتة. استخدم المسافة الموقّعة عند الرجوع ومسار كل عجلة في المنعطف.
+For a wheel of radius 0.32 m, one revolution covers about 2.011 m. In pure rolling, the signed rotation in radians is `θ = s/r`. Use distance along the path, check the local axle sign, and verify a full turn, reverse motion and a stop. A skid requires a separate slip model.
 
-## العدسة والضوء والجو
+## Camera, light and atmosphere
 
-- **Focal Length وField of View** يحدّد البعد البؤري مع حجم المستشعر مجال الرؤية. موضع الكاميرا يحدد المنظور. على مستشعر كامل الإطار جرّب 24 مم لإظهار المكان، و50 مم لمسافة وسطى، و85 مم من مسافة أبعد لتأطير منتج. قارن بالحجم نفسه للبطل وراقب نسب القريب إلى البعيد.
-- **Dolly / Zoom / Parallax** تقدّم بالكاميرا لكشف اختلاف حركة طبقات العمق. تغيير البعد البؤري وحده يغيّر التأطير من الموضع نفسه. اختبر مرور عمود قريب أمام واجهة بعيدة.
-- **Orbit / Tracking / Crane** دُر لإظهار شكل، رافق هدفًا للحفاظ على موقعه، أو غيّر الارتفاع لكشف المقياس. اختر حركة رئيسية مبررة. اختبر خط الأفق والتسارع وعدم اختراق الأسقف. ثبّت الكاميرا إذا كان الوضوح يتطلب ذلك.
-- **Depth of Field / Rack Focus** حدّد مجال الحدة ثم انقل التركيز بين هدفين إذا انتقل الانتباه. افحص البطل والنص في أقرب وأبعد موضع. العزل المفرط يوحي بمدينة مصغّرة.
-- **Key / Fill / Rim / Practical** شكّل الحجم بضوء رئيسي، ارفع قراءة الظلال بالتعبئة، افصل الحافة بضوء خلفي عند الحاجة، وبرّر الإضاءة بمصدر ظاهر كواجهة متجر. اعرض أثر كل مصدر معزولًا وافحص اتجاه الظلال.
-- **Contact Shadows / Ambient Occlusion** افحص التماس الهندسي أولًا ثم الظل المحلي. تجنّب هالات سوداء أو تكرار تعتيم محسوب أصلًا.
-- **Aerial Perspective وVolumetric Haze** خفّض تباين البعيد تدريجيًا لإظهار المسافة أو حزمة ضوء. قارن صفوف المباني مع بقاء الأفق واضحًا.
-- **Volumetric Clouds — سحب حجمية** عندما تحتاج مرورًا داخل السحب أو ظلالًا متحركة، اضبط كثافة الكتل واتجاه الريح وفق مقياس العالم. اختبر حواف السحابة وظلها وزمن التصيير قبل تعميمها.
-- **Fractal Lightning — برق متشعّب** خصّصه لعاصفة. حدّد المسار الرئيسي ثم فروعًا أقصر وأنحف ببذرة ثابتة داخل الضربة. زامن إضاءة البيئة وتلاشيها مع الحدث واختبر القراءة دون وميض متكرر مزعج.
+- **Focal Length / Field of View.** With sensor fit and camera position fixed, compare 24, 50 and 85 mm. Focal length changes coverage. Moving the viewpoint changes perspective.
+- **Dolly / Zoom / Parallax.** Travel changes near-to-far relationships. A focal length change reframes from a fixed point. Watch a nearby edge against a distant landmark.
+- **Orbit / Tracking / Crane.** Move around, alongside or vertically relative to a subject. State what the move reveals and inspect occlusion along the entire path.
+- **Depth of Field / Rack Focus.** Set a measured focus distance and aperture. Transfer focus at a story beat. Verify text remains readable for its intended duration.
+- **Key / Fill / Rim / Practical.** Establish the dominant direction, shape shadow contrast, separate edges and motivate light with visible sources. Disable each contribution in turn.
+- **Contact Shadows / Ambient Occlusion.** Check actual contact first. Use occlusion sparingly for local separation and avoid double-darkening corners.
+- **Aerial Perspective / Volumetric Haze.** Reduce contrast with distance while preserving foreground blacks. Compare near and far detail with the medium disabled.
+- **Volumetric Clouds.** Define density, scale and light transport. Check noise and cloud parallax through camera travel.
+- **Fractal Lightning.** Use a branching discharge with smaller secondary paths. Match the flash to surfaces and sky and check the timing at playback speed.
 
-## التشطيب
+## Finishing
 
-- **Motion Blur** اضبط امتداد الطمس حسب الإزاحة وزمن التعريض. عند 24 إطارًا/ث وزاوية غالق 180° يكون التعريض 1/48 ث. اختبر حافة السيارة والنص. افحص تكرار الإطارات قبل زيادة الطمس.
-- **Color Management / Grade** ثبّت تحويل العرض أولًا، ثم وحّد النغمة بين اللقطات. قارن لونًا مرجعيًا في الملف المصدّر وعلى جهاز العرض المستهدف.
-- **Bloom / Halation / Grain / Vignette** افصل انتشار الضوء حول الذروة عن الهالة اللونية الفيلمية والحبيبات وتعتيم الأطراف. شغّل كل أثر وحده ثم عطّله. احتفظ بما يخدم القراءة والمرجع فقط.
+- **Motion Blur.** At 24 fps a 180-degree shutter corresponds to 1/48 s. Inspect sharp motion first, then check blur length, text and contacts.
+- **Color Management / Grade.** Establish the view transform and exposure before judging materials. Match shots before adding a creative grade.
+- **Bloom / Halation / Grain / Vignette.** Apply only the effect supported by the reference. Compare highlights, frame edges and still areas before and after each operation.

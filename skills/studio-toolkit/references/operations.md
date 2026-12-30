@@ -1,6 +1,6 @@
-# تشغيل وظيفة واحدة أو وصفة
+# Run one operation or a recipe
 
-كل مسار هنا نسبي إلى مجلد studio-toolkit. حدّد BLENDER_EXE بمسار الملف التنفيذي إن لم يكن في PATH. شغّل الوصفة من Python المضيف. يفتح البرنامج Blender مع تعطيل التنفيذ التلقائي، ويعمل على الملفات المحفوظة فقط. يستخدم مشهدًا فارغًا للمشروع الجديد. عند تحديد --input يضيف العمليات إلى نسخة من الملف. يُرفض استبدال ملف موجود. المعاينة الاختيارية Cycles بنسبة 16 إلى 9، وإعداداتها مؤقتة بعد الحفظ. اكتب دائمًا إلى مسارات جديدة.
+Run commands from studio-toolkit with host Python. Set `BLENDER_EXE` if the executable is outside PATH. The runner opens Blender with automatic code execution disabled. A new project starts empty. With `--input`, operations are added to a derived copy of a saved file. Choose fresh paths for all outputs. The optional 16:9 Cycles preview applies temporary settings after saving.
 
 ~~~powershell
 py -3 scripts/execute.py examples/metro.json --out D:\Shots\Orbit-v01.blend --preview D:\Shots\Orbit-v01.png --frame 72
@@ -8,7 +8,7 @@ py -3 scripts/execute.py examples/street.json --out D:\Shots\Street-v01.blend
 py -3 scripts/execute.py examples/panel.json --input D:\Shots\Street-v01.blend --out D:\Shots\Street-v02.blend
 ~~~
 
-المثال الثالث يتطلب تثبيت 210 وفحصه أولًا. يمكن كتابة ملف JSON قصير مستقل. الترتيب يحسم التبعيات. تُحتسب المسافات بالمتر في مشروع جديد، والإضاءة في فضاء Blender الخطي، والسرعة الافتراضية للمشروع الجديد 24 إطارًا في الثانية.
+The third example requires a verified installation of row 210. In a JSON recipe, order operations by dependency. A new scene uses meters, linear light and 24 fps by default.
 
 ~~~json
 [
@@ -19,26 +19,26 @@ py -3 scripts/execute.py examples/panel.json --input D:\Shots\Street-v01.blend -
 ]
 ~~~
 
-## اختيار الدالة
+## Operation contracts
 
-| العملية | العقد المختصر | اختبار واستخدام |
+| Operation | Inputs | Scope and check |
 |---|---|---|
-| window، street، skyline، platform | موقع نافذة وعرضها وعدد ألواحها، عدد كتل الشارع blocks، بذرة الأفق seed، طول المحطة length | كتل إجرائية بمقياس حقيقي. استعمل بدائل التفصيل عند الاقتراب |
-| coach، travel | name موحّد للقطار، length، location، ثم distance وframes | حركة على Y مع تباطؤ وعجلات مستقلة. لا تحسب مسار انحناء أو توجيه سيارة |
-| plant، scatter | location وheight لنبات بديل، أو object_name لنموذج بسيط مع count وseed وlow وhigh وexclusions | نسخ مرتبطة. الاستثناء مستطيل [xmin,ymin,xmax,ymax] يخص مركز النسخة، لا يضمن تباعدها |
-| paint | object_name واسم خامة name وcolor وroughness وmetallic وemission | الاسم الموجود يُعاد استخدامه. سمّ الخامة الجديدة عند الرغبة بتغييرها |
-| area، daylight | موقع وهدف وpower وsize، أو إعداد عالمي تجريبي | daylight يستبدل العالم ويغيّر عرض الألوان في نسخة العمل. لا تضفه لمشروع بإضاءة معتمدة |
-| camera | location، target، lens، وعند الحركة end وend_target وframes | ينشئ كاميرا نشطة. يكتب مفاتيح موقع ودوران مستقلة. راجع الحجب على طول المسار |
-| simulate | object_name، نوع kind بين ACTIVE وPASSIVE وCLOTH، وmass | يربط إعداد المحاكاة. افحص الشبكة وخبز المحاكاة على حدة |
-| asset | kind=plan يحتاج 202، وtree يحتاج 72، وbolt يحتاج 137، وwindow أو door أو room أو stairs أو shelves أو column يحتاج 63 | فحص وجود هندسة جديدة. تحقّق من عناصر الإضافة المسجلة، ومن المقياس والموضع بعد الإنشاء |
-| svg_path، editorial | data مسار SVG وscale أو cuts بأسماء اللقطات ومددها بالإطارات | 208 لإنشاء منحنى، 209 لإنشاء علامات زمنية ونص OTIO داخلي. لا يستورد ملف SVG كاملًا ولا ينشئ وسائط |
-| panel | 210، intensity، new_rig | إنشاء rig ولوحة مع تعديل عقدة الشدة. استخدم false لإضافة لوحة لاستوديو قائم |
-| shake | 204، كاميرا نشطة | يضيف طبقة اهتزاز. راجع العينات قبل اعتمادها |
-| car_rig | 201 | ينشئ هيكل تحكم مستقلًا. اربط الأجزاء واضبط المحاور ثم اختبر الحركة والخبز |
+| window, street, skyline, platform | Window position, width and panes, street blocks, skyline seed or platform length | Procedural masses at realistic scale. Refine near-camera details separately. |
+| coach, travel | Shared train name, length, location, distance and frames | Decelerated Y travel with independent wheels. Curved steering needs a separate solution. |
+| plant, scatter | Plant location and height or object_name, count, seed, low, high and exclusions | Linked copies. Each [xmin,ymin,xmax,ymax] exclusion tests centers only. Check actual spacing. |
+| paint | object_name, name, color, roughness, metallic, emission | Existing material names are reused. Choose a unique name for a new material. |
+| area, daylight | Light position, target, power and size or an environment setup | daylight replaces the world and changes color display. Protect approved lighting. |
+| camera | location, target, lens and optional end, end_target, frames | Makes a camera active and keys position and rotation separately. Inspect occlusions. |
+| simulate | object_name, kind (ACTIVE, PASSIVE or CLOTH) and mass | Configures simulation. Verify geometry and bake separately. |
+| asset | plan requires 202, tree 72, bolt 137, window, door, room, stairs, shelves and column 63 | Check registered add-on operations, new geometry, scale and placement. |
+| svg_path, editorial | SVG path data and scale, or named cuts and frame durations | Row 208 builds a curve. Row 209 creates markers and internal OTIO text. Full SVG documents and media generation are outside scope. |
+| panel | Row 210, intensity, new_rig | Creates a rig and panel and sets node intensity. Use false for an existing studio. |
+| shake | Row 204 and an active camera | Adds a shake layer. Compare sampled motion before accepting. |
+| car_rig | Row 201 | Creates a control rig. Bind the parts, align axes and test movement and baking. |
 
-## استدعاء مباشر في Blender
+## Direct Blender Python
 
-أضف مجلد scripts الموثوق إلى مسار البحث، ثم استورد الوظيفة المقصودة فقط. استعمل أسماء فريدة ولا تنفّذ وصفة الإعداد الأول من جديد على المشهد المعتمد. عند استخدام Blender في وضع edit أو pose عد لوضع الكائن عمدًا قبل الإنشاء. لا تحمّل recipe_worker في جلسة حية.
+Add the trusted scripts directory to the import path and call the intended function. Use unique names. Avoid rerunning initialization on an accepted scene. Deliberately enter Object Mode before creation. Keep `recipe_worker` out of the live session.
 
 ~~~python
 import sys
@@ -53,13 +53,13 @@ bay = st.window(name="BayWest", width=2.2, height=1.6, panes=3)
 assert len(bay.children) == 7
 ~~~
 
-ملف scripts/studio_tools يحوي وحدات مستقلة. افتح وحدة المجال للاطلاع على التوقيع الكامل. اختبارات probes تستخدم مشاهد مؤقتة خاصة بها، وقد تعتمد على مكعب المصنع. لا تستورد دالة اختبار كأنها محوّل إنتاج.
+Inspect the implementation in `scripts/studio_tools/` for exact parameters. Test new reusable functions with a small deterministic example and measure the evaluated result. Keep probe setup separate from project code.
 
-## إعادة فحص المترو
+## Recheck Orbit
 
 ~~~powershell
 & $env:BLENDER_EXE --factory-startup --disable-autoexec -b D:\Shots\Orbit-v01.blend --python-exit-code 1 -P tests/metro_check.py
 py -3 ../blender-core/scripts/run_in_blender.py --blend D:\Shots\Orbit-v01.blend --tool qa_check --require-pass -- --objects "Cab shell" "Wraparound glass" "Apron"
 ~~~
 
-راجع [نتيجة الاختبار وتفسير التحذير](../../staged-production-director/references/metro.md).
+Review the [Orbit case study](../../staged-production-director/references/metro.md) to see which visual decisions the measurements support.

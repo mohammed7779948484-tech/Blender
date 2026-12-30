@@ -80,6 +80,52 @@ class Bundle(unittest.TestCase):
             self.assertIn(skill, manifest["skills"])
         self.assertIn("skills/staged-production-director/references/routing.md", agents)
 
+    def test_director_routing(self):
+        director = "staged-production-director"
+        paths = (
+            ROOT.parent / "AGENTS.md",
+            ROOT.parent / "CLAUDE.md",
+            ROOT / "studio-setup/assets/project-instructions.md",
+            ROOT / "blender-core/SKILL.md",
+        )
+        for path in paths:
+            self.assertIn(director, path.read_text("utf-8").split("## ")[0], path)
+        manifest = json.loads(
+            (ROOT / "studio-setup/references/distribution.json").read_text("utf-8")
+        )
+        routing = (ROOT / director / "references/routing.md").read_text("utf-8")
+        self.assertCountEqual(
+            manifest["skills"], [p.parent.name for p in ROOT.glob("*/SKILL.md")]
+        )
+        for skill in manifest["skills"]:
+            self.assertRegex(routing, rf"(?<![\w-]){re.escape(skill)}(?![\w-])")
+        pipeline = (ROOT / director / "references/pipeline.md").read_text("utf-8")
+        self.assertEqual(
+            re.findall(r"^\| (\d+)\. ", pipeline, re.M),
+            [str(step) for step in range(1, 13)],
+        )
+
+    def test_english_studio_material(self):
+        # User projects, query aliases and multilingual fixtures stay out of this check.
+        paths = [ROOT.parent / name for name in ("README.md", "AGENTS.md", "CLAUDE.md")]
+        for pattern in ("**/*.md", "**/*.html", "*/agents/openai.yaml"):
+            paths.extend(ROOT.glob(pattern))
+        paths.extend((TOOLKIT / "catalog").glob("*.json"))
+        paths.append(TOOLKIT / "references/validation.json")
+        for path in paths:
+            content = path.read_text("utf-8")
+            self.assertIsNone(re.search(r"[\u0600-\u06ff]", content), path)
+            self.assertNotIn("%BLOCK", content, path)
+        for path in (
+            ROOT / "studio-setup/references/start.html",
+            TOOLKIT / "references/catalogue.html",
+        ):
+            page = path.read_text("utf-8")
+            self.assertIn('lang="en"', page)
+            for dest in re.findall(r'(?:href|src)="([^"]+)"', page):
+                if ":" not in dest and not dest.startswith("#"):
+                    self.assertTrue((path.parent / dest).is_file(), (path, dest))
+
     def test_default_project_rules(self):
         template = (ROOT / "studio-setup/assets/project-instructions.md").read_bytes()
         self.assertIn(b"staged-production-director", template)
@@ -117,7 +163,13 @@ class Bundle(unittest.TestCase):
 
     def test_catalogue(self):
         entries = rows()
-        self.assertTrue(json.loads(self.call(TOOLKIT / "scripts/search.py", "أشجار")))
+        search = TOOLKIT / "scripts/search.py"
+        trees = json.loads(self.call(search, "tree"))
+        self.assertTrue(any(row[0] == 72 for row in trees))
+        self.assertEqual(trees, json.loads(self.call(search, "أشجار")))
+        self.assertEqual(trees, json.loads(self.call(search, "الأشجار")))
+        mixed = json.loads(self.call(search, "أشجار Sapling"))
+        self.assertEqual([row[0] for row in mixed], [72])
         self.assertEqual(len({r["row"] for r in entries}), 171)
         self.assertEqual(len({r["name"].casefold() for r in entries}), 171)
         self.assertEqual(
@@ -143,6 +195,23 @@ class Bundle(unittest.TestCase):
         self.call(TOOLKIT / "scripts/install.py", "94", ok=False)
         self.call(TOOLKIT / "scripts/install.py", "210")
         self.call(TOOLKIT / "scripts/ui/verify.py", "--all")
+
+    def test_reference_catalogue(self):
+        refs = TOOLKIT / "references"
+        with tempfile.TemporaryDirectory() as d:
+            page = Path(d) / "catalogue.html"
+            self.call(
+                TOOLKIT / "scripts/report.py",
+                "--report",
+                refs / "validation.json",
+                "--title",
+                "Reference run on Linux with Blender 5.2.6 LTS. Recheck on your device.",
+                "--out",
+                page,
+            )
+            rendered = page.read_text("utf-8")
+            self.assertEqual(rendered, (refs / page.name).read_text("utf-8"))
+            self.assertEqual(rendered.count("<details "), len(rows()))
 
     def test_project(self):
         with tempfile.TemporaryDirectory() as d:

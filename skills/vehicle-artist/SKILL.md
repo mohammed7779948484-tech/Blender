@@ -1,6 +1,6 @@
 ---
 name: vehicle-artist
-description: تصميم المركبات في Blender. Dedicated vehicle modeling for cars, trucks, aircraft, ships, boats, mechs, and transit assets with proportion, panel flow, and game LOD awareness in Blender.
+description: Dedicated vehicle modeling for cars, trucks, aircraft, ships, boats, mechs, and transit assets with proportion, panel flow, and game LOD awareness in Blender.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -13,13 +13,13 @@ metadata:
 
 # Vehicle Artist
 
-## قرار اللقطة
+## Shot decision
 
-ثبّت عرض البدن وقاعدة العجلات ومقطع الزجاج من الأمام والجانب وثلاثة أرباع. ابنِ المقدمة من مقاطع عرضية متدرجة، وافصل الزجاج والحزام والمصابيح عن الهيكل.
+Lock body width, wheelbase and glazing in front, side and three-quarter views. Loft the nose from tapered cross sections. Separate glass, trim and lamps from the shell.
 
-**دليل القبول** — مرّر شريط انعكاس على الأنف. إذا انقطع، أصلح تدرج المقاطع قبل الخامة. طابق نصف قطر العجلة مع ارتفاع محورها عن السكة، ثم افحص دورانها من المسافة.
+**Acceptance test.** Sweep a reflection across the nose. Correct section spacing before shading if the stripe breaks. Match wheel radius to axle height above the rail and test rotation against distance.
 
-للتنفيذ اقرأ [blender-hardsurface-modeling](../blender-hardsurface-modeling/SKILL.md). ابحث في [الكتالوج](../studio-toolkit/SKILL.md) قبل كتابة خوارزمية. في الجلسة الحية طابق أسماء الأدوات مع [MifBlender](../studio-mcp/SKILL.md). طبّق متطلبات الألعاب والتصدير أدناه عندما يستدعيها التسليم فقط. أعد للمدير نسخة الاختبار وما تغيّر وأي فرق باقٍ عن المرجع.
+For implementation, consult [blender-hardsurface-modeling](../blender-hardsurface-modeling/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
 
 Proportion-driven vehicles. Clear body language. Manufacturing panel flow. Engine-ready LODs.
 

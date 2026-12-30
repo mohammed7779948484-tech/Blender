@@ -1,6 +1,6 @@
 ---
 name: environment-artist
-description: بناء البيئة والعمق في Blender. AAA environment art for modular kits, buildings, terrain, vegetation, architecture, and scene composition. Use for game-optimized environments, storytelling through space, and modular asset pipelines in Blender.
+description: AAA environment art for modular kits, buildings, terrain, vegetation, architecture, and scene composition. Use for game-optimized environments, storytelling through space, and modular asset pipelines in Blender.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -13,13 +13,13 @@ metadata:
 
 # Environment Artist
 
-## قرار اللقطة
+## Shot decision
 
-وزّع أرضية السكة والعناصر المتوسطة وخط الأبنية البعيد في ثلاث طبقات. اجعل لكل عمق وظيفة في التأطير أو كشف الحركة.
+Use a rail in the foreground, props in the middle distance and a skyline behind them. Design their relative motion for the intended camera path.
 
-**دليل القبول** — قارن أول وآخر كادر، ثم راقب اختلاف سرعة الطبقات أثناء الحركة. عالج النهايات المكشوفة في هندسة الخلفية قبل إضافة الضباب.
+**Acceptance test.** Check parallax from both ends of the move. Repair exposed edges or missing rear faces before adding fog.
 
-للتنفيذ اقرأ [blender-environment-kits](../blender-environment-kits/SKILL.md). ابحث في [الكتالوج](../studio-toolkit/SKILL.md) قبل كتابة خوارزمية. في الجلسة الحية طابق أسماء الأدوات مع [MifBlender](../studio-mcp/SKILL.md). طبّق متطلبات الألعاب والتصدير أدناه عندما يستدعيها التسليم فقط. أعد للمدير نسخة الاختبار وما تغيّر وأي فرق باقٍ عن المرجع.
+For implementation, consult [blender-environment-kits](../blender-environment-kits/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
 
 Modular, scalable environment production for games. Storytelling through space. Performance-conscious.
 

@@ -1,27 +1,27 @@
-# نقل المنهجية إلى مشاريع مختلفة
+# Applying the review method elsewhere
 
-غيّر معيار النجاح وأداة القياس تبعًا للمجال. أبقِ التكليف الحالي صغيرًا بما يكفي لمراجعة سببه ونتيجته.
+Keep the desired outcome, baseline, one small change and acceptance test. Select only the stages needed by the work.
 
-## متجر إلكتروني قائم
+## Existing store
 
-ابدأ بتشغيل مسار الشراء في بيئة اختبار، وحدّد أين تتغير حالة السلة. ثبّت عقد بيانات السعر قبل حساب الإجماليات. اختبر الحساب قبل ربطه بالواجهة. افحص التفاعل بلوحة المفاتيح والجوال ثم أكمل اختبار الشراء التجريبي.
+Reproduce the issue in a test environment, identify cart state and verify the price contract before changing totals. Test the calculation, interface, keyboard, mobile and checkout in order.
 
-> افتح نسخة الاختبار. يظهر المجموع القديم بعد إزالة آخر عنصر. احصر الإصلاح في وحدة حساب إجمالي السلة واختباراتها. طبّق قاعدة الشحن الموجودة عند سلة فارغة. اختبر حذف آخر عنصر وسلة متعددة العناصر وتغيير الكمية. أعد فرق الملفات ونتيجة كل اختبار، ولا تغيّر واجهة الدفع. توقّف هنا.
+> Removing the last item leaves the old total. Limit changes to the cart total function and tests. Apply the existing shipping rule for an empty cart. Check removal, multiple items and quantity changes. Return the diff and results. Leave payment UI untouched.
 
-إذا صح المجموع في الاختبار وبقي الخطأ على الشاشة، افحص اشتراك الواجهة في حالة السلة. لا تعد كتابة منطق التسعير الذي اجتاز الاختبار.
+If calculations pass but the screen remains stale, inspect UI state subscriptions.
 
-## موشن جرافيك عربي
+## Arabic motion graphics
 
-ثبّت النص والمدة ونسبة العرض. اعرض الخط والتشكيل أولًا. اختبر لوحة ثابتة ثم أنشئ الحركة، واضبط توقيت الصوت، وافحص الإطارات والنسخة المرمّزة.
+Preserve approved copy, aspect ratio and duration. Verify type shaping on a still before motion and sound timing. Review frames and the encoded file.
 
-> اعرض عنوان «مدار» مع رقم 24 واسم MADAR باستخدام الخط المرفق. تحقّق من اتصال الحروف واتجاه الأرقام ومنطقة الأمان عند أصغر دقة مستهدفة. عدّل وحدة تنضيد النص وحدها. أعد لقطة ثابتة بالدقة المستهدفة ثم توقّف.
+> Typeset the supplied Arabic title with 24 and MADAR using the supplied font. Check letter joining, numeral direction and safe areas at the smallest target size. Limit edits to typesetting. Return the still at target resolution.
 
-إذا كان العنوان صحيحًا وهو ثابت ويتفكك عند الدخول، اطلب تحريك الكلمة كوحدة أو استخدام مجموعات الحروف المتصلة. افحص منتصف الانتقال حيث ظهر العيب.
+If joining breaks only during entry, animate the word or connected clusters as units and inspect the transition midpoint.
 
-## لعبة قيادة
+## Driving game
 
-تحقّق من مقياس العالم وتضاريس التصادم قبل ضبط التعليق. أنشئ مسار اختبار قصيرًا. اختبر ثبات السيارة على منحدر قبل توليد الغبار من نقاط تلامس العجلات. قِس زمن الإطار بعد إضافة كل مؤثر رئيسي.
+Confirm world scale and collision terrain. Establish a short test track. Verify stability on a slope before emitting dust from wheel contacts. Measure frame time after each major effect.
 
-> نفّذ Raycast Suspension على السيارة الموجودة. استخدم محاور العجلات وأبعادها المقاسة. سجّل طول النابض وحالة التلامس على سطح مستوٍ ومطب، وعند رفع عجلة عن الأرض. اترك الجسيمات والكاميرا دون تغيير. أعد تسجيلًا قصيرًا والقياسات ثم توقّف.
+> Implement raycast suspension on the existing car with measured wheel axes and dimensions. Log spring length and contact on level ground, over a bump and with one wheel airborne. Preserve particles and camera. Return a short recording and measurements.
 
-لا تعتمد مظهر الغبار دليلًا على صحة التعليق. راجع نقاط التماس المتزامنة مع الحركة.
+Review contacts against motion independently of dust appearance.

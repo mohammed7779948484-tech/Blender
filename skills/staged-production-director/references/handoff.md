@@ -1,33 +1,33 @@
-# التوجيه عبر مهارات مستقلة
+# Directing a specialist
 
-احتفظ بدور المدير حتى عند توفر مهارة متخصصة. افحص وصف المهارة واقرأ تعليماتها عند انطباقها. استدعِ ما يلزم للتكليف الحالي فقط. عند غيابها لا تخترع اسمًا أو واجهة. يمكن للوكيل نفسه التناوب بين التوجيه والتنفيذ والمراجعة.
+The director owns the visual decision and the review. Read only the specialist relevant to the immediate assignment. When none is available, use the same brief and review loop directly. Verify capability names against the installed tools.
 
-| ما يقرره المدير | ما تفوّضه عند توفر التخصص | ما يعود للمراجعة |
+| Director's decision | Specialist task | Evidence to return |
 |---|---|---|
-| نسب الشارع وحدود التغيير | نمذجة وحدات الواجهة | أبعاد ومنظر رمادي ومقارنة بالأصل |
-| سلوك السطح في الضوء | إعداد الخامات وخرائطها | صور تحت ضوءين ومقياس النقش |
-| خط السير وهدف الحركة | تجهيز السيارة وحساب التعليق | عينة زمنية وقياس تماس وخلو |
-| نقطة الاهتمام وتوقيت الكشف | ضبط مسار الكاميرا والقيود | معاينة متصلة وتقرير حجب |
-| التسليم والميزانية | إعداد المحرك والحساب والترميز | تكلفة عينة وملف قابل للفحص |
+| Street proportions and protected work | Model facade modules | Dimensions, clay view and source comparison |
+| Response to light | Prepare materials and maps | Two lighting conditions and pattern scale |
+| Path and motion intent | Rig wheels and solve suspension | Timed sample, contact and clearance |
+| Focus of attention and reveal | Adjust camera path or constraints | Continuous preview and occlusion report |
+| Output specification and budget | Configure rendering and encoding | Measured sample cost and playable file |
 
-مرّر نسخة الإدخال، ومساحة الإحداثيات ووحدات القياس، والزمن، والأجزاء القابلة للكتابة، والثوابت، ومعيار القبول ومسار الإرجاع. اطلب اختلافات الإصدار المؤثرة وأي بديل استُخدم. عند تغير الأداة احتفظ بالهدف البصري وطريقة الفحص. لا تحوّل توجيهًا إبداعيًا إلى إعداد تقني لم تتحقق منه.
+Provide the input version, coordinate space, units, timing, writable modules, locks, acceptance test and return path. Request relevant version differences and any fallback used. Preserve the visual goal and test when changing tools.
 
-## مثال سببي واحد من شارع قائم
+## Conditional example
 
-الأرقام هنا افتراضية. يقرأ المدير التسلسل ويبعث طلبًا واحدًا فقط في كل مرة.
+These figures are illustrative. Send only the assignment supported by the latest result.
 
-**عندما لا نعرف إن كان المرور ممكنًا**
+**Before committing to traffic**
 
-> افتح نسخة الشارع المحفوظة على نسخة عمل. افحص الحارة اليمنى بطول 54 م لسيارة عرضها 1.95 م شامل المرايا. احسب أقل خلو جانبي على امتداد مسارها المقترح مع احتساب دوران الجسم عند المنعطف. استهدف 25 سم على الأقل لكل جانب في هذه التجربة. لا تعدّل المدينة. أعد منظورًا علويًا وموضع أضيق نقطة والقياس ثم توقّف.
+> Open a working copy of the street. Evaluate the 54 m right lane for a car 1.95 m wide including mirrors. Measure minimum lateral clearance along the proposed route, accounting for the turning body. Target 25 cm per side for this test. Preserve the city. Return a plan view, the tightest location and its clearance, then stop.
 
-إذا كان الخلو 12 سم، اطلب تعديل المسار داخل الحارة وإعادة فحص الجانبين. إذا استحال ذلك اذكر القيد قبل تغيير أبعاد السيارة أو الرصيف. إذا تحقق الخلو ووجدت أن السيارة المجهّزة تطفو عند المطب، استخدم القياس التالي.
+If clearance fails, test a path offset and remeasure both sides. Report the constraint before changing the curb or car width. If clearance passes but the wheel floats, move to contact.
 
-**بعد اكتشاف فجوة في معاينة متاحة**
+**After observing a contact gap**
 
-> في نسخة القيادة الحالية تظهر فجوة 6 سم تحت العجلة الأمامية اليمنى عند المطب في الإطار 83. افحص تطابق المصادم مع الطريق المرئي أولًا. إذا تطابقا فاضبط Raycast Suspension في وحدة التعليق فقط. ثبّت توقيت القيادة ومسارها. على هذا المطب البطيء استهدف فجوة دون 1 سم من دون اختراق ظاهر. أعد قياسات الإطارات 78–90 ومعاينة جانبية واختبار سطح مستوٍ ثم توقّف.
+> The front right tire floats 6 cm above the bump at frame 83. First compare the collision mesh to the visible surface. If they match, adjust only raycast suspension. Lock path and timing. For this slow bump, aim for a gap below 1 cm without visible penetration. Return measurements for frames 78–90, a side preview and a flat-ground test, then stop.
 
-**بعد ثبوت التماس وبقاء مشكلة في الكشف**
+**After contact passes**
 
-> استخدم نسخة القيادة المقبولة ذات 192 إطارًا عند 24 إطارًا/ث. عدّل انتقال الكاميرا وحده في وحدة مسار التصوير. ابدأ فوق السطوح على ارتفاع 22 م، انزل خلال أول خمس ثوانٍ إلى نحو مترين خلف السيارة ثم واكبها حتى النهاية. احتفظ بالعدسة والتوجيه المعتمدين وبمسار السيارة. قس الخلو من الشرفات على طول المنحنى واعرض معاينة متصلة من أعلى الشارع حتى نهايته. سجّل أي حجب متبقٍ ثم توقّف.
+> Use the accepted 192-frame drive at 24 fps. Change only camera travel. Start above the rooftops at 22 m above road level, descend to about 2 m above the road behind the car over five seconds and track it through the end. Preserve lens, aim and vehicle motion. Measure balcony clearance along the curve. Return continuous playback and remaining occlusions, then stop.
 
-إذا كان المسار آمنًا لكن الهدف يخرج من الإطار، افتح تكليف توجيه مستقلًا. إذا اصطدمت الكاميرا بشرفة فصحّح المسار أولًا. المقصود أن نتيجة الفحص تحدّد النص التالي.
+Resolve collisions in the flight path first. If travel is safe but the target leaves the image, assign camera aim separately.

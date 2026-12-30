@@ -3,6 +3,7 @@
 import argparse, json
 from pathlib import Path
 from catalogue import rows, output
+from api_terms import catalogue_terms
 
 p = argparse.ArgumentParser()
 p.add_argument("query", nargs="?", default="")
@@ -25,23 +26,23 @@ for f in a.report:
         if r.get("reason") in ("ui", "external", "hold", "reference"):
             continue
         status[r["row"]] = r
+q = a.query.casefold()
+# Preserve literal API names and support translated keywords in mixed queries.
+terms = catalogue_terms(q)
 matches = []
 for t in rows():
     if a.route and a.route != t["route"]:
         continue
-    q = a.query.casefold()
     if q.isdigit():
         if str(t["row"]) != q:
             continue
-    elif not all(
-        k
-        in " ".join(
+    else:
+        fields = " ".join(
             str(t.get(c, ""))
             for c in ("name", "description", "call", "domain", "module")
         ).casefold()
-        for k in q.split()
-    ):
-        continue
+        if not all(any(term in fields for term in group) for group in terms):
+            continue
     r = status.get(t["row"], {})
     if a.passed and r.get("status") != "passed":
         continue

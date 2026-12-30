@@ -1,29 +1,29 @@
-# استئناف مشروع الاستوديو
+# Resume a production project
 
-ابدأ من طلب المستخدم، وراجع بطاقة اللقطة وسجل الاستمرارية وآخر ملف محفوظ. لا تُلزم المشروع بقالب أو عدد ثابت من المراحل. قبل كتابة أي شيء، حدّد ما تريد أن يراه المشاهد. اختر بعدها أصغر تعديل يسمح لك بفحصه. افصل تفاصيل التنفيذ عن الهدف في [سجل المراجعة](../assets/review-log.md). إذا كان المقصود توضيح حدود الزجاج مثلًا، فقد يكون الحل إضاءة جانبية أو تغيير زاوية التصوير. جرّب حلًا واحدًا في كل معاينة.
+Read the request, shot brief, `briefs/continuity.json` and last accepted file. Verify the scene and frame before editing. In the [review log](../assets/review-log.md), separate the visual goal from the technique. To clarify a glass edge, test side lighting or a camera angle change individually. Keep simple edits lightweight.
 
-## عند الحاجة إلى توثيق الاعتماد
+## Optional file tracking
 
-توجد أداة اختيارية داخل مهارة المدير، وتستخدم ملفات مشروع الاستوديو القائمة. شغّلها من مجلد المهارة. تُحلّ مسارات المشهد والأدلة وملفات المصدر داخل المشروع الذي تحدده. أمر status للقراءة فقط.
+Run the following from the director skill. Paths for scenes, evidence and tracked inputs resolve inside the selected project. The status command is read-only.
 
 ~~~powershell
 $p = "D:\Studio\MyShot"
 py -3 -B scripts/review.py --project $p status
 ~~~
 
-1. احفظ نسخة مرقّمة أو مسمّاة من المشهد دون الكتابة فوق آخر نسخة معتمدة. عند استخدام MCP احفظ التغييرات التي تريد فحصها في ملف منفصل أولًا.
-2. افتح المعاينة فعليًا. عند فحص حركة راجع بداية الحركة ومنتصفها ونهايتها والتوقيت، مع الفيديو أو أكثر من دليل. يتحقق السكربت من هوية الملفات، ويتولى المراجع الحكم الفني. احترم أي موافقة اشترطها المستخدم.
-3. سجّل النتيجة بعد المعاينة. استبدل مسارات المثال ونص الملاحظة بما رأيته. يربط --track ملف المصدر بالمهمة، ويربط --after القرار بنسخة محددة من اعتماد سابق. يمكن تكرار الخيارين و--proof.
+1. Save a named or numbered version, preserving the previous accepted file. Save live MCP changes separately before checking them.
+2. Open the preview. For motion, inspect the start, middle, end and timing with a video or multiple samples. The script checks file identity. The reviewer evaluates the image. Observe any user approval point.
+3. Record only what you inspected. Replace these examples with real paths and observations. Repeat `--track` for source files, `--proof` for evidence or `--after` for specific accepted dependencies.
 
 ~~~powershell
-py -3 -B scripts/review.py --project $p accept form --scene scene/form.blend --proof previews/front.png --track src/props/body.py --note "حدود الزجاج كاملة والقاعدة ملامسة للسطح"
-py -3 -B scripts/review.py --project $p reject lighting --after form --scene scene/lighting-a.blend --proof previews/light-a.png --note "الانعكاس يغطي وسط الملصق. حرّك مصدر الضوء فقط."
+py -3 -B scripts/review.py --project $p accept form --scene scene/form.blend --proof previews/front.png --track src/props/body.py --note "Glass edges are complete and the base touches the surface."
+py -3 -B scripts/review.py --project $p reject lighting --after form --scene scene/lighting-a.blend --proof previews/light-a.png --note "The reflection covers the label. Move only the light source."
 ~~~
 
-لا يحفظ الأمر نسخة من ملفات العمل. احتفظ بنسخها المعتمدة في أماكنها. يسجل المراجعة وبصمات الملفات في الحقل studio_reviews داخل briefs/continuity.json، ويحافظ على الحقول الأخرى. واصل تحديث next_task والقيود والسجل النصي كما اعتدت. أعطِ المنفذ المصرح له فقط المهمة التي حددتها بعد الفحص.
+The script records reviews and file fingerprints under `studio_reviews` in `briefs/continuity.json` and preserves other fields. It does not back up the underlying files. Keep those versions available. Maintain `approved`, `locked`, `proof`, `next_task` and the written log. Send only the resulting current assignment when delegation is authorized.
 
-## كيف تقرأ النتيجة؟
+## Interpret the result
 
-- current يبيّن تطابق ملفات آخر اعتماد وتبعياته المسجّلة. إذا تغيّر الملف أو اختفى فاقرأ changed. إذا تغيّر اعتماد سابق فابدأ من check_first. اعتماد نسخة جديدة من أحد المدخلات يستلزم مراجعة المهام المرتبطة به.
-- corrections تعرض ملاحظات البدائل المرفوضة. تبقى النسخة المعتمدة السابقة مرجعًا ما دامت ملفاتها سليمة. أعِد التقييم قبل اعتماد البديل. لا تعِد عملًا مستقلًا سليمًا.
-- لا يفحص السكربت تلقائيًا أي تبعيات لم تسجّلها، أو حالة جلسة Blender غير المحفوظة، أو جودة الصورة. عند نقل مشروع احفظ بنية المجلدات. لا يلزم تشغيل السكربت لطلب مباشر أو تعديل بسيط.
+- `current` indicates whether recorded inputs still match the latest acceptance. Read `changed` for modified or missing files. If a dependency changed, start with `check_first`. Reassess downstream decisions after replacing an accepted input.
+- `corrections` lists notes for rejected alternatives. The prior accepted version remains the baseline while its files are intact. Recheck a proposed replacement before acceptance and preserve independent work.
+- Untracked relationships, unsaved Blender state and visual quality remain outside this check. Preserve relative folder structure when moving the project.

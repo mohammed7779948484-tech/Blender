@@ -1,7 +1,7 @@
-# Blender AI Studio · Claude Code
+# Blender AI Studio for Claude Code
 
 @AGENTS.md
 
-إذا لم يظهر محتوى الاستيراد، اقرأ [قواعد المستودع](AGENTS.md) قبل التعديل. هذا هو المرجع المشترك مع Codex.
+If the import is unavailable, read [AGENTS.md](AGENTS.md) directly. These are the shared rules for Codex and Claude Code.
 
-لتطوير المنظومة استخدم [خريطة المستودع](README.md) وافتح مهارة الجزء المطلوب داخل `skills/`. لإنتاج مشهد ابدأ من [مدير الإنتاج](skills/staged-production-director/SKILL.md) واعمل في مجلد مشروع مستقل. اتبع قواعد ذلك المجلد عند استئناف مشروع محفوظ.
+For creative Blender work, start with [staged-production-director](skills/staged-production-director/SKILL.md). For studio development, use the [repository map](README.md) to find the owning skill in this checkout.

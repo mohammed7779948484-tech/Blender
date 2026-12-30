@@ -1,26 +1,22 @@
-# بناء اللقطة في Blender
+# Building a shot in Blender
 
-استعمل هذا الدليل مع بطاقة اللقطة. اختر مدخلًا واحدًا بحسب حالة الملف. خطوات العمل أدناه يقرأها المدير. مرّر للمنفّذ ما يلزم لتكليفه فقط.
+Use the shot brief to pick an entry point. The director shares only the relevant assignment with the implementer.
 
-## اختيار المدخل
-
-| وضع المشروع | أول عمل داخل Blender | ما يسمح بالاستمرار |
+| Starting point | First action | Continue when |
 |---|---|---|
-| مشهد جاهز | اعرض نسخة مستقلة بكاميرتها وإضاءتها. حدّد البطل والمصادمات والمناطق غير المبنية | مقارنة بنفس الكادر وجدول بما يُحمى ويُعدّل |
-| لقطة جديدة | اضبط الأبعاد والزمن واللون ومقياس العالم، ثم كاميرا وكتل وضوء واحد | يمكن قراءة الفكرة من صورة رمادية |
-| أصل مقدّم من المستخدم | افحص نموذجًا واحدًا وتوابعه قبل دمجه | مقياس ومحور ومفاصل وخامات صالحة لأقرب لقطة |
-| واجهة أو رسم معلوماتي | أنشئ إطارًا بالحجم المطلوب مع أطول نص وأقصى قيمة | نص صحيح في هوامش المنصة ومقياس صادق |
-| لا يمكن تشغيل Blender | سلّم ما أجازه المستخدم من مخطط أو مصدر قابل للتشغيل، وافصل ما جُرّب عما ينتظر التنفيذ | لا تسجّل نجاح التصيير من نجاح كتابة برنامج |
+| Saved scene | Open a copy with the original camera and lights. Locate hero, colliders and missing surfaces. | A matched frame establishes the baseline and protected work. |
+| New shot | Set scale, color, dimensions and time. Add a camera, blocks and one light. | The idea reads in a clay preview. |
+| Supplied asset | Inspect one asset and its dependencies before integrating it. | Scale, axes, joints and materials survive the nearest view. |
+| UI or infographic | Build the longest text and largest value at target size. | Text clears safe margins and the scale is honest. |
+| Blender unavailable | Provide an authorized plan or runnable source and identify pending checks. | Report exactly what ran. A script alone cannot establish render success. |
 
-افحص التطبيق الفعلي عبر `blender --version` وداخل الجلسة عبر `bpy.app.version_string`. قد يختلف محرّر المستخدم عن الأمر الموجود في PATH. اختبر فتح الملف في إصدار مناسب. عند استخدام موصّل أرسل دفعات قصيرة، واقرأ نتيجة كل واحدة. شغّل التصيير المطوّل كعملية مستقلة إذا أمكن وتابع سجلها.
+Compare `blender --version` with `bpy.app.version_string` in the session. The executable on PATH may differ from the editor. Verify file compatibility. Use short connector operations and inspect each response. Run long renders separately when possible and monitor logs.
 
-## ثبّت المشروع والمصدر
+## Protect the source
 
-احفظ المشروع مبكرًا. ضع الملف المشتق في جذر مجلد اللقطة، والمواد في `assets/`، والوحدات في `src/`، والاختبارات في `checks/`، والمعاينات في `proofs/`، وتسلسل الصور في `frames/`، والتسليم في `delivery/`. ابدأ من نسخة نظيفة لكل تجميع أو حدّث المجموعة التي تملكها فقط. أعد التشغيل مرتين لاختبار عدم مضاعفة العناصر.
+Use the project's existing folders and preserve a recovery version. Separate source, assets, checks, evidence, frames and delivery. Keep scene changes in named Outliner collections such as Environment, Vehicles, Camera, Lighting and FX. Check view layer exclusions. Use relative paths for portable assets. Measure a familiar object before changing `scale_length`. Unit display alone does not resize geometry.
 
-- نظّم Outliner بحسب الوظيفة مثل Environment وVehicles وCamera وLighting وFX. اعزل مراجع القياس والمصادمات عن التصيير. افحص ظهورها في View Layer الفعلية.
-- سجّل أسماء الكاميرات والعدسات وقياس الوحدة `scale_length` ومحور التقدّم وارتفاع الأرض. قارن بُعدًا معلومًا في العالم قبل تعديل المقياس. تغيير عرض الوحدات وحده لا يصحح الهندسة.
-- في ملف جديد فقط، هذا مثال تهيئة لقطة 8 ثوانٍ. اشتق القيم من الطلب وعيّن الكاميرا قبل التصيير.
+For a new eight-second test at 24 fps, adapt these settings to the brief. Never apply example defaults blindly to an existing shot.
 
 ```python
 import bpy
@@ -39,36 +35,33 @@ s.cycles.use_adaptive_sampling = True
 s.cycles.use_denoising = True
 ```
 
-ثبّت `fps/fps_base` الفعلي ونسبة البكسل. 192 صورة مدتها 8 ثوانٍ عند 24 إطارًا/ث. الفاصل بين عينتي البداية والنهاية 191/24 ثانية. استخدم هذا الفاصل عند اشتقاق السرعة من موضعيهما. أعد تكوين اللقطات الرأسية واحجز مساحات واجهة المنصة. للفصل اللوني اللاحق اختر EXR خطيًا إن أمكن. للشفافية راجع دليل التسليم.
+The effective frame rate is `fps/fps_base`. Frames 1–192 encode eight seconds at 24 fps. The first and last sample times are 191/24 seconds apart. Preserve the distinction when computing velocity. Use EXR when the composite requires scene-linear data or extra passes.
 
-## استورد وافحص
+## Inspect imported data
 
-- استخدم Append لنسخة محلية قابلة للتعديل أو Link لمصدر خارجي يُحدّث مركزيًا. عند استعمال `bpy.data.libraries.load` اربط المجموعة المستوردة بالمشهد مرة واحدة. احفظ الأبناء والتحويلات والتبعيات. افحص وحدات FBX وGLB بعد الاستيراد.
-- افتح المواد وتحقق من الخرائط والمراجع والمقاييس السالبة وFace Orientation. ابحث عن الصور المفقودة وأعد ربطها. سجّل أي بديل مؤقت. لا تُسطّح أصلًا مجهزًا للحركة لمجرد تسهيل الفحص.
-- افحص Armature والأوزان ووضعية الراحة وShape Keys قبل وعد بحركة شخصية. عالج وضعية T أولًا. إذا كان الأصل جسمًا واحدًا اختبر إمكان فصله أو تجهيزه وقيّد الوعود بما يثبته الاختبار. استخدم نسخة منخفضة التفصيل للخلفية.
-- افحص نسخة مبسّطة من البطل من الأمام والخلف وفي أقرب وضع. لا تفصّل الواجهة وحدها إذا كانت الكاميرا ستنزل من فوق السطح.
+- Choose Append for a local copy or Link for a managed dependency. With `bpy.data.libraries.load`, load only required data and link objects or collections into the scene. Check FBX and GLB axis, unit and material conversion.
+- Inspect Face Orientation, overlapping surfaces, missing textures, transforms and origin placement. Match dimensions before rigging. Keep an unmodified source.
+- Test armature, shape keys and animation in a sample pose. Inspect rest position and deformation. Static placement can hide a broken rig.
 
-## ابنِ ما يظهر للكاميرا
+## Build for the camera
 
-1. **Layout** ضع الكاميرا والكتل، واضبط المنظور والحجم بالمسافة قبل العدسة. ابدأ بمادة Clay مؤقتة عبر Material Override في طبقة مراجعة منفصلة. استثنِ الزجاج الذي يحجب الداخل عند استبداله بمادة معتمة.
-2. **Previs** حرّك بدائل بسيطة على المسار المقترح. اعرض من أعلى ومن العدسة. قرّر من أقرب كادر أي بديل يُستبدل. ثبّت مسافات المرور قبل الزخرفة.
-3. **Modeling** ابنِ الشكل العام ثم الفواصل والسماكات ثم التفاصيل الدقيقة. اختر سلسلة Modifiers بحسب النتيجة. جرّب Mirror مع دمج المركز قبل Bevel، ثم قارن الانعكاس مع Weighted Normal على الأسطح الصلبة المستوية. افحص التداخل وسماكة الأوجه من زاوية مائلة.
-4. **Dressing** وزّع عائلات من الأصول. في Geometry Nodes افصل نقاط التوزيع عن الاستبعاد وعن Instance on Points. استعمل معرّفًا ثابتًا لتغيير النسخ. أجّل Realize Instances حتى تحتاج هندسة مستقلة. استبعد الممرات والفتحات بقناع، وعدّ العناصر إذا كانت الكمية جزءًا من المعنى.
-5. **Lookdev** اختبر مادة واحدة على البطل تحت ضوء ثابت ثم في اللقطة. أوصل لون القاعدة بالتحويل الصحيح للصورة. مرّر Normal بفضاء Non-Color عبر Normal Map، والارتفاع إلى Height في Bump. عند جمعهما غذِّ Normal في Bump بخروج Normal Map ثم أوصل الناتج بـPrincipled BSDF. افحص عدم تضخيم التفاصيل مرتين. للإزاحة الفعلية تحقّق من دعم المحرك وطريقة الإزاحة والتقسيم.
-6. **Lighting** شغّل المصدر الرئيسي وحده، ثم البيئة، ثم ما يحتاجه الظل والحافة. أعطِ كل مصدر وظيفة ولقطة مقارنة. اضبط الخامة مرة أخرى إذا فضح الضوء خطأ فيها. راجع [تخصصات الإضاءة والخامات](blender-craft.md).
-7. **Animation** ثبّت Empty للجذر وآخر للمفصل المحلي عند الحاجة. ابدأ بالمواضع الحاسمة على Timeline. راجع التوقيت في Dope Sheet والتسارع في Graph Editor. افصل مسار الكاميرا عن دورانها وعن خاصية العدسة في Camera Data. ضع علامات عند الكشف والتقابل والخروج.
-8. **Simulation** راجع المقاييس قبل الحساب على نسخة آمنة. افحص Collision Shape والهوامش والخطوات الفرعية ثم وقت البدء. اختبر على عينة صغيرة ثم احسب المدى كاملًا مع التمهيد اللازم. سجّل موقع Cache وارتباطه بالنسخة. تغيير المدخلات يستلزم إعادة حساب المتأثر. اطلب قبول البديل اليدوي إذا كان التسليم يتطلب محاكاة قابلة للتحرير.
-9. **Finishing** اختبر تأثير كل طبقة قبل المزج. ثبّت تحويل العرض وانظر إلى مخرجات فعلية. افتح اللقطة المحفوظة في عملية نظيفة وتحقّق من ثبات القيود والخامات والخطوط والتوقيت قبل التشغيل الطويل.
+1. **Layout.** Compare a clay material override to the reference. Check horizon, perspective and clearances.
+2. **Previs.** Test travel and extreme poses with proxies. Determine the nearest view before detailing.
+3. **Modeling.** Preserve editable modifiers. Compare Mirror, Bevel and Weighted Normal results in stack order. Check actual evaluated geometry.
+4. **Dressing.** Use Geometry Nodes and Instance on Points with repeatable seeds and exclusions. Realize Instances only when downstream operations need unique geometry.
+5. **Look development.** Use the correct color space for albedo. Read normal and height data as Non-Color. Feed Normal Map into the Bump node's Normal input, height into Height and the result into Principled BSDF. Compare under two lights.
+6. **Lighting.** Establish the dominant direction before fill and accent sources. Test each contribution using the [craft guide](blender-craft.md).
+7. **Animation.** Separate travel controls, orientation and camera data. Use the Timeline, Dope Sheet and Graph Editor to inspect timing, interpolation and drift.
+8. **Simulation.** Test collision shape, scale, solver accuracy and cache range on a short segment. Bake after motion is stable. Reopen the result.
+9. **Finishing.** Compare the composite against the original at display size. Inspect demanding frames and a continuous sequence.
 
-## فحص التوافق
+## Version-sensitive operations
 
-افحص واجهة الإصدار الجاري. لا تعتمد على رقم إصدار مذكور في وصفة قديمة.
-
-| الموضع | كيف تفحصه عمليًا |
+| Area | Inspect before editing |
 |---|---|
-| خامة Principled | اطبع أسماء المداخل من `[i.name for i in node.inputs]`. تحقّق من Transmission Weight وCoat Weight وEmission Color قبل التوصيل |
-| منحنيات الحركة | استعمل `keyframe_insert` على مالك الخاصية. عند قراءة Action افحص الـSlot الخاص بالمالك وChannelbag التابعة له. في واجهة أقدم قد تتاح `action.fcurves`. لا تُعدّل كل القنوات إذا تشاركت الأصول Action واحدة |
-| Compositor | افحص `hasattr(s, "compositing_node_group")`. في بنية المجموعات اربط Render Layers بمخرج Image في Group Output. في الواجهة القديمة افحص `s.node_tree` وComposite. حافظ على الشجرة الموجودة |
-| المحرك | جرّب عينة حقيقية على الجهاز المحدد. في Cycles افحص جهاز الحساب وتفعيله وذاكرة المشهد. في EEVEE أعد تقييم الزجاج والظلال والانعكاس. وثّق أثر التبديل |
+| Principled BSDF | Read `[i.name for i in node.inputs]`. Verify names such as Transmission Weight, Coat Weight and Emission Color. |
+| Animation | Prefer `keyframe_insert`. Inspect the active Action Slot and Channelbag before editing curves. Avoid assuming `action.fcurves` exists or targets the right slot. |
+| Compositor | Check `hasattr(s, "compositing_node_group")`. On the group API verify the image interface and Render Layers to Group Output connection. On older builds inspect `s.node_tree` and Composite. |
+| Renderer | Verify installed engine identifiers and device selection. Check reflection, transparency and volume behavior in the chosen Cycles or EEVEE version. |
 
-للتسليم استخدم [الفحص والتصيير](blender-output.md). إذا ظهرت مشكلة في صورة الاختبار فارجع إلى أقرب خطوة تفسّرها، واحفظ بقية الاعتمادات.
+Finish with [render and delivery checks](blender-output.md).

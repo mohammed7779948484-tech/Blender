@@ -1,4 +1,4 @@
 interface:
-  display_name: تصميم الدعائم
-  short_description: تصميم الدعائم للأعمال السينمائية وفحص النتيجة في Blender
-  default_prompt: استخدم $prop-artist من أجل تصميم الدعائم، وتحقق من النتيجة على نسخة العمل.
+  display_name: "Prop Design"
+  short_description: "Model everyday objects with believable construction"
+  default_prompt: "Use $prop-artist to model everyday objects with believable construction and return a comparison for the Production Director."

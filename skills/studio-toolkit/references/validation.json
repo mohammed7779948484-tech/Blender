@@ -937,7 +937,7 @@
       "reason": "reference"
     },
     {
-      "name": "Blender Lab MCP (الرسمي)",
+      "name": "Blender Lab MCP (official)",
       "row": 92,
       "status": "skipped",
       "reason": "reference"
@@ -1518,7 +1518,7 @@
     },
     {
       "row": 156,
-      "name": "bpy (من PyPI)",
+      "name": "bpy (PyPI)",
       "python": "3.12.14",
       "system": "Linux",
       "status": "skipped",

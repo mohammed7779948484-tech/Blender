@@ -1,19 +1,15 @@
-# دراسة تطبيقية · وصول قطار Orbit
+# Orbit train arrival
 
-تجربة هندسة وتشغيل مبسّطة في Blender 5.2.6. راجع [الكادر الفعلي](../../studio-toolkit/examples/Orbit.png) و[الوصفة](../../studio-toolkit/examples/metro.json). اختبرنا 72 إطارًا برمجيًا وصورة النهاية بصريًا. لا تُستنتج جودة لقطة متحركة كاملة من صورة واحدة.
+This Blender 5.2.6 exercise includes an [actual frame](../../studio-toolkit/examples/Orbit.png), [editable scene](../../studio-toolkit/examples/Orbit.blend) and [recipe](../../studio-toolkit/examples/metro.json). The original exercise checked 72 frames programmatically and inspected the final image visually. Full-motion quality needs playback review.
 
-## قرارات قابلة لإعادة الاستعمال
-
-| الملاحظة | القرار | علامة النجاح |
+| Observation | Action | Acceptance evidence |
 |---|---|---|
-| أهم ما يبيع هيئة القطار هو انحناء الأنف | Loft بمقاطع عرضية متدرجة. عزل الزجاج وكسوة المقدمة عن الصدفة | انعكاس مستمر عبر الكتف وفصل بصري بين المصباح والطلاء |
-| التقاء الطلاء والجسم أظهر تعرجًا | تعديل عرض المقاطع السفلية وإزاحة نهاية الطبقة قليلًا | فحص الأجزاء الثلاثة لا يرصد تراكب أسطح، ومراجعة الكادر للتأكد من الانحناء |
-| ظهور خلفية خالية بين أعمدة الرصيف | إضافة مبانٍ بعيدة بوحدة مستقلة وقربها لا يتغير مع القطار | خلفية مقروءة من دون حجب لوحة الوجهة |
-| خطر انزلاق العجلات | ربط الدوران بالمسافة الفعلية مقسومة على نصف القطر مع مراعاة اتجاه المحور | تقطع العربة 3 م، نصف القطر 0.38 م، ومركز العجلة أعلى السكة بـ0.38 م |
-| تحرك العدسة والبطل معًا | توجيه العدسة إلى هدف مستقل وقياس إسقاط أربع نقاط كل إطار | بقاء النقاط داخل الإطار، مع ضرورة معاينة الحجب الحقيقي منفصلًا |
+| Nose curvature defines the train | Loft graduated sections. Separate glazing and apron from the shell. | A continuous shoulder reflection and a distinct lamp edge |
+| Paint and shell appeared to intersect | Adjust lower section widths and offset the end of the trim. | Check all three parts for overlap and inspect the resulting curve. |
+| Empty background between posts | Add distant buildings in a separate module fixed to the environment. | Readable skyline without hiding the destination board |
+| Wheels risk sliding | Use signed travel divided by radius for rotation. | Travel of 3 m, radius of 0.38 m and hub 0.38 m above the rail |
+| Both camera and train move | Aim at an independent target and project four points per frame. | Points remain in frame. Inspect occlusions separately. |
 
-## نموذج تكليف مستقل بعد أول فحص
+## Example correction brief
 
-> افتح نسخة المشهد التي أعادت فحص الكاميرا. حافظ على موضع العدسة والرصيف والتوقيت. في وحدة vehicles عدّل تدرّج مقاطع المقدمة عند حد الكسوة البرتقالية، وافصل الوجه الخلفي المتطابق عن الصدفة. لا تغيّر الخامات لإخفاء التداخل. سلّم نسخة جديدة، وكادر 72 من الكاميرا نفسها، وتقرير qa_check على Cab shell وWraparound glass وApron. اذكر أي تحذير متبقٍ.
-
-هذا مثال لصياغة الطلب. انقل من النتيجة الفعلية ما يبرر التكليف التالي. في الفحص بقي تنبيه بأن أدنى هذه الأجزاء عند 0.72 م، وهو متوقع لجسم معلّق فوق العجلات. يجب فحص السكة والمحاور وحدها. نجاح فحص الأسطح لا يغطي بقية 1159 عنصرًا، ولا يثبت صلاحية التصدير للألعاب.
+> Open the version that passed the camera check. Lock camera position, platform and timing. In the vehicles module, adjust the front sections where the orange apron ends and separate the coincident rear face from the shell. Keep materials unchanged. Return a new scene, frame 72 from the same camera and a `qa_check` report for Cab shell, Wraparound glass and Apron. List remaining warnings.

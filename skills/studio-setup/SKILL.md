@@ -1,16 +1,16 @@
 ---
 name: studio-setup
-description: "إعداد أو تحديث أو إزالة منظومة Blender AI Studio على Windows وربط المهارات المشتركة وإنشاء مشروع قابل للاستئناف. Use for Windows installation, project scaffolding, Codex or Claude Code skill discovery and repair."
+description: "Install, update, verify or remove Blender AI Studio skills on Windows. Set up Codex and Claude Code discovery, repair managed links and create resumable Blender production workspaces."
 ---
 
-# إعداد الاستوديو
+# Studio setup
 
-ابدأ بـ[دليل التشغيل بالعربية](references/start-ar.md) أو [النسخة المرئية](references/start-ar.html). الأوامر التالية من مجلد هذه المهارة بعد فك الحزمة إلى مكان دائم. يلزم Python 3.11+ ويفضّل 3.12 مع Blender 5.2 LTS. يدعم المشغّل اختيار 5.3، ويتطلب ذلك إعادة فحص الأدوات. أبقِ النسخة الأصلية من كل مشروع خارج حزمة المهارات.
+Read the [Windows guide](references/start.md) or its [offline HTML version](references/start.html). Run the commands below from this skill's permanent folder. Use Python 3.11+ (prefer 3.12) and Blender 5.2 LTS. The launcher can select 5.3. Recheck all required tools after a version change.
 
-1. اكتشف التطبيقات المثبتة. اختر Codex أو Claude أو Both حسب المطلوب. عند غياب أحدهما ابدأ بالمتوفر. أغلق Blender قبل إعداد الإضافة. لا تغلق عملية المستخدم تلقائيًا. لا تُعدّل إعدادات تطبيق غير مختار.
-2. شغّل المعاينة ثم الربط. عند وجود مجلد سابق مستقل يتوقف الربط قبل الكتابة. احتفظ بنسخة منه خارج مسار اكتشاف المهارات ثم أعد المحاولة بعد معالجة التعارض. عند تعذر إعداد MCP تبقى روابط المهارات صالحة. راجع رسالة أداة Mif ثم كرر التثبيت أو استخدم الوضع المحلي.
-3. نفّذ التحقق، أعد تشغيل العميل، واختبر اتصال [studio-mcp](../studio-mcp/SKILL.md) على مشهد فارغ. تحقق من الوظائف المحلية عبر [studio-toolkit](../studio-toolkit/SKILL.md). لا تعتبر وجود الملفات دليل اتصال.
-4. أنشئ مشروعًا خارج المهارات. استدعِ [المدير](../staged-production-director/SKILL.md) على مجلد المشروع. عند العودة ابدأ من سجل الاستمرارية وآخر نسخة معتمدة.
+1. Identify installed clients. Choose Codex, Claude or Both as requested. Leave other clients' settings intact. Arrange for Blender to be closed before add-on setup. Preserve unsaved work.
+2. Preview the changes, then link the skills. A conflicting independent directory stops linking. Preserve it outside skill discovery before resolving the conflict. If MCP setup fails, inspect the Mif output and repair registration or use saved-file mode.
+3. Verify links, restart the client and test [studio-mcp](../studio-mcp/SKILL.md) separately on an empty scene if enabled. Confirm local operations with [studio-toolkit](../studio-toolkit/SKILL.md).
+4. Create a workspace outside the skill tree. Start creative work with the [Production Director](../staged-production-director/SKILL.md). Resume from continuity and the last accepted version.
 
 ~~~powershell
 .\scripts\Install.ps1 -Agent Both -DryRun
@@ -19,6 +19,6 @@ description: "إعداد أو تحديث أو إزالة منظومة Blender AI
 py -3 scripts/project.py Orbit
 ~~~
 
-يطبع أمر الإنشاء مسار المشروع. افتح هذا المجلد في العميل ليقرأ قواعد الإنتاج. يُنشئ الأمر `AGENTS.md` و`CLAUDE.md` من [قالب المشروع](assets/project-instructions.md) افتراضيًا، ويحتفظ بأي تعليمات موجودة. استخدم `--no-agent-notes` لتخطي إنشائهما. عند إعطاء مسار مشروع قائم التزم بتنظيمه، ولا تنفّذ التهيئة لتعديل ملف Blender منفرد دون حاجة.
+Open the path printed by `project.py`. It creates missing `AGENTS.md` and `CLAUDE.md` files from the [production template](assets/project-instructions.md) and preserves existing instructions. Use `--no-agent-notes` to skip them. Respect established project layouts. A standalone file edit can proceed without scaffolding.
 
-يستخدم التثبيت روابط مجلدات لكل مستخدم إلى هذه النسخة. تراجع عن الروابط فقط باستعمال Uninstall.ps1 مع SkipMcp. راجع [الضمانات والحدود](references/start-ar.md) قبل إزالة خادم مسجّل أو تحديثه. راجع [مصادر الإصدار](references/sources.md) عند تحديث التخصصات.
+The installer links each selected user's skills to this checkout. To remove managed links alone, use `Uninstall.ps1` with `-SkipMcp`. Review [upgrade and removal](references/start.md) before changing server registration, and [sources](references/sources.md) before refreshing specialists.

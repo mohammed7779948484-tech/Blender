@@ -1,6 +1,6 @@
 ---
 name: set-dressing
-description: توزيع الدعائم في Blender. Set dressing and environmental storytelling placement for interiors and exteriors using prop density, narrative clusters, and readability rules.
+description: Set dressing and environmental storytelling placement for interiors and exteriors using prop density, narrative clusters, and readability rules.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -13,13 +13,13 @@ metadata:
 
 # Set Dressing
 
-## قرار اللقطة
+## Shot decision
 
-ابنِ مجموعة انتظار حول كرسي ولوحة ووعاء نبات، واترك ممشى الركاب خاليًا. ضع العناصر الكبيرة أولًا وكرّر العناصر البعيدة ببيانات مشتركة وبذرة ثابتة.
+Group a seat, sign and planter around a plausible waiting area. Keep pedestrian routes and the subject's negative space open. Link distant repeats.
 
-**دليل القبول** — اعرض الكادر مصغّرًا. احذف أي عنصر يندمج مع حد البطل وافحص المسار عند أقرب مرور للعدسة، ثم اقرأ وظيفة كل عنقود.
+**Acceptance test.** Read the scene at thumbnail size, then inspect the closest camera pass for repetition, collisions and blocked signage.
 
-للتنفيذ اقرأ [blender-environment-kits](../blender-environment-kits/SKILL.md). ابحث في [الكتالوج](../studio-toolkit/SKILL.md) قبل كتابة خوارزمية. في الجلسة الحية طابق أسماء الأدوات مع [MifBlender](../studio-mcp/SKILL.md). طبّق متطلبات الألعاب والتصدير أدناه عندما يستدعيها التسليم فقط. أعد للمدير نسخة الاختبار وما تغيّر وأي فرق باقٍ عن المرجع.
+For implementation, consult [blender-environment-kits](../blender-environment-kits/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
 
 Story through placement. Controlled clutter. Readable clusters.
 

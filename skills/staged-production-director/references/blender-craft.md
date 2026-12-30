@@ -1,63 +1,60 @@
-# وصفات تنفيذ داخل Blender
+# Practical Blender techniques
 
-ابدأ من الأثر المطلوب. فعّل فرعًا واحدًا في التجربة الواحدة. ثبّت الكاميرا والزمن والتعريض عند مقارنة تعديلات الإضاءة.
+Start with the intended visible effect. Change one variable per test. When comparing lighting, lock the camera, frame and exposure.
 
-## من المرجع إلى مادة قابلة للاستخدام
+## Turn references into usable inputs
 
-افصل صورة الهدف عن صورة تُستخدم داخل المشهد. صف مرجع الهدف من العام إلى الخاص. حدّد المقاس والمكان، البطل وموقعه، المواد واتجاه الضوء، ما يبقى حادًا، ثم النص الحرفي وما يجب استبعاده. إن تعددت الصور أعط كل واحدة وظيفة صريحة. افحص قابلية البناء قبل تقديم وعود عن تفاصيل شعر أو سوائل أو حشود. في صورة الملصق المطلوبة كخامة اطلب مواجهة مستقيمة بإضاءة متجانسة بلا ظل مخبوز أو منظور مصطنع. افحص قناة الشفافية فعلًا.
+Describe framing, subject size and placement, physical materials, light direction, focus, exact text and exclusions. Give each reference one role. Check the feasibility of hair, liquid and crowd detail. Distinguish an inspiration image from a texture. A printed label needs a front-facing source, even light, undistorted artwork and a verified alpha channel.
 
-**مثال منتج**. لقطة عمودية لعبوة زجاجية مربعة على حجر داكن. تشغل ثلاثة أرباع الارتفاع. يمر شريطان طويلان على الكتفين حول ملصق مركزي هادئ. سائل كهرماني بحد تعبئة مقروء. غطاء معدني مصقول بخطوط طولية. تظهر حافة خلفية دافئة ويبقى أمام العبوة خاليًا من انعكاس يغطي الحروف.
+For a vertical product shot, place a square glass bottle on dark stone at three quarters of frame height. Aim two long reflections at its shoulders, leave the central label clear, show an amber fill line, brushed metal cap and warm rear edge. Test silhouette first, then the reflected strips, then type at phone size. Move the light first if a strip cuts across the lettering.
 
-حوّل ذلك إلى ثلاث عينات قبل التفصيل. افحص الهيئة من دون نقوش، ثم قارِن امتداد الانعكاسين على الزجاج، ثم اقرأ النص عند حجم الهاتف. ابدأ بأول فرق مثبت. إذا كان الشريط يقطع النص فأعد وضع المصدر قبل تحريك الملصق.
+## Sunlight and street reflections
 
-## ضوء الشمس وانعكاسات الشارع
+1. Connect Environment Texture to Background and World Output. Turn the environment around Z with Mapping on directional coordinates. Test an HDRI containing direct sunlight before adding a Sun.
+2. Adjust Sun angle for shadow softness. Use a side source at grazing incidence to reveal stone relief. Separate warm sun and cool sky when the reference supports it.
+3. Test practical lights in daylight. Use Emission for the visible element and a nearby light for spill where necessary. Instance repeated housings and budget actual light sources.
+4. Drive wet patches with a correctly scaled roughness mask. Inspect low angles. Check what the road can reflect before reducing roughness further.
+5. Compare high and low views with the same setup. Distinguish a local need for bounce from global underexposure. Disable each source to verify its purpose.
 
-1. أضف Environment Texture في World واربطها بـBackground ثم World Output. غيّر دوران Z عبر Mapping على إحداثيات الاتجاه. عاير شدّة البيئة مع ضوء الشمس منفصلًا. إذا حوت الصورة شمسًا حادة فاختبرها وحدها قبل إضافة Sun.
-2. غيّر زاوية Sun لاتساع حافة الظل. ازح مصدرًا جانبيًا مماسًا للحجر لتوضيح التضاريس. افصل دفء الشمس عن زرقة السماء عندما يبرر المرجع ذلك.
-3. اختبر المصابيح العملية Practical Lights في وضح النهار. استخدم Emission للشكل المضيء وأضف مصدرًا قريبًا إن لزم لإسقاط الضوء. لا تضع آلاف المصابيح المنفصلة وراء النوافذ البعيدة.
-4. اربط البلل بقناع ذي مقياس فعلي في Roughness، وقارن عند زاوية منخفضة. إذا كانت اللمعة لا تظهر فتأكد مما يعكسه الطريق قبل خفض الخشونة أكثر.
-5. راجع صورة علوية ومشهد الشارع في إعداد واحد. عند اختلاف السطوع الشديد حدّد هل يحتاج البطل ضوءًا مرتدًا أم أن المشهد كله يحتاج إعادة تعريض. دوّن وظيفة كل ضوء واحذفه مؤقتًا لإثبات الأثر.
+## Glass, paint and metal
 
-## زجاج وطلاء ومعدن
+- **Reflection cards.** Position a rectangular Area light or large reflector outside frame by watching its reflection. Shape contrast with dark flags. Check shoulders, sides and text through rotation.
+- **Glass.** Verify normals and liquid interfaces. Separate transmission bounces for refraction from transparent bounces for transparent layers. Disable one layer to isolate dark patches.
+- **Artistic override in Cycles.** When a correct glass cover obscures a dial, test a Mix Shader on a copy. Feed glass into the first input, Transparent BSDF into the second and Light Path → Is Shadow Ray into the factor. This bypasses the glass shadow and changes light transport. Disclose the compromise and avoid it for physical accuracy.
+- **X-ray reveal.** Establish the interior, animate the transparent shell mix and retain a narrow Fresnel edge or sidelight. Check depth with glow disabled.
+- **Metal.** Use plausible conductor response and aligned tangents for brushed finishes. Use Coat for a separate varnish layer. Confirm the reflection tracks curvature.
 
-- **Reflection Cards** اجعل Area Light مستطيلة أو بطاقة انعكاس كبيرة خارج الكادر، وحرّكها وفق موضعها المنعكس في السطح. استخدم بطاقات داكنة لرسم الانفصال. افحص أعلى العبوة والجوانب والكتابة خلال الدوران.
-- **Glass** افحص اتجاه الأوجه وعدم تراكب حدود السائل والزجاج. عاير مسار الضوء وTransmission Bounces للأوساط الكاسرة وTransparent Bounces لطبقات الشفافية. عطّل طبقة واحدة لتحديد مصدر البقعة السوداء.
-- **خيار فني خاص في Cycles** إذا حجب الغلاف ضوء القرص رغم سلامة الهندسة، جرّب على نسخة Mix Shader بين الزجاج في المدخل الأول وTransparent BSDF في الثاني بعامل Light Path → Is Shadow Ray. هذا يتجاوز ظل الزجاج ويغيّر انتقال الضوء. قارِن الظل والقرص وصرّح بالتنازل. تجنّبه عند طلب محاكاة بصرية دقيقة.
-- **X-ray** ثبت الداخل أولًا ثم حرّك وزن مزج الغلاف الشفاف. ميّز حدود الهيكل بضوء جانبي أو عامل Fresnel ضيق. افحص عدم اختفاء العمق تحت التوهج.
-- **Metal** افحص اتساع اللمعة واتجاهها. اضبط اتجاه Tangent للخامة المخدوشة. جرّب Coat على طلاء الآلة قبل افتراض أن الصبغة كلها معدن. لا تجعل اللمعان ثابتًا على جسم يتحرك.
+## Air and finishing
 
-## هواء وضوء وتشطيب
+- Connect Volume Scatter or Principled Volume to the Volume input of a bounded medium. Start with low density at scene scale. Inspect noise, shafts and separation in the near field.
+- For a depth-only fade, remap Mist Pass or Z with Map Range in the compositor. Inspect moving edges, glass and distant trees.
+- Connect Render Layers to Glare in Fog Glow mode if motivated. Mix lightly before display conversion. Inspect lamps, text and alpha edges at 100%.
+- Isolate fireflies from intentional grain. Test sampling and tiny bright sources first. Clamp Indirect can remove energy. Compare detail and highlight response before keeping it.
 
-- لحزمة مصباح استخدم حيزًا محدودًا بمادة Volume Scatter أو Principled Volume موصولة بمدخل Volume. اختبر الكثافة وفق مقياس المشهد ومسافة العبور. فعّل التدرج بالارتفاع للضباب الأرضي. قارِن الأفق والوجه وظلال الحزمة وزمن التصيير.
-- إذا كان الهدف تخفيف البعيد فقط، جرّب Mist Pass أو تحويل Z إلى عامل محدود بـMap Range ثم امزج لون السماء بحذر في Compositor. افحص الحواف الشفافة والمناطق خارج النطاق والهالات. العمق لا يحاكي مرور الضوء داخل الهواء.
-- أوصل Render Layers إلى Glare بنمط Fog Glow عند الحاجة، وامزج الأثر بتأنٍ قبل تحويل العرض. افحص المصابيح والنص على مقياس 100%. تحقق أن الوهج لا ينتهي فجأة على حدود Alpha.
-- افصل **Fireflies**، وهي نقاط مضيئة شاذة، عن التحبيب المقصود. جرّب زيادة العينات أو معالجة المصابيح الصغيرة أولًا. اختبر Clamp Indirect بحذر لأن تقييده يقلل الطاقة. لا تُخفِ فقدان التفاصيل تحت Grain.
+## Camera, text and interfaces
 
-## الكاميرا والنصوص والواجهات
+- Separate translation on an Empty from camera rotation. Aim local −Z with Track To or Damped Track and check vertical flips. For an orbit, offset the camera from the pivot and inspect mid-arc clearance. In Depth of Field, set a separate Focus Object when the point of interest differs from the aiming target.
+- Parent an anchor to a moving part. Attach a thin Curve to the anchor and label using Hooks or coordinates in a common space. Animate Bevel Factor End from zero to one. Face the label toward the camera and inspect overlap at the steepest angle.
+- Use real depth for a world-space panel with parallax. Keep a fixed ticker in screen space. Wrap scanning lines onto a face with surface curves or a small Shrinkwrap offset. Inspect flicker.
+- Keep editable copy and a licensed font. Test Arabic joining, mixed numerals, punctuation and reading direction before producing multiple signs. If shaping is unavailable, shape in a suitable engine and import paths or high-resolution alpha artwork. Retain the source text and font. Never reverse strings manually.
+- For counters, key Hide Render on prepared values or use a rendered sequence. Check the final value in a clean background render. Avoid editor-only callbacks.
 
-- افصل Empty لمسار الانتقال عن الكاميرا. استخدم Track To أو Damped Track باتجاه محور النظر المحلي ‎−Z إن كان التوجيه يتبع هدفًا. افحص الانقلاب عند الاتجاه العمودي. في المدار أزح الكاميرا محليًا عن محور الدوران، واختبر المسافة في المنتصف. عيّن Focus Object مستقلًا في Depth of Field عندما يختلف مركز الاهتمام عن هدف التوجيه.
-- للشرح المتتبّع ثبّت Anchor على الجزء المتحرك وضع نقطة وخط Curve رفيعًا. اربط نهايتي الخط بالعنصر والبطاقة عبر Hooks أو إحداثيات محسوبة في فضاء واحد. حرّك Bevel Factor End من صفر إلى واحد. وجّه وجه البطاقة للكاميرا مع تصحيح محورها. راقب التداخل والحدود عند أقصى ميل.
-- اجعل لوحة افتراضية داخل العالم مجسمًا ذا عمق عندما تحتاج Parallax. اجعل شريط الأخبار الثابت طبقة شاشة. لنمط المسح على وجه استخدم منحنيات موجهة للسطح أو Shrinkwrap بإزاحة صغيرة وافحص الوميض.
-- استخدم خطًا مرخّصًا واحتفظ بالنص القابل للتحرير. اختبر «شارع النخيل ٢٤» وعلامات الترقيم قبل بناء باقي اللوحات. إذا لم يدعم مسار النص تشكيل العربية، شكّل النص بمحرك مناسب واستورد المسارات أو خامة شفافة بدقة كافية. احفظ النص والخط الأصليين. لا تعكس السلسلة يدويًا.
-- للأرقام المتغيرة استخدم قيمًا جاهزة وتعاقب ظهورها بمفاتيح Hide Render أو تسلسلًا مرسومًا عند الحاجة. اختبر القيمة الأخيرة بتصيير خلفي مستقل. تجنّب الاعتماد على معالج مؤقت في ذاكرة المحرّر.
+## Timing studies
 
-## التوقيت والحركة
+Start with these values at 30 fps. Convert seconds to project frames and adjust for mass and reading time.
 
-جرّب القيم التالية عند 30 إطارًا/ث ثم حوّل مدة كل حدث إلى المعدل الفعلي. عدّلها وفق الوزن والقراءة. تسجيل الثواني مع الإطارات يحفظ الإيقاع بين المشاريع.
-
-| الحدث | نقطة بدء للاختبار | ما يغيّر القرار |
+| Event | Initial test | Check |
 |---|---|---|
-| دخول بطاقة خفيفة | 8–12 إطارًا، تجاوز 5–10% ثم استقرار خلال 4–6 إطارات إضافية | إذا بدا الاهتزاز طفوليًا أزل التجاوز |
-| مجموعة عناصر | تأخير 3–6 إطارات بين البدايات | قدّم أهم عنصر ثم امنح المجموعة وقتًا للسكون |
-| رسم خط | 15–30 إطارًا | حافظ على سرعة مقروءة حسب طول الخط في الشاشة |
-| عنوان قصير | ابدأ بثانية كاملة بعد الاستقرار | اقرأه بحجم العرض وزِد المدة للجمل الأطول |
-| دورة ثابتة | دورة كاملة عند N+1 مع تصدير 1 إلى N | قارن الحركة والسرعة والظلال عند الوصلة. يمكن للحلقات الدورية غير الخطية أن تصل بسلاسة أيضًا |
+| Light card entry | 8–12 frames, 5–10% overshoot and 4–6 more frames to settle | Remove overshoot if the motion feels playful in a serious scene. |
+| Group reveal | Stagger starts by 3–6 frames. | Lead with the main element and leave a hold. |
+| Draw a line | 15–30 frames | Adjust for screen length. |
+| Short title | One second after settling | Read at actual size. Extend for longer copy. |
+| Loop | Match frame N+1 to 1 and export 1–N. | Check value, velocity, shadows and the seam. |
 
-**مثال**. عند 24 إطارًا/ث، دخول مدته ثلث ثانية يحتاج 8 إطارات. إذا كانت حركة السيارة بسرعة ثابتة فلا تستخدم منحنى دخول البطاقات لها. افصل تدحرج العجلة بوحدة الراديان عن التوجيه وعن ميل الهيكل. استخدم دورانًا مستمرًا لا يفقد عدد اللفات. افحص سرعة ظاهرية مضللة عند تكرار أشكال الأسلاك بين الإطارات.
+At 24 fps a third of a second takes eight frames. For constant vehicle speed, derive continuous wheel rotation in radians separately from steering and body roll. Preserve full rotations and inspect spoke aliasing.
 
-## الشاشات والورق والخرائط
+## Screens, paper and maps
 
-- على شاشة فيلم استخدم Image Texture لمصدر Movie وتحقّق من Auto Refresh وStart Frame وOffset وDuration. افحص تقدّم زمن حدث معلوم في التصدير وقارن نسبة الصورة. اضبط Emission مع إنارة الغرفة. للورق استخدم لون سطح يتلقى الضوء.
-- أعط الورقة سماكة وانحناء خفيفًا. افصل ما يتحرك معها عما يستقر فوق الطاولة. افحص صفحتين معًا بعد الانتقال بحثًا عن شرائط أو ثقوب أو ظلال عابرة.
-- للمسار الجغرافي استخدم بيانات موثوقة. اضبط موضع المنحنى على التضاريس، ثم مدة كشفه، ثم الكاميرا ثم التسميات. إن لزم عرض خط ثابت بالبكسل استخدم إسقاطًا إلى الشاشة أو عوّض تغيّر المسافة. اختبر التضاريس عند أقرب عبور.
-- للبيانات قِس الهندسة الناتجة من القيم الأصلية. استخدم إسقاطًا متعامدًا لمقارنة دقيقة عند الحاجة. قارِن موضع الصفر والأطوال والنص في النسخة المصدّرة.
+- For Movie sources, check Image Texture, Auto Refresh, Start Frame, Offset, Duration and aspect ratio. Compare a known event in the export. Match screen emission to room lighting. Use a light-receiving surface for paper.
+- Give sheets thickness and slight curvature. Distinguish marks attached to the page from objects on the table. Inspect both pages through the turn for gaps, strips and stray shadows.
+- Use reliable geographic data. Fit the curve to terrain, time the reveal, then add camera and labels. For constant pixel width, use screen projection or distance compensation. Check closest terrain crossings.

@@ -1,29 +1,29 @@
-# خريطة القرار في الاستوديو
+# Specialist routing
 
-هذه الخريطة للمدير. طبّق [تسلسل الإنتاج](pipeline.md) واستعمل [لغة الإنتاج](production-language.md) و[مصطلحات الواقعية](terms.md) لتفسير أثر التقنية. افتح وصف الاختصاص عند الحاجة. بعض اللقطات تحسم أكثر من قرار بتجربة واحدة. أعد فتح القرار الذي فشل فقط وما يتأثر به.
+`staged-production-director` owns each creative request. Use the [production sequence](pipeline.md) to identify the current decision. Consult [production language](production-language.md) and [realism techniques](terms.md) when translating intent into a check. Read only the relevant skills. One comparison can settle several decisions.
 
-| القرار | مهارات يلجأ إليها المدير | ما يستلمه قبل المتابعة |
+| Decision | Skills to consult | Evidence to request |
 |---|---|---|
-| التكليف وفحص الموارد | studio-setup، blender-core، studio-mcp، studio-toolkit | نسخة مصدر، وحدات ونسخة البرنامج، فحص اتصال حي أو مسار عمل على ملف، أدلة توفر الأدوات |
-| الاتجاه الفني | realistic-style، environment-artist | مرجع مع مقاييس ونسب لونية وسمات يجب حمايتها |
-| السرد وزمن القراءة | camera-cinematography، blender-video-editing | لوحة صور مؤقتة وموعد ظهور المعلومة |
-| الكتل والموقع | archviz، scene-assembly، blender-scene-setup، blender-environment-kits | أبعاد واقعية وتدرج عمق وممرات خالية |
-| التجربة الحركية | blender-animation، blender-camera-framing | طريقة سير البطل ولقطة مؤقتة تختبر الحجب |
-| البطل والدعائم | vehicle-artist، prop-artist، blender-hardsurface-modeling، blender-sculpting | silhouette من الأمام والجانب وثلاثة أرباع ومواضع المفاصل |
-| ملء الموقع | set-dressing، vegetation-artist، blender-geometry-nodes | طبقات كثافة بمناطق استبعاد وبذرة قابلة للتكرار |
-| السطح | lookdev، blender-pbr-materials، blender-retopology-uv، blender-texture-baking | مقارنة ضوء محايد بضوء الموقع، وفحص UV عند استخدام الصور |
-| حركة وتفاعل | blender-character-rigging، blender-facial-shapekeys، blender-clothing، blender-hair-grooming، blender-simulation | اختبار تشوه واتصال ولقطة زمنية متصلة على البدائل ثم الأصل |
-| الكاميرا والإضاءة والجو | camera-cinematography، lighting، blender-lighting-lookdev، blender-weather-fx | أثر الضوء على الحواف والبشرة والزجاج، وثبات اتجاه الحركة والتعريض |
-| التشطيب والمراجعة | blender-compositing، blender-asset-qa، blender-rendering | مقارنة مضبوطة، فحص مستقل للملف، وقياس كلفة إطار |
-| التسليم | blender-export-pipelines، blender-pipeline-automation، blender-video-editing | إعادة فتح الحزمة أو إعادة الاستيراد وقراءة الملف النهائي |
-| تخصص مشروط | blender-stylized-npr للتجريد، blender-game-optimization لميزانية المحرك، blender-gaussian-splats للبيانات الملتقطة، blender-addon-development لسد فجوة متكررة | افحص دعم الإصدار، خصوصًا Gaussian Splats الأصلية في 5.3، ولا تُدخل تبعية جديدة ما لم تخدم الناتج |
+| Brief and capabilities | studio-setup, blender-core, studio-mcp, studio-toolkit | Protected source, units, version, tested live or file route, available operations |
+| Art direction | realistic-style, environment-artist | Reference with scale cues, palette, value hierarchy and protected features |
+| Story and reading time | camera-cinematography, blender-video-editing | Timed boards showing when each idea becomes clear |
+| Layout | archviz, scene-assembly, blender-scene-setup, blender-environment-kits | Dimensions, depth layers, clear paths and sightlines |
+| Previsualization | blender-animation, blender-camera-framing | Proxy movement and critical occlusions |
+| Hero and props | vehicle-artist, prop-artist, blender-hardsurface-modeling, blender-sculpting | Front, side and three-quarter silhouettes with joint positions |
+| Set dressing | set-dressing, vegetation-artist, blender-geometry-nodes | Density layers, exclusions and reproducible seed |
+| Surface response | lookdev, blender-pbr-materials, blender-retopology-uv, blender-texture-baking | Neutral and scene lighting comparison, UV checks for mapped textures |
+| Deformation and interaction | blender-character-rigging, blender-facial-shapekeys, blender-clothing, blender-hair-grooming, blender-simulation | Contact and deformation checks on proxies, then a continuous sample on final assets |
+| Camera, light and atmosphere | camera-cinematography, lighting, blender-lighting-lookdev, blender-weather-fx | Edge, skin and glass response, consistent exposure and screen direction |
+| Finishing and review | blender-compositing, blender-asset-qa, blender-rendering | Controlled comparison, independent file check and measured frame cost |
+| Delivery | blender-export-pipelines, blender-pipeline-automation, blender-video-editing | Reopened package, reimported asset or decoded movie |
+| Conditional work | blender-stylized-npr for stylization, blender-game-optimization for engine budgets, blender-gaussian-splats for capture data, blender-addon-development for a recurring gap | Demonstrate a need and verify version support, especially native Gaussian Splats on 5.3 |
 
-## من قرار إلى تكليف
+## From decision to assignment
 
-1. عيّن مسؤولية واحدة ومخرجًا قابلًا للفحص. افتح مهارة القرار البصري ثم مهارة التنفيذ المقابلة. استخدم لغة المستخدم مع المصطلح الإنجليزي. لا تسرد الفهرس للمنفذ.
-2. اختر أمرًا متاحًا. في الجلسة الحية افحص الأداة المتخصصة أولًا، وفي ملف جديد ابحث في محوّلات studio-toolkit وأدوات blender-core. عندما توجد إضافة تختصر المهمة، أعد فحصها على نسخة صغيرة ثم احفظ الناتج مع اسم الأداة وإصدارها. عند التعذر اذكر البديل والتنازل البصري.
-3. ثبّت خط الأساس واطلب التغيير في وحدة ذات اسم وظيفي، وكادرًا مطابقًا وقياسًا محددًا. شغّل فحصًا مستقلًا وافتح العرض بنفسك. راجع الفرق واكتب القرار التالي بعده. لا تسند تعديل ملف واحد لكاتبين متوازيين.
-4. حدّث briefs/continuity.json في المشروع. ضع نسخة الملف والإطار في approved، والعناصر المقفلة في locked، والأدلة في proof، وسؤال القرار التالي في next_task. لا تخلط اعتماد المدير باعتماد المستخدم.
-5. عند السماح بالتفويض أرسل طلبًا واحدًا في كل مرة للمنفذ. احتفظ بنصوص الطلبات ونتائجها للعرض في النهاية. العمل المباشر يخضع لنفس التحقق. لا تسجّل اقتراحًا كأنه تكليف أُرسل.
+1. Choose one outcome. Read the artistic guidance, then the implementation skill. Give the implementer only the information needed for this change.
+2. For live work, inspect actual session tools. For saved files, search the toolkit and core runner. Probe any add-on on a small copy. Record its version, result or fallback and visual trade-off.
+3. Preserve a matching baseline. Request one change in the owning module, one comparable frame and a measurement. Use one writer per scene. Inspect the output yourself.
+4. Update `briefs/continuity.json` with accepted file and frame in `approved`, constraints in `locked`, evidence in `proof` and the next decision in `next_task`. Keep director decisions separate from user approval.
+5. When delegated, retain each brief actually sent and its result. Keep drafts separate. Apply the same review standard to direct work.
 
-**مثال شارع قائم** — إذا كانت العمارة سليمة لكن المرور غائب، ابدأ بمسارات المركبات وطول المسافة والسرعات على بدائل. افحص الفصل بين السيارات عند التقاطع. أضف أصل المركبة وفصل المحاور بعد إقرار الحجم ثم دوران العجلات والفرملة. ثبّت الكاميرا النازلة في وحدة مستقلة وافحص حجب اللوحات. عاير الجو بعد تثبيت الحركة. لا تعِد بناء المباني. راجع [تجربة الشارع](street.md) و[تكليفات الحركة](motion-briefs.md).
+For an existing street with no traffic, preserve the buildings. Test lanes, distance, speed and intersection clearance with proxies. Confirm vehicle dimensions and axles before wheel rotation and braking. Separate the descending camera from traffic control. Check sign occlusion before tuning atmosphere. See the [street case](street.md) and [motion briefs](motion-briefs.md).

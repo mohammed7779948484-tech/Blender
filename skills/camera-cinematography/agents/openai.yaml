@@ -1,4 +1,4 @@
 interface:
-  display_name: لغة الكاميرا
-  short_description: لغة الكاميرا للأعمال السينمائية وفحص النتيجة في Blender
-  default_prompt: استخدم $camera-cinematography من أجل لغة الكاميرا، وتحقق من النتيجة على نسخة العمل.
+  display_name: "Cinematography"
+  short_description: "Design lens choices, framing and motivated camera moves"
+  default_prompt: "Use $camera-cinematography to design lens choices, framing and motivated camera moves and return a comparison for the Production Director."

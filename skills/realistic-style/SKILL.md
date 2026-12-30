@@ -1,6 +1,6 @@
 ---
 name: realistic-style
-description: مراجعة الواقعية في Blender. Photorealistic AAA art direction for Blender including photogrammetry cleanup, real-world scale, high-poly workflows, PBR accuracy, and scan optimization. Use for cinematic and AAA game realism.
+description: Photorealistic AAA art direction for Blender including photogrammetry cleanup, real-world scale, high-poly workflows, PBR accuracy, and scan optimization. Use for cinematic and AAA game realism.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -13,13 +13,13 @@ metadata:
 
 # Realistic Style Specialist
 
-## قرار اللقطة
+## Shot decision
 
-اقرأ اللقطة بثلاثة أحجام. ابدأ بمقياس وتماس وظلال العناصر الكبيرة، ثم منطق التصنيع، ثم آثار الاستعمال المسببة مثل تآكل حافة الباب.
+Establish primary proportions and contact, then secondary construction and tertiary wear. Connect scratches, fading and grime to use and exposure.
 
-**دليل القبول** — احجب طبقة الاتساخ. إذا اختفى الإحساس بالكتلة فارجع إلى الظل والتدرج والمقياس قبل زيادة التشويش.
+**Acceptance test.** Hide dirt layers. If the object loses credibility, correct scale, joints or support before adding surface noise.
 
-للتنفيذ اقرأ [blender-asset-qa](../blender-asset-qa/SKILL.md). ابحث في [الكتالوج](../studio-toolkit/SKILL.md) قبل كتابة خوارزمية. في الجلسة الحية طابق أسماء الأدوات مع [MifBlender](../studio-mcp/SKILL.md). طبّق متطلبات الألعاب والتصدير أدناه عندما يستدعيها التسليم فقط. أعد للمدير نسخة الاختبار وما تغيّر وأي فرق باقٍ عن المرجع.
+For implementation, consult [blender-asset-qa](../blender-asset-qa/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
 
 Physically accurate materials. Real-world scale. High-poly to baked low-poly pipeline. AAA standards.
 

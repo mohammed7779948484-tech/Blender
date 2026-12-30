@@ -1,42 +1,47 @@
-# من الفكرة إلى لقطة يمكن الحكم عليها
+# Twelve production decisions
 
-## ابدأ بسبعة أسئلة
+## Establish the shot
 
-ما الذي يفهمه المشاهد في الثانية الأولى؟ من البطل وهل أصله صالح لأقرب ظهور؟ ما الإطار الذي يلخّص الفكرة؟ ماذا يحيط به ويعطيه مقياسًا؟ من أين يأتي الضوء وما لون المشهد؟ ما المعلومة التي تكشفها حركة الكاميرا؟ ما النص الحرفي ومتى يُقرأ؟ استخرج الإجابات من الطلب والأصول، وصرّح بالاختيارات المؤثرة. اسأل فقط عن نقص يمنع العمل أو يغيّر المعنى.
+Answer seven questions from the brief and available assets. Ask only for missing information that changes the meaning or blocks progress.
 
-## اصنع مرجعًا قابلًا للفحص
+1. What should the viewer understand in the first second?
+2. Which subject is the hero, and will its asset hold up at the closest distance?
+3. Which frame best expresses the idea?
+4. Which surrounding objects establish scale?
+5. Where does light come from, and which palette supports the mood?
+6. What new information does the camera move reveal?
+7. What exact text appears, and how long can the viewer read it?
 
-حلّل مرجع المستخدم إلى نسب ومواضع واتجاهات. افصل السمات المطلوبة عن عيوب المرجع. اختر **Style Frame** يضبط الأسلوب و**Hero Frame** يجمع أوضح لحظة درامية. قد يكفي إطار واحد لهما. عند كشف صفحة أو انتقال من الجو للشارع استخدم أكثر من حالة. استعمل صورة موجودة أو رسم تخطيط أو وصفًا دقيقًا حسب المتاح والمطلوب. لا تفترض شراء خدمة. إذا طلب المستخدم الاعتماد انتظر عند النقطة المتفق عليها. فرّق بين اختيار المدير وموافقة المستخدم.
+Break a reference into proportions, positions and directions. Separate intended traits from incidental defects. A **style frame** sets visual language. A **hero frame** captures the decisive moment. One image can do both. Use multiple states for a page turn or a move from rooftop to street. Work with supplied material, a sketch or a precise frame description. Respect requested approval points and record who made each decision.
 
-مثال لوصف لحظة واحدة من دون سرد الفيديو كله
+> At roof height, a burgundy car occupies one quarter of the frame width on the right third. A curb crosses the lower left. Facades lead to a cool, distant junction. Low backlight from camera left outlines the roof. Tires remain legible in shadow. Dry asphalt carries a faint reflection. The bakery sign reads clearly in the upper right. Focus favors the car while preserving street depth.
 
-> من ارتفاع قريب من سقف السيارة تظهر سيارة عنابية عند الثلث الأيمن بحجم ربع عرض الكادر. رصيف قريب يمر أسفل اليسار، وخطوط الواجهات تقود العين إلى تقاطع بارد بعيد. شمس منخفضة من الخلف يسارًا ترسم حافة السقف. تبقى إطارات العجلات مقروءة في الظل. انعكاس خافت على إسفلت جاف. اللوحة «المخبز» واضحة أعلى اليمين. حدة على السيارة مع بقاء عمق الشارع مقروءًا.
+Measure the car's projected width, compare a post shadow with the key direction, read the sign at delivery size and check the junction remains visible. Test motion separately.
 
-حوّل الوصف إلى فحوص. ارسم حدود السيارة نسبة إلى العرض. قارن اتجاه ظل عمود الإنارة. اقرأ اللوحة بحجم العرض المقصود. افحص بقاء التقاطع ظاهرًا. لا تستنتج صلاحية الحركة من جمال هذه الصورة.
+## Choose the next decision
 
-## ترتيب قرارات الإنتاج
+The numbers describe dependencies for the director. Skip resolved decisions, split difficult ones and keep stage numbers out of delegated briefs.
 
-هذه خريطة يتصرف فيها المدير. قد يحتاج القرار الواحد عدة تكليفات وقد يكون محسومًا في المصدر. الرقم لترتيب الاعتماد داخل الدليل. لا تنقله إلى المنفّذ.
-
-| القرار | لماذا هنا وما المطلوب | دليل يسمح بالانتقال |
+| Decision | Why it belongs here | Evidence before proceeding |
 |---|---|---|
-| ١ Brief وAsset Audit | حدّد الفكرة والتسليم. افحص المقاسات وموارد البطل والأجزاء القابلة للحركة قبل وعد بلقطة مقرّبة | افتح الأصل وحدّد ما ينقص وما يبقى محميًا |
-| ٢ Art Direction | اختر مرجعًا ولونًا مهيمنًا ونقطة جذب. ثبّت خط السلسلة وتباينها | قارِن صورًا مصغّرة وحدّد أين تذهب العين |
-| ٣ Storyboard وBeats | ارسم البداية والتحول والنهاية. أعط كل حدث وقتًا للقراءة قبل التحول التالي | شريط صور مؤقت مع توقيت ونطاق إطارات بلا فجوات |
-| ٤ Blocking وLayout | اختبر المقياس والكتل وخط الأفق ومسار الرؤية بكاميرا مؤقتة قبل صرف الوقت على التفاصيل | صور رمادية تشمل أصعب زاوية وقياس خلو المسارات |
-| ٥ Previs وAnimatic | اختبر الإيقاع بالصور الموقّتة ثم حركة تقريبية في الفراغ. استخدم بدائل خفيفة | شاهد المقطع بسرعة العرض. حدّد أقرب ظهور والحجب والتوقيت |
-| ٦ Modeling وSet Dressing | طوّر هيئة البطل ومفاصله وما يراه المشاهد من البيئة. ضع علامات مقياس منطقية | افحص المحيط الخارجي والظهر والتماس في أقرب كادر |
-| ٧ Look Development | تحت ضوء اختبار ثابت عاير الحجم الحقيقي للنقوش واستجابة المواد، ثم اختبرها تحت ضوء المشهد | مقارنة محايدة ومائلة تفصل عيب السطح عن عيب الإنارة |
-| ٨ Rigging وAnimation | ثبّت المحاور والقيود قبل الحركة. افصل المسار عن السرعة والدوران والتفاعل | افحص المسافة والزمن والاتصال عند المنعطف والتوقف |
-| ٩ Cinematography | ثبّت انتقال الكاميرا بعد معرفة مسار البطل ثم توجيهها وتركيزها. إذا قاد التصوير الحدث ثبّت الكاميرا أولًا ووقّت البطل عليها | معاينة مستمرة تكشف الحجب والاهتزاز والحواف |
-| ١٠ FX وLighting | احسب الاستجابات التابعة للحركة أولًا ثم اضبط الضوء والجو عليها. افصل محاكاة القماش مثلًا عن الضباب | أعد فتح عينة المحاكاة وقارن وضوح البطل مع الأثر وبدونه |
-| ١١ Compositing وReview | وحّد اللون والتوهج والطبقات. قارن كل حالة رئيسية بالمرجع واختبر مقطعًا متصلًا بالإعدادات المستهدفة | ثبات التفاصيل والقراءة عبر الزمن وتقدير تكلفة موثق |
-| ١٢ Render وDelivery | صدّر بعد نجاح العينة. افحص الملف المستلم في مشغّل مستقل وأعد فتح المصدر | طابق المدة والإطارات والألوان والموارد وهدف المستخدم |
+| 1. Brief and Asset Audit | Define the outcome and inspect available dimensions, articulation and resources before promising a close-up. | Open the source and list missing assets and protected work. |
+| 2. Art Direction | Choose a reference, focal point, dominant color, contrast and type treatment. | Compare thumbnails and identify the first point of attention. |
+| 3. Storyboard and Beats | Time the opening, change and payoff so each idea reads before the next. | Timed boards with a complete frame range. |
+| 4. Blocking and Layout | Test scene scale, masses, horizon and sightlines with a temporary camera. | Clay views from the hardest angle and measured path clearance. |
+| 5. Previs and Animatic | Test timing on boards, then use proxies to test spatial movement. | Real-time playback showing closest approach and occlusions. |
+| 6. Modeling and Set Dressing | Refine the hero silhouette, joints and visible environment with scale cues. | Check contours, reverse views and contact at closest approach. |
+| 7. Look Development | Establish texture scale and material response under controlled lighting before shot lighting. | Compare neutral and grazing light to isolate shading defects. |
+| 8. Rigging and Animation | Set pivots and constraints first. Separate path, speed, rotation and interaction. | Check distance, timing, ground contact, turns and stops. |
+| 9. Cinematography | Resolve camera travel, then aim and focus relative to the hero. For camera-led action, lock the move first. | Continuous preview showing edge clearance, occlusion and stability. |
+| 10. FX and Lighting | Solve motion-dependent effects, then integrate light and atmosphere. Separate cloth dynamics from haze. | Reopen a cached sample and compare subject readability with and without effects. |
+| 11. Compositing and Review | Integrate color, glow and layers. Compare each key state to the reference. | Target-quality sequence with stable details and measured cost. |
+| 12. Render and Delivery | Render after the sample passes. Reopen the source and check the deliverable independently. | Confirm duration, frames, color, resources and intended use. |
 
-## كيف يتغير الترتيب
+## Adapt the sequence
 
-- **صورة ثابتة** احذف اختبارات الزمن غير المنطبقة. ثبّت زاوية التصوير مبكرًا. لا تُنشئ نظام قيادة لسيارة مركونة.
-- **مدينة جاهزة** اختبر الاستمرارية بالنسخة الحالية. مرّر فقط المراحل الناقصة. إذا غيّرت ارتفاع الطريق فأعد اختبار التماس والتعليق ومسار العدسة والمحاكاة التابعة. لا تُعد بناء الواجهات.
-- **منتج يتفكك** تحقق من انفصال الأجزاء ومحاورها قبل تصميم انتقالاتها. احجز مساحة التسميات في التخطيط، ثم ثبّت أطراف الخطوط بعد الحركة.
-- **رسم معلوماتي** اعتمد القيم والمقياس والإسقاط أولًا. إذا شوهت حركة العدسة المقارنة فثبّتها. في اللقطات المتسلسلة اختبر آخر إطار من السابقة بجوار أول إطار من التالية.
-- **محاكاة تقود الحدث** اختبر نموذجًا صغيرًا قبل التفصيل. اعتمد توقيت التصادم ثم صمّم الكاميرا حوله. لا تثبّت الحساب النهائي قبل استقرار المدخلات.
+- **Still image.** Lock the view early. A parked vehicle needs no driving rig.
+- **Existing city.** Match a reference frame and solve the missing work. If road elevation changes, retest contact, suspension, camera clearance and dependent caches. Preserve the facades.
+- **Exploded product.** Confirm part separation and local axes before animating. Reserve label space in layout and attach leader lines after motion.
+- **Data visualization.** Validate values, projection and scale first. Lock the camera if movement would distort the comparison.
+- **Reference match.** Fix the target framing and scale before refining surfaces. Reopen any dependent decision when its input changes.
+- **Simulation-led action.** Test a small solve, establish impact timing and design the camera around it. Bake the final cache only after input changes stop.

@@ -1,0 +1,69 @@
+<!doctype html><html dir="ltr" lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blender AI Studio • Windows setup</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f3f0;color:#13363b;font:17px/1.65 "Segoe UI",Tahoma,Arial,sans-serif}
+main{width:min(920px,94%);margin:0 auto 32px;padding:4%;border-top:6px solid #ec663b;background:white;border-radius:0 0 24px 24px}
+h1{line-height:1.45;font-size:clamp(25px,4vw,36px)}h2{font-size:24px;border-top:1px solid #c1d9d4;padding-top:18px;margin-top:30px}
+li{margin:12px 0}pre{direction:ltr;overflow:auto;text-align:left;background:#13363b;color:#edfaf6;padding:20px;border-radius:14px;font:15px/1.7 Consolas,monospace}
+a{color:#00685b}nav{display:flex;flex-wrap:wrap;gap:8px}nav a{font-size:15px;text-decoration:none;padding:6px 16px;border-radius:24px;background:#d9ede5}
+img{width:100%;border-radius:16px;margin-top:16px}small{color:#597573}strong{color:#a0390c}p,li{overflow-wrap:anywhere}
+</style><main><nav><a href="../../studio-toolkit/references/catalogue.html">Tool catalogue</a><a href="../../studio-toolkit/examples/Orbit.blend" download>Orbit scene</a><a href="../../studio-toolkit/examples/metro.json">Scene recipe</a></nav>
+<img src="../../studio-toolkit/examples/Orbit.png" alt="Orbit train at the station"><small>Orbit • Studio example, frame 72</small><h1>Blender AI Studio 5.1.3 on Windows</h1>
+<p>Use Codex, Claude Code or both on the same computer as Blender. The local bundle includes 43 skills, a tool catalogue and an editable metro example. Install Blender separately. MifBlender setup and optional downloads require network access.</p>
+<p><strong>Choose permissions first.</strong> MifBlender's default setup allows Python execution inside Blender. Disable <strong>Allow run_python</strong> in add-on preferences to restrict live use to specialized commands. For saved-file work only, add <code>-SkipMcp</code> to installation and verification.</p>
+<h2>Upgrade an existing installation</h2>
+<p>Keep the previous folder and extract the new archive to a separate permanent location. Open PowerShell in the new folder containing <code>skills</code>. Replace <code>Both</code> with <code>Codex</code> or <code>Claude</code> for a single client. The following updates skill links only.</p>
+<pre><code class="language-powershell">.\skills\studio-setup\scripts\Update.ps1 -Agent Both -SkipMcp -DryRun
+.\skills\studio-setup\scripts\Update.ps1 -Agent Both -SkipMcp
+.\skills\studio-setup\scripts\Verify.ps1 -Agent Both -SkipMcp
+</code></pre>
+<p>Check for 43 linked skills per selected client and restart those clients. To return to V4, run the same update from the retained V4 folder. Keep the active target folder in place. The installer uses <code>studio-v4.json</code> to track managed links without changing projects. Existing project instructions remain intact. Compare them to the <a href="../assets/project-instructions.md">new template</a> to adopt changes while keeping local rules.</p>
+<h2>First installation</h2>
+<ol>
+<li>Extract the entire archive to a permanent local folder such as <code>C:\Studio</code>. Open PowerShell in the folder containing <code>skills</code>. Keep it there after linking.</li>
+<li>Install <a href="https://www.python.org/downloads/windows/">Python 3.12</a> with the <code>py</code> launcher, <a href="https://www.blender.org/download/lts/">Blender 5.2 LTS</a> and the desired client. For Claude Code, confirm <code>claude</code> is available. Run as your regular user. Save work and close Blender before configuring the add-on.</li>
+<li>Review the scripts. Change the Blender path if necessary and choose <code>Codex</code>, <code>Claude</code> or <code>Both</code>. The following example includes MCP setup. Inspect the dry run before installing.</li>
+</ol>
+<pre><code class="language-powershell">$env:BLENDER_EXE = &quot;C:\Program Files\Blender Foundation\Blender 5.2\blender.exe&quot;
+$setup = &quot;.\skills\studio-setup\scripts&quot;
+&amp; &quot;$setup\Install.ps1&quot; -Agent Codex -DryRun
+&amp; &quot;$setup\Install.ps1&quot; -Agent Codex
+&amp; &quot;$setup\Verify.ps1&quot; -Agent Codex
+py -3 &quot;$setup\project.py&quot; Orbit
+</code></pre>
+<p>Open the printed project folder in a new agent session. Codex reads <code>AGENTS.md</code> and Claude Code reads <code>CLAUDE.md</code>. Both direct creative work to <code>staged-production-director</code> and identify where to save scenes, code and previews. Open the studio repository itself for system development.</p>
+<p>For an existing workspace, pass its absolute path to <code>project.py</code>. It creates only missing project files. The legacy <code>--agent-notes</code> option is supported. Use <code>--no-agent-notes</code> to omit both agent files. The installer accepts <code>-Blender</code> for a custom executable. <code>BLENDER_EXE</code> applies to the current shell. The installer leaves PATH unchanged.</p>
+<p>If PowerShell scripts are restricted, use Python without changing the execution policy.</p>
+<pre><code class="language-powershell">py -3 skills/studio-setup/scripts/manage.py Install --agent Both --dry-run
+py -3 skills/studio-setup/scripts/manage.py Install --agent Both
+py -3 skills/studio-setup/scripts/manage.py Verify --agent Both
+</code></pre>
+<h2>Paths and permissions</h2>
+<p>The installer uses directory junctions under <code>%USERPROFILE%\.agents\skills</code> and <code>%USERPROFILE%\.claude\skills</code> according to the selected clients. It respects <code>CLAUDE_CONFIG_DIR</code> for skills. Use a local NTFS location that supports junctions. Preserve any conflicting independent skill outside discovery before retrying.</p>
+<p>State, the private environment and default projects live under <code>%LOCALAPPDATA%\BlenderAIStudio</code>. To customize the root, set <code>STUDIO_HOME</code> consistently before the first run and in future sessions. Examples assume the default root.</p>
+<p>The installer invokes the upstream MifBlender setup for add-on and client registration. It installs <code>mifblender-mcp</code> 1.5.8 and <code>mcp</code> 2.4.1 in a private environment. With <code>uvx</code> available, upstream may register a pinned <code>uvx</code> command that needs network access on first use. The projects folder is additional server workspace. Keep secrets elsewhere. Review setup output and client trust prompts. Choose <code>-SkipMcp</code> or <code>--skip-mcp</code> to preserve independent MCP settings.</p>
+<h2>First test</h2>
+<p>Restart the client. For a live test, open a disposable Blender scene with MifBlender enabled. From the studio root, run the checks below. In local-only mode skip the first two lines. Create the Orbit workspace first if you used the Python installation commands.</p>
+<pre><code class="language-powershell">$bridge = &quot;$env:LOCALAPPDATA\BlenderAIStudio\mif-1.5.8\Scripts\python.exe&quot;
+&amp; $bridge skills/studio-mcp/scripts/bridge.py --check
+$work = &quot;$env:LOCALAPPDATA\BlenderAIStudio\projects\Orbit&quot;
+py -3 skills/studio-toolkit/scripts/verify.py --strict --out &quot;$work\reports\native.json&quot;
+py -3 skills/studio-toolkit/scripts/execute.py skills/studio-toolkit/examples/metro.json --out &quot;$work\scene\Orbit.blend&quot; --preview &quot;$work\previews\arrival.png&quot; --frame 72
+</code></pre>
+<p>Use fresh output paths on subsequent runs. You can also open a copy of <code>skills/studio-toolkit/examples/Orbit.blend</code>. The scene contains 72 frames of camera movement and a slowing train. The preview shows frame 72. Try this request in the project folder.</p>
+<blockquote>
+<p>Use staged-production-director to inspect the current Orbit scene at frame 72. Keep the train shape and lens fixed. Improve only the glass lighting. Search studio-toolkit before writing code and test the lighting operation on a copy. Show two frames at matching exposure, your decision and any remaining differences.</p>
+</blockquote>
+<p>Invoke <code>$staged-production-director</code> in Codex or <code>/staged-production-director</code> in Claude Code if needed. If discovery fails, inspect the selected client's links, check the target version and restart the session.</p>
+<h2>Update, remove or recover</h2>
+<ul>
+<li>Run Update from the new folder using the same client selection. Review <code>-DryRun</code> first. Use <code>-SkipMcp</code> for skill links only. Roll back by updating from the retained version.</li>
+<li>To unlink skills alone, use <code>-SkipMcp</code> during removal. Full removal asks Mif to unregister managed clients and remove the add-on for the final client. The bundle, projects, reports, libraries, Python environment and optional components remain.</li>
+<li>If server setup fails after linking, skills remain available. Inspect Mif output, confirm actual client registration and rerun Install after resolving the cause. Partial untracked registration can require upstream cleanup.</li>
+<li>Verify checks skill paths and requests a Mif configuration check for managed registrations. Test live connectivity with <code>bridge.py</code> and individual capabilities with catalogue probes.</li>
+</ul>
+<pre><code class="language-powershell">.\skills\studio-setup\scripts\Update.ps1 -Agent Both -DryRun
+.\skills\studio-setup\scripts\Update.ps1 -Agent Both -SkipMcp
+.\skills\studio-setup\scripts\Uninstall.ps1 -Agent Both -DryRun
+</code></pre>
+<p>Remove <code>-DryRun</code> from the uninstall command only when ready to apply it to the selected clients. Review the <a href="../../studio-toolkit/references/validation.md">reference test report</a> and <a href="../../studio-toolkit/references/operations.md">operation guide</a>.</p>
+</main></html>

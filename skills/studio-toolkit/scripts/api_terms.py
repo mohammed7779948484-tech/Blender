@@ -32,6 +32,28 @@ STOP = {
     "إنشاء",
 }
 ALIASES = {
+    "أشجار": ("tree",),
+    "اشجار": ("tree",),
+    "شجرة": ("tree",),
+    "مبنى": ("building",),
+    "مباني": ("building",),
+    "عمارة": ("architect", "building"),
+    "سيارة": ("car", "vehicle"),
+    "عجلات": ("wheel",),
+    "شخصيات": ("character",),
+    "هندسة": ("geometry",),
+    "نمذجة": ("modeling",),
+    "حركة": ("motion", "animation"),
+    "صور": ("image",),
+    "فيديو": ("video",),
+    "صوت": ("audio",),
+    "فيزياء": ("physics",),
+    "محاكاة": ("simulation",),
+    "ماء": ("fluid", "water"),
+    "سوائل": ("fluid",),
+    "شبكة": ("mesh",),
+    "مكتبة": ("library",),
+    "قياس": ("measure", "length"),
     "شطف": ("bevel",),
     "حواف": ("edge", "edges"),
     "إضاءة": ("light",),
@@ -94,6 +116,21 @@ ALIASES = {
     "ثلاجات": ("تبريد", "refrigeration"),
     "ممرات": ("ممر", "aisle", "circulation"),
 }
+
+
+# Only translate non-English input in literal catalogue searches.
+CATALOGUE_ALIASES = {
+    key: tuple(term for term in values if term.isascii())
+    for key, values in ALIASES.items()
+    if not key.isascii()
+}
+
+
+def catalogue_terms(query):
+    return [
+        (word, *CATALOGUE_ALIASES.get(word.removeprefix("ال"), ()))
+        for word in query.casefold().split()
+    ]
 
 
 def tokens(value):

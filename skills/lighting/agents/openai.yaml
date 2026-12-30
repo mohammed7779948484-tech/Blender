@@ -1,4 +1,4 @@
 interface:
-  display_name: الإضاءة الدرامية
-  short_description: الإضاءة الدرامية للأعمال السينمائية وفحص النتيجة في Blender
-  default_prompt: استخدم $lighting من أجل الإضاءة الدرامية، وتحقق من النتيجة على نسخة العمل.
+  display_name: "Lighting"
+  short_description: "Shape cinematic lighting and test subject separation"
+  default_prompt: "Use $lighting to shape cinematic lighting and test subject separation and return a comparison for the Production Director."

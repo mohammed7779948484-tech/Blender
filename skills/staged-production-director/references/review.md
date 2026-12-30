@@ -1,35 +1,33 @@
-# مراجعة اللقطة وإنقاذها
+# Review and troubleshoot a shot
 
-## اقرأ الصورة بهذا الترتيب
+Match crop, frame and display size. Compare composition, then light, materials, atmosphere and finishing. Correct the first meaningful difference with one controlled change. A toy-like city warrants a check of doors, vehicle sizes and eye height before depth of field, aerial perspective or surface wear.
 
-اعرض المرجع والعينة بنفس القص والحجم. افحص التكوين ثم الضوء ثم الخامات ثم الجو ثم التشطيب. عالج أول فرق مؤثر بتغيير واحد. أعد المقارنة بالزاوية والزمن نفسيهما. مثال، حين تبدو المدينة كلعبة اختبر أولًا حجم الأبواب والسيارات وارتفاع العين، ثم عمق الحدة، ثم تدرج المسافة. لا تضف خدوشًا لكل مبنى قبل عزل السبب.
-
-| العرض | اختبار يعزل السبب | القرار |
+| Symptom | Isolate the cause | Corrective action |
 |---|---|---|
-| البطل يضيع | صغّر الإطار واعرضه رماديًا | افصل الهيئة وهدّئ المنافسين ثم اختبر ضوء حافة |
-| المشهد مظلم | قارن التعريض على البطل والخلفية | إذا تأثر الجميع عاير التعريض. إن اختفت جهة واحدة اختبر تعبئة ناعمة |
-| واجهة خلف زجاج سوداء | عطّل الزجاج مؤقتًا في عينة | راجع اتجاه الأسطح والسماكة والنفاذ والارتدادات ووصول الضوء قبل رفع شدته |
-| الضباب يحجب الأفق | اعرض طبقة الهواء وحدها ثم أطفئ التوهج | خفّض الكثافة أو انتشار الذروة حسب السبب |
-| عيب في خامة مستوردة | افحص ملفات الصور وربطها وتحويل اللون | أعد الربط وميّز البديل المؤقت للمورد المفقود |
-| الكتابة تنقلب أو تتشوّه | طابق النص الحرفي وافحص اتجاه العربية والأرقام وتشكيل الحروف والخط | استخدم طبقة نص موثوقة واحتفظ بنسخة قابلة للتحرير |
-| بطاقة تنزلق خارج الصورة | تتبّع زواياها في كامل المدار وافحص الحجب والهوامش | اربط نقطة الإشارة بالهدف واتجاه البطاقة بالعدسة. ثبّت واجهة الشاشة في فضاء الشاشة عند الحاجة |
-| حركة آلية أو مربكة | شاهد البطل وحده ثم أضف الكاميرا | افصل توقيت الأحداث وعدّل منحنى السرعة للمكوّن المسبب |
-| وميض | قارن مقطعًا قصيرًا بتعطيل إزالة الضجيج ثم افحص الأنماط الدقيقة وتداخل الأسطح | عالج نقص العينات أو ترشيح النقش أو تراكب الهندسة وفق الدليل |
-| عنصر مفقود عند التصدير | قارن الإطار نفسه في المحرر وفي تشغيل نظيف | افحص رؤية التصيير والمسارات والخطوط والذاكرة المحسوبة وتحديث الفيديو والنصوص |
-| عيب بعد محاولتين | ارجع لآخر نسخة سليمة واختبر فرضية جديدة بعينة معزولة | خفف المشتتات ثم قلّص الحركة الزائدة. اعرض أي تغيير يمس المدة أو البطل أو المطلوب قبل اعتماده |
+| Hero disappears | Inspect a grayscale thumbnail. | Separate the silhouette, quiet competitors and test a rim light. |
+| Scene too dark | Compare subject and background exposure. | Adjust global exposure only for a global issue. Try soft fill on an unreadable side. |
+| Black interior behind glass | Temporarily hide the glass. | Check normals, thickness, transmission, bounces and light access. |
+| Haze hides horizon | Isolate the medium and disable glow. | Adjust density or highlight spread according to the test. |
+| Broken imported material | Inspect image paths, links and color spaces. | Relink sources and identify any placeholders. |
+| Reversed or damaged type | Compare exact copy, Arabic shaping, numeral order and font. | Use reliable shaping and preserve editable text. |
+| Label leaves the frame | Track corners through the orbit and inspect occlusion. | Anchor the pointer to the subject and orient the card toward camera. Use screen space for fixed UI. |
+| Mechanical movement | Play the subject alone, then with the camera. | Separate event timing and adjust the responsible speed curve. |
+| Flicker | Compare a short sequence without denoising. Inspect fine patterns and coincident surfaces. | Adjust samples, filtering or geometry according to the evidence. |
+| Missing export element | Compare one frame in editor and a fresh process. | Check render visibility, paths, fonts, caches, movie refresh and scripts. |
+| Repeated failure | After two failed attempts, return to a good copy and isolate a new hypothesis. | Simplify distractions or unnecessary motion. Flag any change to the requested subject, duration or scope. |
 
-## اختبر الزمن منفصلًا
+## Check time separately
 
-- اختر إطارًا رئيسيًا بدقة التسليم لكل حالة مختلفة. افحص البداية والمنتصف والنهاية وأقصى اقتراب وأسرع عبور. شاهد معاينة كاملة متصلة بسرعة العرض، ثم افحص أصعب انتقال إطارًا بإطار. راجع أيضًا عينة متصلة بجودة التسليم لالتقاط الوميض.
-- مثال واجهة 3 ثوانٍ عند 30 إطارًا/ث، دخول 1–15، كشف متتابع 16–52، قراءة 53–82، خروج 83–90. اضبطها بطول النص الفعلي. خصّص لحظة سكون للمونتاج حين تلزم.
-- لحلقة من N إطارًا تبدأ عند 1، طابق الحالة والسرعة عند N+1 مع 1، وصدّر 1 إلى N فقط. اختبر وصلة N إلى 1 مرتين بما في ذلك الإضاءة والجسيمات والطمس.
-- لمصدر فيديو داخل المشهد قارن توقيت حدثين معروفين في الأصل والتصدير. عالج اختلاف معدل الإطارات بإعادة أخذ العينات مع حفظ المدة. افحص عدم تجمده أو تمدده.
-- للشفافية استخدم صيغة تدعم Alpha مثل تسلسل PNG RGBA، وافحص الحواف فوق الأبيض والأسود مع تفسير الشفافية المستقيمة أو المضروبة مسبقًا. اختبر القص العمودي على حجم الهاتف.
+- Inspect target-resolution samples at opening, middle, end, closest approach and fastest passage. Play the entire preview at speed, then step through the hardest transition. Include a continuous final-quality sample to expose shimmer.
+- A three-second UI at 30 fps could use frames 1–15 for entry, 16–52 for staggered reveal, 53–82 for reading and 83–90 for exit. Adjust the hold to the copy and editorial needs.
+- For an N-frame loop, match state and velocity at N+1 to frame 1. Export 1–N and watch the join twice including particles, shadows and blur.
+- For embedded movies compare two recognizable events between source and output. Resample to preserve duration. Check for freezes and stretching.
+- For PNG RGBA, inspect over black and white using the correct straight or premultiplied interpretation. Check portrait crops on a phone-sized display.
 
-## قدّر التكلفة وتحقق من التسليم
+## Estimate cost and inspect delivery
 
-قِس عينة خفيفة ومتوسطة وثقيلة على الجهاز المستهدف بعد الإحماء. اضرب زمن كل فئة بعدد إطاراتها واجمعها مع التحضير والترميز. مثال 120 إطارًا × 8 ثوانٍ و72 × 20 ثانية تعطي 2400 ثانية أي 40 دقيقة قبل التحضير والترميز. اذكر التفاوت. افحص مساحة التخزين قبل التشغيل.
+After warm-up, measure simple, typical and expensive frames on the intended device. Multiply each cost by its frame count and add setup and encoding. For example, 120 × 8 s plus 72 × 20 s gives 2,400 s or 40 minutes before overhead. Report variability and check free space.
 
-عند التجاوز اعزل الكلفة بإطفاء الأحجام أو الانعكاسات في عينة. اختبر تخفيف البعيد أو النسخ المشتركة أو أخذ العينات التكيفي، وراجع التشويش والحركة بعد كل تعديل. حافظ على مواصفات المستخدم. استخدم تسلسل إطارات قابلًا للاستئناف عند الحاجة، وافحص أوائل النتائج ثم الأرقام المفقودة والتالفة قبل الترميز.
+Isolate volume and reflection costs on a sample. Try distant simplification, instancing or adaptive sampling and recheck noise and motion. Preserve target specifications. For resumable work verify every expected frame before encoding.
 
-افتح الملف النهائي مستقلًا. طابق عدد الإطارات والمدة ومعدل التشغيل والأبعاد واتجاه الصورة واللون والشفافية والصوت إن طُلب. سجّل ما شاهدته فعلًا، وأرفق مسارات المنتج والمصدر القابل للتعديل وأدلة الفحص وأي قيود.
+Open the actual deliverable independently. Match frame count, duration, rate, dimensions, orientation, color, transparency and requested sound. Report what you observed, source and output paths, evidence and limitations.

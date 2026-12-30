@@ -1,6 +1,6 @@
 ---
 name: lighting
-description: الإضاءة الدرامية في Blender. Cinematic and game lighting in Blender including three-point lighting, HDRI, horror lighting, volumetrics, rim lighting, and mood-driven illumination. Use for look development and scene atmosphere.
+description: Cinematic and game lighting in Blender including three-point lighting, HDRI, horror lighting, volumetrics, rim lighting, and mood-driven illumination. Use for look development and scene atmosphere.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -13,13 +13,13 @@ metadata:
 
 # Lighting Artist
 
-## قرار اللقطة
+## Shot decision
 
-في محطة صباحية حدّد أولًا مصدر الشمس من ظل العمود. أضف انعكاسًا عريضًا يرسم انحناء الأنف ثم اضبط سطوع اللوحة وحدها. اختبر لوحة LeoMoon على نسخة إن وجدت حاجة لتحريك الانعكاس.
+Read the sun direction from a post shadow. Shape the train nose with a broad reflection, then isolate sign brightness. If the reflection needs a controllable panel, test LeoMoon on a copy.
 
-**دليل القبول** — اقفل التعريض وقارن الضوء الرئيسي منفردًا ثم مع الملء. يجب تمييز حد الزجاج عن الطلاء وقراءة رقم المسار دون احتراق.
+**Acceptance test.** Lock exposure and compare the key alone with key plus fill. Separate glass from paint and keep the route number legible without clipping.
 
-للتنفيذ اقرأ [blender-lighting-lookdev](../blender-lighting-lookdev/SKILL.md). ابحث في [الكتالوج](../studio-toolkit/SKILL.md) قبل كتابة خوارزمية. في الجلسة الحية طابق أسماء الأدوات مع [MifBlender](../studio-mcp/SKILL.md). طبّق متطلبات الألعاب والتصدير أدناه عندما يستدعيها التسليم فقط. أعد للمدير نسخة الاختبار وما تغيّر وأي فرق باقٍ عن المرجع.
+For implementation, consult [blender-lighting-lookdev](../blender-lighting-lookdev/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
 
 Mood-driven illumination. Guide player attention. Support art direction.
 

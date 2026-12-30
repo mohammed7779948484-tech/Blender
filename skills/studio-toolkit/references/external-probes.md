@@ -1,6 +1,6 @@
-# فحص العمليات الخارجية
+# External process checks
 
-من مجلد مهارة `studio-toolkit` شغّل الفحص بمفسّر Python محلي موثوق خارج Blender. يطابق البرنامج كل بند يحمل `route=external` في الكتالوج. يستعمل مفسّر الاستدعاء افتراضيًا أو مسار البيئة المحدّد، ويبحث عن FFmpeg في PATH ما لم تحدد مساره. لا يثبّت تبعيات ولا يتصل بمزوّد خدمة. يعمل كل اختبار في عملية وفي مجلد مؤقت منفصلين، ويتوقف بعد 60 ثانية افتراضيًا. لا تُشغّل ملف `checks.py` وحده.
+Run from studio-toolkit using a trusted local Python interpreter outside Blender. Only `route=external` entries are eligible. Use FFmpeg from PATH or an explicit executable. The probes run local examples without installing packages. Review `scripts/external/checks.py` before running. The default timeout is 60 seconds per test.
 
 ```powershell
 python scripts/external/verify.py --all
@@ -8,16 +8,16 @@ python scripts/external/verify.py --tool CadQuery --python C:\Studio\CAD\Scripts
 python scripts/external/verify.py --tool 46 --ffmpeg C:\Studio\Tools\ffmpeg.exe --out "$env:TEMP\studio-video-$([guid]::NewGuid()).json"
 ```
 
-يمكن تكرار `--tool` للاسم أو رقم السجل وتعديل المهلة لكل اختبار عبر `--timeout 120`. يحفظ `--out` ملف JSON جديدًا فقط ويطبع ملخصًا. بدونه يظهر التقرير كاملًا في الطرفية. يشير `passed` إلى نجاح العينة المحدودة، و`skipped` إلى غياب متطلب، و`failed` إلى إخفاق في التنفيذ أو القياس. يعود البرنامج برمز 2 للفشل، ومع `--strict` يشمل الرمز أي أداة متجاوزة. وضع Python المعزول `-I` يستبعد مكتبات مجلد المستخدم ومسار PYTHONPATH. استخدم المفسّر الموجود داخل البيئة التي تحتوي الحزم.
+Repeat `--tool` with names or row numbers. Set `--timeout 120` for longer checks. With `--out`, choose a new JSON path and read the printed summary. Otherwise the command prints the full report. A pass establishes only the tested example. Skipped entries lack prerequisites. Execution or measurement failures return 2. Strict mode also returns 2 for skipped tests. Python `-I` excludes the user site and PYTHONPATH. Choose the interpreter from the environment containing the packages.
 
-| رقم | العينة | حدود الدليل |
+| Rows | Probe | Scope |
 |---|---|---|
-| 31 | ثقب لوح عبر CadQuery وفحص الحجم وأبعاد STL | تحقّق من مقياس الاستيراد في Blender على حدة |
-| 38، 39، 40 | ضرب مصفوفات، ثم تمرير في نموذجَي BERT وUNet صغيرين بأوزان عشوائية | لا تُحمّل أوزانًا. لا تستنتج جودة التوليد أو صلاحية بطاقة الرسوم |
-| 42 | استرجاع إعداد من ذاكرة مؤقتة محلية مصطنعة | لا يختبر حسابًا أو تنزيلًا |
-| 43، 44، 46 | إطارات MoviePy في الذاكرة، نبضتان لـLibrosa، دورة ترميز FFV1 وفكها عبر FFmpeg | لا يمتد التحقق لكل الترميزات أو مسارات الصوت |
-| 48، 50، 52 | طلب ASGI واستجابة وهمية وإطارات WebSocket في الذاكرة | لا تُفتح منافذ ولا يُختبر اتصال MCP |
-| 53، 54 | اختباران عبر pytest وطباعة جدول Rich | لا يختبران مشروع المستخدم |
-| 156 | مجسم بقياسات معروفة داخل حزمة bpy الخارجية | المشهد مستقل عن جلسة Blender المفتوحة |
+| 31 | Drill a plate using CadQuery and verify STL dimensions and volume. | Check Blender import scale separately. |
+| 38, 39, 40 | Matrix multiplication and small randomly initialized BERT and UNet passes. | No downloaded weights or claim about output quality or GPU readiness. |
+| 42 | Read configuration from a synthetic local cache. | No account or download test. |
+| 43, 44, 46 | MoviePy frames, two Librosa pulses and FFmpeg FFV1 round trip. | Limited codec and audio coverage. |
+| 48, 50, 52 | In-memory ASGI request, mock response and WebSocket frames. | No open ports or live MCP test. |
+| 53, 54 | Two pytest cases and a Rich table. | Independent of the user's project. |
+| 156 | A dimensioned mesh in a standalone bpy process. | Separate from the interactive Blender session. |
 
-إذا استخدمت بيئات مختلفة لأدوات CAD وأدوات التعلّم الآلي، نفّذ كل مجموعة في بيئتها واحتفظ بتقرير مستقل. لا تُحمّل حزمة bpy الخارجية أو مكتبات CAD الأصلية في عملية Blender التفاعلية لمجرد نجاح هذه الفحوص.
+Keep separate reports for different CAD and machine learning environments. Successful external tests do not establish that standalone bpy or native CAD libraries are safe to import in the editor.

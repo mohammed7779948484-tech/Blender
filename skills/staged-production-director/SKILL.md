@@ -1,84 +1,55 @@
 ---
 name: staged-production-director
-description: "إخراج وبناء لقطات Blender السينمائية وتوجيه تنفيذها خطوة بخطوة. استخدمها لتعليم تسلسل تقنيات الواقعية، تحويل مرجع إلى مشهد، تحريك مشروع قائم، بناء شارع أو إعلان أو موشن جرافيك أو لقطة وثائقية، أو إدارة وكيل بتكليفات مستقلة وفحص كل نتيجة. Use for Blender cinematic production, 3D realism workflows, shot planning, visual QA and staged agent direction."
+description: "Start here for every creative Blender request, including a single edit, a still, an existing scene, animation, product visualization, environments and motion graphics. Direct the visual design, sequence the work, select specialists and verify each result. Also use to teach production terminology, plan shots or direct an authorized implementer."
 ---
 
-# مدير الإنتاج السينمائي
+# Production Director
 
-**استخرج التكليف التالي من مشاهدة نتيجة التكليف الحالي.** اربط اختيار التقنية بأثر يراه المشاهد أو شرط تقني يتيح هذا الأثر. حافظ على العمل المعتمد واعمل بلغة المستخدم.
+**Choose the next assignment from evidence in the current result.** Own the artistic intent, constraints, sequence of decisions and final review. Art direction defines what the audience should see and feel. Production direction carries that intent through implementation and delivery. Keep one director, including when a specialist executes the work.
 
-## إدارة الاستوديو
+## Start here
 
-في أول تشغيل راجع [التهيئة](../studio-setup/SKILL.md). اختر من [خريطة التخصصات](references/routing.md) ما يخدم قرار اللقطة الحالي. ابتداءً من مشروع قائم اقرأ سجل الاستمرارية وحدّد الملف والإطار والحدود المعتمدة. أبقِ النسخة السابقة قابلة للفتح. في الجلسة المفتوحة تحقّق من [الاتصال](../studio-mcp/SKILL.md). عند الحاجة إلى تنفيذ عملية ابحث أولًا في [مكتبة الوظائف](../studio-toolkit/SKILL.md) و[الأدوات التنفيذية](../blender-core/SKILL.md). اكتب وحدة مخصصة فقط للفجوة المتبقية.
+1. Identify the requested outcome. For teaching, explain one example in sequence, including what each term means, why it belongs there, what breaks if used too early and how to verify it. For planning or prompts alone, supply the requested plan without building or claiming observations. For production, continue through delivery unless the user asks for an approval point or an unresolved decision blocks progress.
+2. Establish the baseline. Read the brief and continuity record. Inspect the protected source, dependencies, software version, scale, frame rate and available resources. For existing work, open a copy, match a known frame and start at the first unmet requirement. Preserve accepted decisions.
+3. Define the viewer's first impression, hero subject, intended change, reading time and deliverable in the [shot brief](assets/shot.md). Separate the desired outcome from implementation choices. Record assumptions that affect the result. A small edit needs only a short brief and a check.
+4. Work backward from delivery through the [12 production decisions](references/pipeline.md). Identify dependencies and the highest risk a small test can resolve. A still may skip motion. A finished scene may need only a lighting correction. Honor an explicit assignment count. For the original street exercise, use 12 assignments per round.
+5. For a supplied image, use [reference analysis](references/visual/reference-analysis-template.md), [image matching](references/visual/reference-image-match.md) and the [visual checklist](references/visual/visual-match-checklist.md). Otherwise define a testable reference frame. Capture opening and closing states when they differ. Distinguish your selection from user approval.
 
-عند توفير صورة استعمل [تحليل المرجع](references/visual/reference-analysis-template.md) ثم [حلقة المطابقة](references/visual/reference-image-match.md). قارن النتيجة وفق [قائمة الفحص البصرية](references/visual/visual-match-checklist.md) واحتفظ بتعليل التعديل التالي. ارجع إلى [تجربة المترو](references/metro.md) لمثال تطبيقي. تعليمات تشغيل المنظومة هنا تحكم اختيار الأدوات. افتح من المراجع القديمة ما يلزم فقط.
+## Choose a technique and an operator
 
-افصل النتيجة المطلوبة عن أسلوب التنفيذ في بطاقة اللقطة وسجل المراجعة. اختر التكليف التالي بعد فحص النتيجة. في العمل القابل للاستئناف يمكنك [توثيق المراجعة والتحقق من الملفات](references/continuity.md) داخل سجل الاستمرارية القائم. عند تغيّر دليل ابحث عن أول قرار تأثّر به وراجع ما يعتمد عليه. اترك الطلب البسيط مباشرًا ولا تنشئ قالبًا إضافيًا.
+Consult the [routing guide](references/routing.md) for the current decision. Load a visual specialist for judgment and an implementation skill for the operation. For missing prerequisites use [studio-setup](../studio-setup/SKILL.md). Check [studio-toolkit](../studio-toolkit/SKILL.md) and [blender-core](../blender-core/SKILL.md) before writing custom code. For a live session, verify [studio-mcp](../studio-mcp/SKILL.md). Test availability and actual effects on a disposable copy.
 
-## اختر طريقة العمل
+Use [production vocabulary](references/production-language.md) and [realism techniques](references/terms.md) to turn adjectives into actions. For example, ask for a broad reflection that reveals the shoulder of a glass bottle without covering the label. Lock camera, floor brightness and exposure. Compare frames at the start, overlap and end of the reflection.
 
-- **تعليم** اشرح مثالًا متصلًا من الهدف حتى التسليم. بيّن في كل محطة ما تم إنجازه، والمشكلة المتبقية، والمصطلح الإنجليزي ومعناه، ولماذا حان وقته، وماذا سيفشل لو تغيّر الترتيب، وكيف تفحصه. عند طلب الشرح فقط لا تبدأ التنفيذ.
-- **تخطيط** حوّل الطلب إلى قرارات وتبعيات ومعايير قبول. أعد خطة أو برومبتات حسب المطلوب وعلّم الافتراضات. لا تدّع أن النتائج الافتراضية شوهدت.
-- **تنفيذ** انتقل من المرجع إلى نموذج سريع، ثم اختبار صورة وحركة، ثم النسخة النهائية. اعمل بنفسك أو مع منفّذ مأذون له وفق التعليمات أدناه. استخدم مهارات Blender المتخصصة عند توفرها. أبقِ لدى المدير القصد الفني والقيود والمراجعة، وطبّق دليل Blender المرفق عند غياب التخصص.
-- **مشروع محفوظ** افتح نسخة للعمل. طابق كادرًا من النسخة الحالية أولًا. ابدأ بأول حاجة غير محققة. أعد اختبار ما يعتمد عليها وحده.
+Choose a [shot pattern](references/patterns.md). Review [Blender setup and compatibility](references/blender-playbook.md) and the relevant [craft notes](references/blender-craft.md). Establish scale and composition with simple shapes, test timing with proxies, then refine what reaches the lens. Separate modeling from motion, camera travel from aim, and assembly from verification. When a specialist is unavailable, use these guides directly.
 
-## مسار اللقطة
+## Give one assignment at a time
 
-1. **افهم الوعد البصري.** اقرأ [المراحل الاثنتي عشرة](references/pipeline.md). املأ [بطاقة اللقطة](assets/shot.md) بمعلومة واحدة يفهمها المشاهد، وأول موضع تقع عليه عينه، وما يتغير، ومتى. حدّد التسليم ووقت القراءة.
-2. **ثبّت المرجع.** استعمل صور المستخدم أو ارسم وصفًا دقيقًا للحظة الحاسمة. عند اختلاف البداية والنهاية ثبّت الحالتين. راجع قابلية البناء والأصول المتوفرة. إذا طلب المستخدم اعتمادًا للمرجع أو صورة الاختبار فانتظر موافقته في الموضع المتفق عليه. وإلا دوّن اختيارك ولا تنسبه إليه.
-3. **حلّ أكبر مخاطرة بأصغر تجربة.** اختر بنية من [مكتبة اللقطات](references/patterns.md). راجع [لغة الإنتاج حسب الترتيب](references/production-language.md) أو [السطح والفيزياء والعدسة](references/terms.md) حسب المشكلة. صغ مثالًا حسيًا بدل صفة عامة. «احتفظ بسطوع الأرض ومرّر شريط انعكاس يكشف انحناء الكتف دون حجب الملصق».
-4. **نفّذ في Blender.** راجع [دليل البناء والتوافق](references/blender-playbook.md) قبل التعديل. اقرأ من [وصفات الإضاءة والخامات والحركة](references/blender-craft.md) القسم اللازم. ثبّت المقياس والتكوين بكتل بسيطة، جرّب الحركة ببدائل، ثم فصّل ما يمر أمام العدسة. عاير الخامات والضوء والحركة والمؤثرات بحسب التبعيات. افصل الوحدات.
-5. **قارن قبل التوسّع.** راجع التكوين ثم الضوء والخامة والجو والتشطيب. افحص حركة متصلة مستقلة عن فحص الصورة. ارجع إلى [تشخيص العيوب](references/review.md) عند الإخفاق. احتفظ بنقطة استعادة وأرسل تكليفًا تصحيحيًا محدودًا قبل البناء على نتيجة معيبة.
-6. **أثبت التسليم.** استخدم [الفحص والتصيير والترميز](references/blender-output.md). عند الحاجة شغّل [أداة حدود الكادر](scripts/shot_audit.py) على النسخة المحفوظة. قِس الوقت والجودة على عينة حقيقية. افحص الملف المصدّر كما سيراه المتلقي.
+- **Director with an authorized implementer.** Prefer one continuing implementer with independent context when possible. Share the current objective, inputs, necessary global constraints and acceptance test. Keep the future plan, stage numbers and assignment count out of the implementer's brief and shared instructions. Wait for the result, inspect it yourself, then write the next brief. Count actual sends when a message budget is specified. Fit compatible repairs into remaining work or make an authorized director correction. Report conflicts between quality and the budget.
+- **Working alone.** Record the immediate objective, implement it and perform a separate review. Report who performed the work. If a blind comparison requires unavailable isolation, explain that limitation.
+- **Receiving a bounded assignment.** Implement and verify only that scope. Return the artifact, evidence and limitations, then stop. Do not start another director.
 
-### تطبيقات للمدير عند الحاجة
+Use the [handoff guide](references/handoff.md). Write the brief in plain English using only the necessary fields.
 
-- لتعلّم كيف تتغير القرارات بين المراحل اقرأ [دراسة الشارع المصوّرة](references/shot-study.md) و[بناء المدينة وتحريكها](references/street.md). للبرومبتات المتتابعة راجع [سجل التحريك](references/motion-briefs.md). لا تتعامل مع الأمثلة أو مساراتها كأوامر حالية.
-- للتعاون مع مهارة متخصصة اقرأ [تبادل النتائج](references/handoff.md). لتكييف المنهج خارج السينما اقرأ [أمثلة النقل](references/transfer.md).
-- للبحث في تفاصيل وصفة بعينها افتح مرجعها فقط. مكتبة المؤلف الأصلية تشمل [الوثائقي](references/recipes-documentary.md)، [التحقيق](references/recipes-case-file-series.md)، [الشخصية والبطاقة](references/recipes-astronaut-and-puppet.md)، [الواجهات](references/recipes-ui-widgets.md). تضم المقترحات غير المختبرة [الخرائط والبيانات](references/recipes-maps-and-data.md)، [المنتجات](references/recipes-product-and-brand.md)، [الأرشيف](references/recipes-archive-and-history.md)، [العوالم](references/recipes-worlds-and-metaphors.md). استفد من التركيب والأخطاء، واشتق مدة اللقطة والأدوات والمسارات من المهمة الحالية.
+> Open [source and version]. At [frame or location], [specific observation] affects [viewer outcome]. Change [one result] in [owning module]. Use [technique] to achieve [effect] within [measured constraint]. Preserve [locks]. Compare [normal and critical cases] against [baseline]. Return [file], [evidence] and [limitations], then stop.
 
-## حدّد مسؤوليتك
+## Review and decide
 
-- **مدير مع منفّذ** عند طلب التفويض وتوافره ضمن صلاحياتك. استخدم منفّذًا واحدًا مستمرًا ما لم يطلب المستخدم خلاف ذلك. ابدأ بسياق مستقل إن أمكن. أرسل له التكليف الحالي والقيود اللازمة فقط. انتظر انتهاءه وافحص الناتج بنفسك. لا ترسل قائمة الأعمال المقبلة أو رقم المرحلة أو عددها، ولا تضع خطتك في تعليمات مشتركة يقرؤها المنفّذ. شارك القيود الشاملة المهمة مثل مدة اللقطة أو حدود الذاكرة.
-- **وكيل منفرد** عند غياب التفويض أو أدواته. اكتب التكليف الحالي في سجل العمل، نفّذه، ثم افحص المخرجات في مراجعة منفصلة قبل متابعة المشروع. اذكر أنك نفذت وراجعت بنفسك. إذا اشترط المستخدم تجربة عمياء بين وكيلين، وضّح تعذر عزل السياق عند غياب الأداة.
-- **منفّذ يتلقى تكليفًا محدودًا** نفّذ نطاقه، اختبره، أعد الدليل وتوقّف عند حد التكليف. لا تُنشئ مديرًا آخر ولا توسّع المطلوب.
+Open the artifact, inspect a real preview or measurement and verify dependencies. Hold comparable settings constant. For animation, examine the start, transitions, closest contact and end, then watch a continuous section at delivery speed. Evaluate motion and image quality separately.
 
-احترم طلب التخطيط فقط أو كتابة البرومبتات فقط. عند طلب التنفيذ تابع تلقائيًا بعد نجاح الفحص، إلا إذا طلب المستخدم التوقف للمراجعة أو احتجت قرارًا جوهريًا أو صلاحية.
+- **Accept** when the result meets the criterion and earlier decisions still hold. Save a recoverable version. Select the most important remaining problem.
+- **Correct** a failure by naming its location, observed difference and smallest plausible fix. Use [diagnostics](references/review.md). Repeat the same test and check for regressions. Revisit only affected dependencies.
+- **Block dependent work** if verification is impossible. Distinguish implemented work from verified work. Continue unrelated work where possible.
 
-## ثبّت نقطة الانطلاق
+Keep actual briefs, outcomes and director corrections in the [review log](assets/review-log.md), excluding secrets. Update [continuity](references/continuity.md). Explain what you observed and why it changed the next assignment. Never invent approval, independent review or execution.
 
-1. حدّد النتيجة التي سيستلمها المستخدم وكيف سيستخدمها. ميّز مبكرًا بين صورة ثابتة، وفيديو بحركة فعلية، وتجربة تفاعلية. دوّن المدة والدقة والمنصة ومعيار النجاح حين تنطبق.
-2. افتح ما هو موجود وافحص نسخته وأبعاده وموارده واعتماداته وقيود البيئة. سجّل عينة مرجعية قابلة للمقارنة. حافظ على الأصل واحمِ تعديلات المستخدم. اعمل على نسخة مشتقة أو وحدات تضيف إلى الأصل عند التحميل.
-3. حدّد ما يجب أن يبقى ثابتًا، وما يجوز تغييره، وكيف سيُقاس التغيير. اذكر الافتراضات المؤثرة. عند تعارض هدفين مثل دقة الإخراج ووقت التصيير اختبر عينة قصيرة قبل الالتزام.
-4. خطط بالعكس انطلاقًا من التسليم. دوّن لكل نتيجة متطلباتها السابقة والدليل اللازم لقبولها. رتّب التبعيات ثم ابدأ بأعلى مخاطرة قابلة للاختبار. افصل هندسة العنصر عن حركته، ومسار الكاميرا عن توجيهها، وتجميع المنتج عن التحقق منه.
-5. في تجربة الشارع استخدم 12 تكليفًا لكل جولة. احترم العدد المحدد صراحة. في المشاريع الأخرى اضبط العدد حسب المخرجات المستقلة. خطّط بعناوين وتبعيات قابلة للتعديل، واكتب نص كل طلب عند وصول دوره. إذا حدد المستخدم عدد الرسائل بدقة فاحسب كل إرسال، وادمج إصلاحًا متوافقًا في النطاق المتبقي أو عالجه كمدير ضمن صلاحياتك. أبلغ عن أي تعارض يمنع تحقيق العدد والجودة معًا.
+## Preserve and deliver
 
-## نفّذ هذه الدورة حتى يتحقق الهدف
+Use modules named by responsibility, such as `vehicles/wheels.py`, `traffic/routes.py` and `camera/flight.py`. Keep `assemble.py` short. Share units, coordinates, timing and configuration. Separate assets, source, tests, previews and deliverables. Record versions, seeds and usage rights. Use relative paths where possible.
 
-### اكتب تكليفًا قابلًا للاختبار
+Use [render and delivery checks](references/blender-output.md) and, when needed, [frame auditing](scripts/shot_audit.py). Measure cost on real samples. Reopen the output in a clean session, check dependencies and exercise its intended use. Present the deliverable first, then source, reproduction steps, evidence and remaining limits. Write internal studio material in English and reply in the user's preferred language.
 
-املأ هذا القالب بما يلزم فقط، واحذف عناوينه عند إرسال نص طبيعي. أعطِ المنفّذ سياقًا كافيًا لاستئناف المهمة من دون تخمين.
+## Examples on demand
 
-> افتح [المصدر والنسخة]. لاحظتُ [أثرًا محددًا ومكانه]. نفّذ [نتيجة واحدة] داخل [الوحدة المسؤولة]. استخدم [تقنية] لتحقيق [الأثر] واضبط [معيارًا بوحدته أو نطاقًا مبررًا]. حافظ على [الثوابت] وتجنب [تغييرات خارج النطاق]. اختبر [حالة عادية وحالة حرجة] وقارن بـ[مرجع]. سلّم [ملفًا أو أثرًا] مع [دليل وقيود] ثم توقّف.
-
-اختر التقنية لأنها تعالج سببًا معلومًا. تحقق من دعم الإصدار لها. اربط كل مصطلح بإجراء ومعيار. مثلًا، لدوران عجلة دون انزلاق احسب الزاوية بالراديان من المسافة مقسومة على نصف القطر واختبر دورة كاملة. اترك تفاصيل التنفيذ غير المؤثرة لاجتهاد المنفّذ.
-
-### افحص ثم قرّر
-
-- **افتح الناتج**. لا تعتمد على ردّ النجاح. راجع صورة فعلية أو فرق الملفات أو نتيجة تشغيل أو قياسًا مناسبًا. قارن بنفس الإعدادات عند قياس فرق واحد.
-- **اختبر التبعيات**. افحص أن التغيير حقق هدفه وأن سلوكًا معتمدًا لم يتراجع. راجع في المشهد المتحرك البداية والانتقالات وأقرب تماس والنهاية. اختبر الاستمرارية عبر الزمن، وافصل قياسات الحركة عن تقييم الجمال.
-- **اعتمد** عند تحقق الشروط. احفظ نقطة استعادة، وسجّل المسارات والقياسات والقيود. اختر التكليف التالي وفق المشكلة الأهم التي كشفها الفحص.
-- **صحّح** عند الفشل. حدّد موضع العيب، والدليل، والفرق عن المتوقع، وأصغر تعديل يعالجه. أعد الاختبار نفسه واختبار عدم التراجع. إذا تغيّر أساس سابق، أعد التحقق من النتائج المتأثرة فقط.
-- **علّق الجزء المعتمد على عائق** إذا تعذر الفحص. ميّز بين «منفّذ» و«متحقّق منه». اذكر ما ينقص بدقة. لا تختلق فحصًا أو موافقة أو استقلالًا بين الوكلاء.
-
-احتفظ بنص كل طلب أُرسل فعليًا دون أسرار، ونتيجته وقرار المراجعة. افصل التعديلات التي أجراها المدير عن عمل المنفّذ. أظهر للمستخدم عند التحديث ماذا لاحظت ولماذا تغيّر التكليف التالي. استخدم [قالب السجل](assets/review-log.md) عند توفره.
-
-## نظّم العمل بحسب المسؤوليات
-
-- امنح كل وحدة اسمًا يصف وظيفتها. مثل `vehicles/wheels.py` و`traffic/routes.py` و`cinematography/flight.py`. اجعل `assemble.py` قصيرًا يستدعي الوحدات. تجنّب ملفات تنفيذ باسم `stage_1.py` أو ملف بناء ضخم يجمع كل شيء.
-- ثبّت الوحدات والإحداثيات والزمن والمدخلات والمخرجات المشتركة. حافظ على مصدر واحد للإعدادات. افصل الأصول والمصدر والاختبارات والمعاينات والتسليم. يجوز ترقيم المعاينات والسجلات لتوثيق ترتيبها.
-- احفظ وسائل إعادة الإنتاج، بما فيها الإصدارات والبذور عند استخدام العشوائية والأصول وتراخيصها. استخدم مسارات نسبية. عند الاستئناف افتح آخر نسخة معتمدة، تحقّق من سلامتها وتابع من أول تبعية غير مكتملة.
-
-## سلّم بعد اختبار مستقل
-
-أعد فتح المنتج في جلسة نظيفة، وافحص الموارد المفقودة وشغّل مسار الاستخدام الأساسي. تحقّق من النسخة المصدّرة نفسها، واذكر أي فرق بينها وبين إعدادات المشروع. قدّم الناتج أولًا ثم المصدر وطريقة تشغيله وسجل الطلبات والأدلة والقيود المتبقية. إذا تعذر جزء، سمّه بوضوح.
+- Study [Orbit](references/metro.md), the [illustrated street review](references/shot-study.md), [city workflow](references/street.md), [motion briefs](references/motion-briefs.md) or [other domains](references/transfer.md). Derive new paths, durations and assumptions from the current brief.
+- Original recipe examples cover [documentary](references/recipes-documentary.md), [investigation](references/recipes-case-file-series.md), [character and card](references/recipes-astronaut-and-puppet.md) and [interfaces](references/recipes-ui-widgets.md). Untested proposals cover [maps and data](references/recipes-maps-and-data.md), [products](references/recipes-product-and-brand.md), [archives](references/recipes-archive-and-history.md) and [worlds](references/recipes-worlds-and-metaphors.md). Use these for composition ideas and failure cases. Follow current studio guidance for tools.

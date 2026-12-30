@@ -1,6 +1,6 @@
 ---
 name: vegetation-artist
-description: تصميم الغطاء النباتي في Blender. Vegetation and foliage authoring for Blender including trees, plants, grass cards, canopy LODs, and game-friendly leaf atlases.
+description: Vegetation and foliage authoring for Blender including trees, plants, grass cards, canopy LODs, and game-friendly leaf atlases.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -13,13 +13,13 @@ metadata:
 
 # Vegetation Artist
 
-## قرار اللقطة
+## Shot decision
 
-اختبر شجرة واحدة بقياس واقعي وسيلويت واضح. ثبّت البذرة وأنشئ نطاق استبعاد للممر والسكة. استخدم نسخًا مرتبطة للعمق وتفاصيل حقيقية للأغصان الأمامية.
+Measure tree height in meters, lock the distribution seed and exclude tracks and walks. Reserve real branches for near views and instance distant plants.
 
-**دليل القبول** — عاين الظل من مستوى الأرض وانقطاع النمط من أعلى. افحص الجذور الطافية والعناصر التي تحجب اللوحة عبر الزمن.
+**Acceptance test.** Check the plan view for repeated patterns. Inspect root contact, canopy clearance and sign occlusion from ground level.
 
-للتنفيذ اقرأ [blender-geometry-nodes](../blender-geometry-nodes/SKILL.md). ابحث في [الكتالوج](../studio-toolkit/SKILL.md) قبل كتابة خوارزمية. في الجلسة الحية طابق أسماء الأدوات مع [MifBlender](../studio-mcp/SKILL.md). طبّق متطلبات الألعاب والتصدير أدناه عندما يستدعيها التسليم فقط. أعد للمدير نسخة الاختبار وما تغيّر وأي فرق باقٍ عن المرجع.
+For implementation, consult [blender-geometry-nodes](../blender-geometry-nodes/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
 
 Believable plants. Card efficiency. Wind-ready pivots. Canopy LODs.
 

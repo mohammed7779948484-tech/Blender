@@ -1,32 +1,36 @@
-# قواعد العمل في Blender AI Studio
+# Blender AI Studio repository rules
 
-هذا جذر مستودع المهارات. اقرأ [تعريف المنظومة](README.md) ثم اختر المسار الموافق لطلب المستخدم. افتح ملفات `SKILL.md` من هذا المستودع مباشرة عند تطويره، فقد تكون النسخة المثبتة أقدم.
+For every creative Blender request, **start with [staged-production-director](skills/staged-production-director/SKILL.md)**. The Production Director owns art direction, the order of work and acceptance. Use its [routing guide](skills/staged-production-director/references/routing.md) to select only the specialists needed for the current decision. A small edit can take a single review cycle. If asked only to explain or plan, stay in that mode.
 
-## من أين تبدأ؟
+## Choose the workspace
 
-| طلب المستخدم | ابدأ هنا | أين تكتب؟ |
+Read the [repository overview](README.md). Work on the studio in this checkout, using the local `SKILL.md` files even if another version is installed. Work on a shot in its own project outside this repository. Leave bundled examples intact.
+
+| Task | First skill for that task | Where changes belong |
 |---|---|---|
-| تطوير المنهجية أو أسلوب توجيه الوكيل | [مدير الإنتاج](skills/staged-production-director/SKILL.md) و[خريطة التخصصات](skills/staged-production-director/references/routing.md) | في مجلد المدير، داخل `references/` للشرح و`assets/` للقوالب و`scripts/` للفحوص |
-| تثبيت، تحديث أو إنشاء مساحة عمل | [studio-setup](skills/studio-setup/SKILL.md) | في `skills/studio-setup/` عند تطوير المثبّت، أو في مجلد المشروع الخارجي عند إنشاء مشروع |
-| إضافة دالة أو مكتبة أو إضافة Blender | [studio-toolkit](skills/studio-toolkit/SKILL.md) | في `catalog/` لبيانات الأداة و`scripts/studio_tools/` للدوال القابلة لإعادة الاستخدام، مع اختبار |
-| ربط جلسة Blender مفتوحة أو إصلاح اتصالها | [studio-mcp](skills/studio-mcp/SKILL.md) | في `skills/studio-mcp/` لمشاكل الربط فقط |
-| تنفيذ Python على نسخة محفوظة أو فحص Blender | [blender-core](skills/blender-core/SKILL.md) | احفظ سكربتات اللقطة في مشروعها وأدوات التنفيذ المشتركة في المهارة المسؤولة |
-| بناء منتج أو بيئة أو لقطة أو تحريك أو تعديل مشهد | [staged-production-director](skills/staged-production-director/SKILL.md) ثم خريطة التخصصات | في مشروع إنتاج مستقل خارج شجرة المستودع |
+| Produce or revise a model, environment, image, animation or composite | [staged-production-director](skills/staged-production-director/SKILL.md) | External production project |
+| Improve direction, terminology or review | [staged-production-director](skills/staged-production-director/SKILL.md) | Its `references/`, `assets/` and `scripts/` |
+| Install, update or scaffold | [studio-setup](skills/studio-setup/SKILL.md) | Installer or [project template](skills/studio-setup/assets/project-instructions.md) |
+| Integrate an add-on, library or reusable operation | [studio-toolkit](skills/studio-toolkit/SKILL.md) | Its `catalog/`, `scripts/studio_tools/` and tests |
+| Connect to an open session | [studio-mcp](skills/studio-mcp/SKILL.md) | Session integration and connection checks |
+| Inspect Blender or run Python on a saved file | [blender-core](skills/blender-core/SKILL.md) | Shared runner or project-specific code as appropriate |
 
-إن كان المطلوب شرحًا أو خطة، قدّمهما دون بدء البناء. اقرأ من التخصصات ما يحتاجه القرار الحالي فقط.
+## Authoring conventions
 
-## عند تطوير المنظومة
+Write skills, references, agent instructions, templates, interface metadata, code comments and catalogue entries in professional English. Use official Blender labels and exact Python identifiers. Explain each production term by the decision it informs, the action to take and the evidence to check. Keep identifiers stable. Preserve user-supplied artwork, names, quotations and multilingual search aliases. Reply in the user's preferred language.
 
-1. تحقق من جذر Git والفرع وحالة الملفات عبر `git rev-parse --show-toplevel` و`git status -sb`. أكمل على المستودع الأصلي وفرع العمل المناسب. احفظ تعديلات المستخدم. استخدم فرعًا مستقلًا من `main` للتغيير الجديد.
-2. افحص المهارة المسؤولة وسكربتاتها واختباراتها. عمّم الفكرة المفيدة من أي مثال خارجي داخل المهارة المناسبة. أبقِ افتراضات المشهد وأصوله الخاصة في مشروعه. راجع الرخصة والمصدر قبل تضمين كود خارجي.
-3. عند إضافة مهارة مستقلة، ضعها في `skills/<name>/` مع `SKILL.md` و`agents/openai.yaml`. حدّث [قائمة التوزيع](skills/studio-setup/references/distribution.json) وخريطة التخصصات والتوثيق واختبارات الجرد. عند تغيير قالب تعليمات المشاريع عدّل [مصدر القالب](skills/studio-setup/assets/project-instructions.md) واختبر إنشاء مشروع وإعادة فتحه.
-4. شغّل من الجذر `python -B skills/studio-setup/tests/test_bundle.py` و`python -B skills/studio-setup/tests/test_native.py` ثم `git diff --check`. على Windows يمكن استخدام `py -3` بدل `python`. اضبط `BLENDER_EXE` لتشغيل فحص Blender الاختياري، واختبر الأثر الفعلي لأي أداة تغيّرت. اذكر الفحوص التي تخطيتها.
-5. راجع الفرق وسجّل الملفات المقصودة فقط. استبعد الأسرار والإعدادات الشخصية والمخرجات المؤقتة. احفظ التغييرات المستقلة في commits واضحة، وحافظ على وسوم الإصدارات المنشورة. عند إصدار نسخة معتمدة طابق رقم الإصدار في قائمة التوزيع والدليل، ثم اختبر الحزمة بعد فكّها.
+## Produce a shot
 
-## عند تنفيذ مشروع Blender
+1. Read the project's instructions, `studio.json` and `briefs/continuity.json`. Inspect a copy of the last accepted scene. For a new workspace run `py -3 skills/studio-setup/scripts/project.py MyShot` and work at the printed path.
+2. Record the brief and constraints in `briefs/`. Split `src/` by responsibility. Save working scenes under `scene/` or `shots/`, previews in `previews/`, measurements in `reports/` and verified deliverables in `delivery/`.
+3. Search existing tools before writing custom code. Test the chosen operation on a copy. Verify a live connection separately. Keep one writer per scene and save a new snapshot before switching to background work.
+4. Define one visible or measurable change. When delegation is authorized, send only the current assignment, inputs, constraints and acceptance test. Inspect the result yourself before deciding what comes next. Apply the same review loop when working alone.
+5. Compare the preview against the baseline. Play motion at delivery speed. Update the continuity record with accepted work, locks, evidence and the next task. Reopen the deliverable and report paths, checks and limitations.
 
-- إذا حدد المستخدم مشروعًا قائمًا، اقرأ قواعده و`studio.json` و`briefs/continuity.json` إن وجدت، وافحص نسخة من أحدث ملف معتمد. حافظ على ما نجح. إذا كان مشروعًا جديدًا فاستعمل `py -3 skills/studio-setup/scripts/project.py MyShot` من جذر المستودع، ثم اعمل داخل المسار الذي يطبعه الأمر.
-- ثبّت الهدف والمراجع والقيود في `briefs/`. افصل الأكواد حسب المسؤولية تحت `src/`. احفظ المشاهد في `scene/` واللقطات في `shots/` والمعاينات في `previews/` والتقارير في `reports/` والنسخة المسلّمة في `delivery/`. احتفظ بأمثلة الحزمة الأصلية سليمة.
-- ابحث في المكتبة قبل كتابة دالة مخصصة. تحقّق من توافق الأداة ونجاح أثرها على نسخة اختبار. تتطلب جلسة MCP الحية فحص اتصال. حافظ على كاتب واحد لكل مشهد، واحفظ نسخة قبل الانتقال إلى تشغيل خلفي.
-- حدّد هدفًا واحدًا قابلًا للفحص. عند التفويض المصرح به أعطِ المنفذ تكليفًا واحدًا مع المدخلات والثوابت ومعيار القبول. افحص النتيجة بنفسك ثم قرّر ما يليها. طبّق الأسلوب ذاته في التنفيذ المباشر. استخدم عدد المراحل الذي يخدم الطلب.
-- افتح المعاينة وقارنها بالمرجع، وراجع الحركة في توقيتها عند وجودها. حدّث سجل الاستمرارية بالمقبول والثوابت والدليل والمهمة التالية. أعد فتح الناتج قبل تسليمه، واذكر مسارات الملفات وحدود التحقق بلغة المستخدم.
+## Develop the studio
+
+- Run `git rev-parse --show-toplevel` and `git status -sb`. Preserve user changes. Continue in the original repository and branch from current `main` for new work.
+- Read the owning skill, scripts and tests. Extract reusable techniques from examples. Keep project assets and scene-specific assumptions in the production workspace. Verify provenance and licenses before importing code.
+- For a new skill, add `skills/<name>/SKILL.md` and `agents/openai.yaml`, then update the [manifest](skills/studio-setup/references/distribution.json), routing guide, inventory tests and documentation. Test project templates on a new workspace and on one with custom rules.
+- Run `python -B skills/studio-setup/tests/test_bundle.py`, `python -B skills/studio-setup/tests/test_native.py` and `git diff --check` from the repository root. On Windows use `py -3`. Set `BLENDER_EXE` for Blender checks. Verify changed operations directly and report skipped checks.
+- Review and commit only intended changes. Exclude secrets, personal configuration and generated project data. Keep published tags intact. Match the README and manifest versions, then test the extracted archive before release.

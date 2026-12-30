@@ -1,6 +1,6 @@
 ---
 name: prop-artist
-description: تصميم الدعائم في Blender. Everyday and hero prop modeling for furniture, tools, household objects, kitbash parts, and readable game props. Use when hard-surface is too sci-fi/mechanical and the asset is a grounded prop.
+description: Everyday and hero prop modeling for furniture, tools, household objects, kitbash parts, and readable game props. Use when hard-surface is too sci-fi/mechanical and the asset is a grounded prop.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -13,13 +13,13 @@ metadata:
 
 # Prop Artist
 
-## قرار اللقطة
+## Shot decision
 
-ابدأ بمقاس الاستخدام. في مقعد رصيف ثبّت ارتفاع الجلوس نسبة إلى البلاط، ثم الأرجل واتصال العوارض، ثم نصف قطر تدوير الحافة.
+Measure a bench seat against paving tiles and human height. Build the supports and braces before bevels and fasteners.
 
-**دليل القبول** — افحص التلامس من الجانب، والظل أسفل المقعد، ولمعة الحافة في أقرب كادر. حدّد المسامير التي تظهر قبل إضافة هندستها.
+**Acceptance test.** Check foot contact, the shadow under the seat and the nearest visible joint. Model fasteners only where they read in the shot.
 
-للتنفيذ اقرأ [blender-hardsurface-modeling](../blender-hardsurface-modeling/SKILL.md). ابحث في [الكتالوج](../studio-toolkit/SKILL.md) قبل كتابة خوارزمية. في الجلسة الحية طابق أسماء الأدوات مع [MifBlender](../studio-mcp/SKILL.md). طبّق متطلبات الألعاب والتصدير أدناه عندما يستدعيها التسليم فقط. أعد للمدير نسخة الاختبار وما تغيّر وأي فرق باقٍ عن المرجع.
+For implementation, consult [blender-hardsurface-modeling](../blender-hardsurface-modeling/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
 
 Grounded, readable props. Silhouette first. Real-world scale. Kitbash-friendly parts.
 

@@ -1,4 +1,4 @@
 interface:
-  display_name: التصوير المعماري
-  short_description: التصوير المعماري للأعمال السينمائية وفحص النتيجة في Blender
-  default_prompt: استخدم $archviz من أجل التصوير المعماري، وتحقق من النتيجة على نسخة العمل.
+  display_name: "Architectural Visualization"
+  short_description: "Set architectural scale, perspective and sightlines"
+  default_prompt: "Use $archviz to set architectural scale, perspective and sightlines and return a comparison for the Production Director."

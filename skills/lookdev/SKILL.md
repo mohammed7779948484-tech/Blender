@@ -1,6 +1,6 @@
 ---
 name: lookdev
-description: تطوير مظهر الخامات في Blender. Look development loop for Blender assets combining materials, lighting, camera, and screenshot comparison until shading reads correctly.
+description: Look development loop for Blender assets combining materials, lighting, camera, and screenshot comparison until shading reads correctly.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -13,13 +13,13 @@ metadata:
 
 # Lookdev
 
-## قرار اللقطة
+## Shot decision
 
-ثبّت الكاميرا وAgX والتعريض، وصوّر مادتين في ضوء محايد ثم مائل. غيّر الخشونة وحدها، ثم مقياس التفاصيل، ثم أدخل إضاءة المكان.
+Lock the camera, AgX view transform and exposure. Compare a neutral setup with a grazing source. Vary roughness first, then surface detail scale.
 
-**دليل القبول** — إذا تغيّر موضع اللمعة فقط فافحص اتجاه الضوء. إذا انكسر خطها على السطح نفسه فافحص normals والانحناء قبل تعويضه بتلوين الخامة.
+**Acceptance test.** Move the light across the surface. Distinguish a traveling highlight from a discontinuity fixed to a seam. Check normals before changing the shader.
 
-للتنفيذ اقرأ [blender-pbr-materials](../blender-pbr-materials/SKILL.md). ابحث في [الكتالوج](../studio-toolkit/SKILL.md) قبل كتابة خوارزمية. في الجلسة الحية طابق أسماء الأدوات مع [MifBlender](../studio-mcp/SKILL.md). طبّق متطلبات الألعاب والتصدير أدناه عندما يستدعيها التسليم فقط. أعد للمدير نسخة الاختبار وما تغيّر وأي فرق باقٍ عن المرجع.
+For implementation, consult [blender-pbr-materials](../blender-pbr-materials/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
 
 Material + light + camera loop. Screenshot compare. Stop when it reads.
 

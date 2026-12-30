@@ -1,4 +1,4 @@
 interface:
-  display_name: بناء البيئة والعمق
-  short_description: بناء البيئة والعمق للأعمال السينمائية وفحص النتيجة في Blender
-  default_prompt: استخدم $environment-artist من أجل بناء البيئة والعمق، وتحقق من النتيجة على نسخة العمل.
+  display_name: "Environment Art"
+  short_description: "Build depth and continuity across a moving viewpoint"
+  default_prompt: "Use $environment-artist to build depth and continuity across a moving viewpoint and return a comparison for the Production Director."

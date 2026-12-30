@@ -1,6 +1,6 @@
 ---
 name: camera-cinematography
-description: لغة الكاميرا في Blender. Cinematic camera work in Blender including framing, lenses, composition, camera animation, and shot language beyond basic rendering setup.
+description: Cinematic camera work in Blender including framing, lenses, composition, camera animation, and shot language beyond basic rendering setup.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -13,13 +13,13 @@ metadata:
 
 # Camera Cinematography
 
-## قرار اللقطة
+## Shot decision
 
-اربط موضع العدسة بما تكشفه. اختبر نزولًا من أعلى الشارع إلى مستوى المصابيح بعدسة ثابتة أولًا. غيّر البعد البؤري فقط إذا احتجت حجمًا مختلفًا بعد تثبيت المنظور.
+For a move from overhead to street level, choose the moment a landmark becomes visible. Descend past lamp height at a fixed focal length before adding any zoom.
 
-**دليل القبول** — عاين بداية النزول ومروره بجانب الأعمدة ونهايته ثم شغّل المقطع. افحص انقطاع خط النظر والانعطاف المفاجئ والمحافظة على اتجاه الحركة.
+**Acceptance test.** Review the opening, closest pole crossing and final composition. Check screen direction, eyelines, clearance and the reveal at playback speed.
 
-للتنفيذ اقرأ [blender-camera-framing](../blender-camera-framing/SKILL.md). ابحث في [الكتالوج](../studio-toolkit/SKILL.md) قبل كتابة خوارزمية. في الجلسة الحية طابق أسماء الأدوات مع [MifBlender](../studio-mcp/SKILL.md). طبّق متطلبات الألعاب والتصدير أدناه عندما يستدعيها التسليم فقط. أعد للمدير نسخة الاختبار وما تغيّر وأي فرق باقٍ عن المرجع.
+For implementation, consult [blender-camera-framing](../blender-camera-framing/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
 
 Intentional framing. Lens language. Motivated camera moves. Shot-ready cameras.
 

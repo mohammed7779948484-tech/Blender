@@ -1,31 +1,32 @@
-# سجل إدارة المشروع
+# Production review log
 
-- النتيجة المطلوبة وصيغة التسليم:
-- النمط الفعلي ومن يملك قرار المراجعة:
-- المصدر المحمي ونسخة العمل:
-- القيود والثوابت والافتراضات:
-- عدد التكليفات المتفق عليه وعدد الرسائل الفعلي:
-- آخر نقطة استعادة معتمدة:
+- Intended outcome and delivery format
+- Working mode and reviewer
+- Protected source and working copy
+- Constraints, locks and assumptions
+- Agreed assignment count, if any, and actual sends
+- Latest accepted recovery point
 
-## سجل تكليف واحد — انسخ هذا القسم عند الحاجة
+## Assignment record
 
-**المسؤولية**  
-**المدخل المعتمد**  
-**ملاحظة المدير التي أدت إلى الطلب**  
+Copy this section for each decision. Keep the full log with the director and share only the current brief, relevant evidence and acceptance criteria with an authorized implementer.
 
-> النص الفعلي المرسل أو التكليف الذاتي. احذف الأسرار وعلّم أي حذف.
+- Owner and scope
+- Accepted input and version
+- Observation prompting the change
 
-| الفحص | المتوقع | المرصود | مسار الدليل |
+> Insert the exact brief sent or the self-assigned objective. Mark redactions and exclude secrets.
+
+| Check | Expected | Observed | Evidence path |
 |---|---|---|---|
-| أثر التعديل | | | |
-| الحالة الحرجة | | | |
-| ثبات العمل السابق | | | |
+| Requested effect | | | |
+| Critical case | | | |
+| Regression check | | | |
 
-- ما نفّذه المنفّذ:
-- ما غيّره المدير بنفسه:
-- القرار وسببه — معتمد، يحتاج تصحيحًا، أو معلّق:
-- ما بقي بلا تحقق:
-- مسار النسخة القابلة للاستعادة:
-- التبعية التي أصبحت جاهزة أو تحتاج إعادة اختبار:
-
-احتفظ بهذا السجل لدى المدير. أرسل للمنفّذ فقط النص الحالي وما يلزمه من أدلة ومعايير.
+- Implementer's changes
+- Director's own changes
+- Decision and rationale (accepted, needs correction or blocked)
+- User approval, if explicitly provided
+- Unverified conditions
+- Recovery file
+- Dependency now ready or requiring another check

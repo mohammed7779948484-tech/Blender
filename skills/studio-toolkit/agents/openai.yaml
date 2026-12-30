@@ -1,4 +1,4 @@
 interface:
-  display_name: مكتبة أدوات Blender
-  short_description: مكتبة أدوات Blender للأعمال السينمائية وفحص النتيجة في Blender
-  default_prompt: استخدم $studio-toolkit من أجل مكتبة أدوات Blender، وتحقق من النتيجة على نسخة العمل.
+  display_name: "Studio Toolkit"
+  short_description: "Find and verify Blender APIs, libraries and add-ons"
+  default_prompt: "Use $studio-toolkit to find a suitable operation, check its requirements and prove its effect on a disposable copy."

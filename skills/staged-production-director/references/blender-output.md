@@ -1,16 +1,16 @@
-# فحص Blender والتصيير والتسليم
+# Blender checks, rendering and delivery
 
-## افصل الفحوص
+## Separate the checks
 
-1. **المصدر** افتح نسخة العمل في جلسة نظيفة. افحص روابط الخامات والخطوط ومكتبات Link ومصادر الفيديو وملفات Cache وملفات UDIM. جرّب النقل إلى مسار جديد إذا اشترط المستخدم قابلية النقل. Pack Resources لا يضمن حفظ كل مورد خارجي.
-2. **الكادر** حدّد ما يجب أن يظهر والمدة المقصودة. افحص الحدود خلال تلك المدة، ثم افتح الصور للتحقق من الحجب والقراءة.
-3. **الحركة** اعرض معاينة متصلة بسرعة المشروع. قِس الخلو مع الأجزاء البارزة وراجع نقاط التحول والتداخل القصير. الصورة المفردة لا تثبت نجاح الحركة.
-4. **المظهر** قارِن صورة من كل حالة رئيسية بالمرجع، ثم مقطعًا متتاليًا عند أصعب انتقال بإعدادات التسليم. اخفض تكلفة المعاينة المبكرة فقط واحتفظ بإعدادات التسليم منفصلة.
-5. **الملف النهائي** تحقّق من مواصفات الملف الفعلية حتى لو تطابقت إعدادات المشروع مع الطلب.
+1. **Integrity.** Reopen a copy and resolve libraries, caches, UDIM tiles, fonts and other external assets. Verify what Pack Resources actually included.
+2. **Geometry.** Measure dimensions, contact, intersections and evaluated transforms.
+3. **Framing.** Check the required subject parts over the intended range. Inspect occlusion visually.
+4. **Image and timing.** Inspect representative full-resolution frames and continuous playback.
+5. **Distribution.** Decode the delivered file independently and compare it with the requested format.
 
-## استخدام أداة فحص الحدود الاختيارية
+## Optional framing audit
 
-عيّن BLENDER لمسار البرنامج وSKILL لمجلد المهارة وSHOT لملف نسخة العمل. افتح مجلد العمل في الطرفية. المثال يفترض وجود عنصر هندسي اسمه Label يجب أن يبقى ظاهرًا من 24 إلى 90. غيّر الاسم والنطاق ومسار التقرير. اترك خيارات العناصر لتقرير عام عن المشهد والكاميرا.
+These Bash examples assume a working directory with fresh output folders. Set BLENDER to the executable, SKILL to the director directory and SHOT to a saved working copy. Replace Label, frames 24–90 and the report path. Omit object options for a general camera and scene report.
 
 ```bash
 "$BLENDER" --factory-startup --disable-autoexec -b "$SHOT" --python-exit-code 1 \
@@ -18,13 +18,13 @@
   --margin 0.03 --out proofs/label.json
 ```
 
-- يستعمل الفحص الكاميرا الفعّالة وحدود المجسمات بعد تقييم التحويلات والقيود في طبقة العرض النشطة. كرّر `--object` لأجزاء أخرى في المدة نفسها. اختر عناصر هندسية منفردة، وافحص عناصر المجموعة كلًا على حدة. استعمل اسم تقرير جديد لكل تشغيل. لا يحفظ البرنامج تعديلات في ملف المشهد.
-- استعرض `flagged_frames` وأقصر مسافة في `edge_distance` بالترتيب يسار، أسفل، يمين، أعلى كنسبة من أبعاد الكادر. الهامش السالب يعني تجاوز الحد إذا كان الجسم أمام الكاميرا. ابدأ بفحص العمق عند `depth_clip`. يحدد `--step` تباعد العينات، والقيمة الافتراضية 1. يفحص النهاية أيضًا.
-- راجع `assets.unresolved` و`assets.manual` و`scene_step`. لا تُساوِ نجاح العملية بقبول اللقطة. التقرير لا يحكم على الحجب، أو شفافية المادة، أو موارد جميع المحاكاة، أو إخفاء المجموعات، أو حدود البكسلات بعد التشويه والتركيب. يغطي كاميرات المنظور العادي والإسقاط المتعامد دون Render Border أو Multi-View. صندوق الحدود محافظ وقد ينذر خارج الشكل الفعلي. افحص اللقطات البانورامية أو المقصوصة على الناتج مباشرة.
+- Use exact object names and repeat `--object` for additional parts. Check critical extremities individually. The audit leaves the saved scene unchanged.
+- Inspect `flagged_frames` and `edge_distance` in left, bottom, right, top order, as fractions of the frame. Negative margins indicate an overshoot for objects in front of the camera. Investigate `depth_clip` first. The default `--step` is 1. The end frame is included.
+- Inspect `assets.unresolved`, `assets.manual` and `scene_step`. The audit covers standard perspective and orthographic cameras without Render Border or Multi-View. Conservative bounds may overreport. Check occlusion, transparency, cache dependencies, collection visibility, distortion and composite edges yourself. Inspect panoramic and cropped renders directly.
 
-## عينة والتكلفة
+## Sample before scheduling
 
-من جذر المشروع أنشئ مجلد معاينات جديدًا. أمر المثال يصيّر الإطار 145 في عملية مؤقتة بنصف كل بُعد وثلاث عينات في Cycles. اختر رقمًا من نطاقك وعدّل الإعدادات. افحص عقد File Output قبل أي تصيير حتى لا تكتب في وجهة سابقة.
+Adapt frame 145 to an actual demanding frame. This quick Cycles preview measures composition. Review File Output nodes so the test cannot overwrite existing passes.
 
 ```bash
 "$BLENDER" --factory-startup --disable-autoexec -b "$SHOT" --python-exit-code 1 \
@@ -32,22 +32,22 @@
   -F PNG -o "$PWD/proofs/test_####" -f 145
 ```
 
-اختر عينة تمثيلية بالإعدادات النهائية وتقديرًا موزونًا وفق [دليل المراجعة](review.md). راجع الذاكرة والتخزين. اختبر Adaptive Sampling مع عتبة مبدئية 0.03–0.05 لمعاينة سريعة وقارن بعتبة أقل، مع مراعاة الحد الأعلى للعينات. افحص Denoising بمعلومات Albedo وNormal إن دعمتها الأداة. جرّب Persistent Data عند ثبات الأصول وتوافر الذاكرة. قارِن الزمن بعد الإحماء وجودة التفاصيل خلال الحركة.
+Follow the [review guide](review.md). Measure time and noise at the requested settings before predicting delivery cost. For an initial adaptive sampling comparison, test 0.03–0.05 and inspect detail. Evaluate denoising with albedo and normal data. Compare memory use when testing Persistent Data.
 
-## تصيير قابل للاستئناف
+## Resumable rendering
 
-اعتمد إعدادات التسليم في نسخة العمل. اختر مجلدًا فارغًا للمحاولة الجديدة. ضع خيارات الملف بعد مسار المشروع وأمر التشغيل أخيرًا. المثال مخصص لتسلسل PNG بكاميرا واحدة. للتركيب متعدد الطبقات احتفظ بإعداد EXR المناسب.
+Confirm frame range, frame step, camera, passes, color settings, free space and output path. Use PNG for finished display frames or EXR for scene-linear compositing. Keep each render version separate.
 
 ```bash
 "$BLENDER" --factory-startup --disable-autoexec -b "$SHOT" \
   -F PNG -o "$PWD/frames/frame_####" -a
 ```
 
-راقب أول صور مكتملة قبل ترك العملية الطويلة تستمر. عند الانقطاع، تحقّق من سلامة الموجود عبر فتحه أو فك ترميزه. أعد الإطارات المفقودة أو التالفة فقط باستبدال `-a` مثلًا بـ`-f 42,86..90` بعد حفظ الأصول. لا تخلط إصدارات مختلفة من الإضاءة أو التوقيت.
+Blender processes options in order. Place `-a` or `-f 42,86..90` last. Check the first files, then identify missing, corrupt or undersized frames. Rerender missing ranges and verify sequence continuity.
 
-## ترميز وتحقق
+## Encode and verify
 
-المثال 192 صورة بترقيم يبدأ من 1 ومعدل 24 إطارًا/ث. بدّلها بقيم المشروع واحفظ النسبة الكسرية عند الحاجة. افحص أن أبعاد YUV 4:2:0 زوجية وأن تسلسل PNG يحمل تحويل العرض المقصود. عند استخدام EXR خطي طبّق تحويل العرض مرة واحدة قبل ترميز العرض. هذه أوامر لصورة صامتة. إن طُلب صوت فادمج المسارات المصرّح بها وتحقق من التزامن والمدة.
+For a 192-frame display-ready PNG sequence starting at 1 at 24 fps, use even output dimensions for YUV 4:2:0. Apply the intended display conversion to linear EXR frames first. This example produces a silent review copy.
 
 ```bash
 ffmpeg -n -v error -framerate 24 -start_number 1 -i frames/frame_%04d.png \
@@ -57,6 +57,6 @@ ffprobe -v error -count_frames -select_streams v:0 \
 ffmpeg -v error -xerror -i delivery/shot.mp4 -f null -
 ```
 
-طابق عدد الإطارات المفكوكة مع المتوقع حتى لو خرج المُرمِّز بنجاح. افحص أول لقطة وآخرها ولحظة الكشف والمشاهدة المتصلة. عند غياب ffmpeg يمكن استيراد التسلسل إلى Video Sequencer بالمعدل والتحويل الصحيحين ثم التصدير من مشروع مستقل.
+Confirm video dimensions, duration, decoded frame count and color appearance. Watch the beginning, fastest passage, reveal and ending at normal speed. When audio is requested, mix the authorized source in the Video Sequencer or FFmpeg and verify synchronization, duration and channel layout.
 
-للتراكب اضبط Film Transparent وPNG RGBA. افحص Alpha فوق خلفيتين. إذا احتجت حاوية واحدة متوافقة جرّب `-c:v prores_ks -profile:v 4444 -pix_fmt yuva444p10le` في MOV وافحص بقاء الشفافية في البرنامج المستقبِل. ترميز H.264 العادي لا يحتفظ بها.
+For transparency use Film Transparent and PNG RGBA. If a movie with alpha is required, test a suitable MOV path such as `-c:v prores_ks -profile:v 4444 -pix_fmt yuva444p10le` with the destination player. The H.264 example drops alpha.

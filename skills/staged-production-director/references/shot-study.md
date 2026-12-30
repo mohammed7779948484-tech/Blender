@@ -1,47 +1,41 @@
-# دراسة مصوّرة — متى تغيّر التكليف؟
+# Varenne Drive visual review
 
-لقطة Varenne Drive. الهدف أن تبدأ فوق الأسطح وتنزل إلى الطريق لمرافقة السيارة الحمراء. أصل المدينة موجود. يُحفظ ويحمّل في نسخة عمل. هذه أمثلة على قرارات المدير، ولا تُرسل دفعة واحدة. الأرقام مأخوذة من هذه اللقطة.
+The camera descends from the rooftops to follow the red car. The city already exists. Load a working copy and inspect newly exposed backs, roofs and traffic space before adding detail. Define the path before its speed profile. The measurements below come from this production.
 
-## ابدأ بالاعتماد الصحيح
-
-نحتاج رؤية الشارع من جهة لم تظهر في اللقطة الثابتة. لذلك نراجع ظهور الأسطح من الخلف ومساحة المرور قبل طلب تحسين الحجر. نحدّد المسار الهندسي أولًا، ونضيف قوانين التقدم عليه لاحقًا. لا تُعوّض خطأ مسار بطيّ الطريق.
-
-| المعلومة | اختيار التقنية | الدليل |
+| Requirement | Technique | Evidence |
 |---|---|---|
-| كاميرا تنزل من 22 م وتستقر قرب 2 م | افصل مسار Crane عن توجيه Tilt وعن تغيّر العدسة | إحداثيات الكاميرا وصور علوية ومتابعة. الارتفاع في الإطار 145 نحو 2 م والعدسة 27.6 مم |
-| تدحرج سيارة على 54 م تقريبًا | استخدم Arc Length ومسار العجلة الفعلي | قارن دوران العجلات بالمسافة. افحص التماس قبل إضافة الاستجابة الثانوية |
-| مرور مقابل | افحص الحيز شاملًا المرايا عند أجزاء الإطار | أفاد سجل الاختبار الأصلي بأقل فصل مقداره 1.297 م بين السيارتين عند الإطار 145 ضمن حدود الاختبار |
-| ضباب بعيد مع شارع واضح | اختبر تركيبًا من العمق أولًا | راقب حافة الشجر والزجاج في اللقطتين العلوية والسفلية. استخدم حجمًا إذا كان مرور الضوء في الهواء مطلوبًا |
+| Descend from 22 m to about 2 m | Separate crane travel from tilt and focal length. | At frame 145 the camera is near 2 m with a 27.6 mm lens. Compare aerial and tracking views. |
+| Roll over roughly 54 m | Use arc length and actual wheel travel. | Check rotation and contact before secondary response. |
+| Pass opposing traffic | Test swept bounds including mirrors at subframes. | The original test reported 1.297 m minimum separation at frame 145 within its tested bounds. |
+| Keep foreground clear in distant haze | Try a depth composite first. | Inspect tree edges and glazing in high and low views. Use volume for light transport in air. |
 
-## الفحص الأول — ما الذي يجب أن يكون داخل الكادر؟
+## What has to stay in frame?
 
-في Blender 5.2.6 فُحص صندوق حدود جزء اسمه Fastback roof على الإطارات 1–192، بهامش 3% لكل طرف. تمثل الصور أدناه إطارات من المعاينة المحفوظة.
+The Blender 5.2.6 audit checked the bounding box of `Fastback roof` on frames 1–192 with a 3% margin at each edge.
 
-| [الإطار 87](../assets/varenne/0087.png) | [الإطار 88](../assets/varenne/0088.png) |
+| [Frame 87](../assets/varenne/0087.png) | [Frame 88](../assets/varenne/0088.png) |
 |---|---|
-| ![السقف قرب الحد السفلي](../assets/varenne/0087.png) | ![تحقق هامش السقف مع بقاء طرف السيارة خارج الكادر](../assets/varenne/0088.png) |
-| أقرب مسافة سفلية للسقف 1.45% | أقرب مسافة سفلية للسقف 5.51% |
+| ![Roof near the lower edge](../assets/varenne/0087.png) | ![Roof clears the margin while the car remains partly cropped](../assets/varenne/0088.png) |
+| Bottom gap of 1.45% | Bottom gap of 5.51% |
 
-**القرار**. يتحقق شرط السقف في 88 مع بقاء جزء من السيارة خارج الصورة. هذا دخول مقصود للبطل. حدّد المدى الذي تريد فيه رؤية السيارة كاملة، ثم افحص الأجزاء الطرفية ضمن هذا المدى. لا تعدّل الكاميرا بسبب إنذار سابق لوقت ظهور البطل.
+The roof passes at 88 while part of the car is still outside the frame. This entry is intentional. Define the full-visibility range and check the extremities within it before changing the camera.
 
-![السيارة في الإطار 104](../assets/varenne/0104.png)
+![Car at frame 104](../assets/varenne/0104.png)
 
-إذا كان الشرط أن تظهر المؤخرة كاملة وقت التتبّع، هذا تكليف مستقل مناسب.
+> At frame 88 the roof passes but the bumper is cropped. Inspect frames 104–192. Test the bumper, rear wheels and both mirrors against a 3% margin on each side. Inspect closest approaches for occlusion. Return the first and worst failure or evidence that the range passes. Preserve camera and driving animation.
 
-> افتح نسخة القيادة. في الإطار 88 تحقق هامش السقف لكن المصد ما زال مقصوصًا. افحص أولًا المدة من 104 إلى 192. استخدم حدود المصد والعجلتين الخلفيتين والمرآتين بهامش 3% على كل طرف، وافتح صور أقرب اقتراب للتحقق من الحجب. أعد أول إخفاق وأشدّه أو الدليل على سلامة المدى. ثبّت الكاميرا والقيادة من دون تعديل.
+This is a proposed test. The roof result alone covers only the roof.
 
-هذا مثال للخطوة التالية. اختبار السقف لا يثبت اجتياز جميع الأجزاء.
+## What did camera travel expose?
 
-## الفحص الثاني — ما الذي فضحته حركة الكاميرا؟
-
-| قبل تحسين السيارات الجانبية | بعد تبديل النماذج القريبة |
+| Earlier proxies | Replacement models |
 |---|---|
-| ![السيارات البديلة المبسطة](../assets/varenne/view_145.png) | ![السيارات المركونة المفصلة](../assets/varenne/curb.png) |
+| ![Simple parked cars](../assets/varenne/view_145.png) | ![Refined parked vehicles](../assets/varenne/curb.png) |
 
-قارن هيئة السيارة الرمادية في الطرف الأيمن، وعمق لوحة المصابيح الخلفية. الصورتان من مراجعتين بدقتين مختلفتين، فاستخدمهما لمقارنة التصميم فقط. عالج النماذج القريبة داخل وحدة المركبات المركونة. ثبّت مواضع السيارات المتحركة والكاميرا، ثم أعد فحص خلو الحارة. تغيير الخشونة لن يضيف حافة مفقودة إلى غطاء الصندوق.
+Compare the gray car on the right and the depth of its rear light panel. The images have different resolutions, so compare design only. Refine nearby vehicles in their own module. Lock traffic and camera, then recheck clearance. Roughness cannot supply a missing trunk edge.
 
-![المعاينة بعد ضبط الإضاءة في الإطار 145](../assets/varenne/0145.png)
+![Frame 145 after lighting changes](../assets/varenne/0145.png)
 
-## الفحص الثالث — ماذا استلم المشاهد؟
+## What did the audience receive?
 
-إعداد الملف المحفوظ 1536×648. نسخة العرض المقاسة 768×324، ومدتها 8 ثوانٍ عند 24 إطارًا/ث. وثّق ذلك عند التسليم. إذا كان الاتفاق على الملف الأكبر فلا تعتبر النسخة الأصغر تسليمًا نهائيًا. المعاينة المصغرة تفيد في اختيار الحركة والتكوين، لكنها لا تثبت جودة المخرجات النهائية.
+The saved scene was configured for 1536 × 648. The measured preview was 768 × 324, eight seconds at 24 fps. Report both. If the larger size was promised, render and verify it before delivery. A reduced preview can establish movement and composition only.

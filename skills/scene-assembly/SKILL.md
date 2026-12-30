@@ -1,6 +1,6 @@
 ---
 name: scene-assembly
-description: تجميع المشهد في Blender. Large scene layout in Blender with collections, linking, overrides, streaming-friendly organization, and set assembly.
+description: Large scene layout in Blender with collections, linking, overrides, streaming-friendly organization, and set assembly.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -13,13 +13,13 @@ metadata:
 
 # Scene Assembly
 
-## قرار اللقطة
+## Shot decision
 
-قسّم المحطة إلى نموذج متكرر ومجموعة واحدة لنسخ الرصيف، ومجموعة للبطل وأخرى للإضاءة والكاميرات. اربط المكتبة وحدد موضع التخصيص قبل عمل override.
+Build the platform from linked modules. Use local overrides for hero exceptions. Keep cameras and lights in separate collections.
 
-**دليل القبول** — أعد فتح نسخة من مسار التسليم. تأكد من تحميل الخامات والمكتبات ومن أن تعديل كرسي واحد لا يغيّر بطلًا له تخصيص مستقل.
+**Acceptance test.** Reopen from the delivery folder and check dependencies. Change one test chair and verify that propagation matches the intended links.
 
-للتنفيذ اقرأ [blender-pipeline-automation](../blender-pipeline-automation/SKILL.md). ابحث في [الكتالوج](../studio-toolkit/SKILL.md) قبل كتابة خوارزمية. في الجلسة الحية طابق أسماء الأدوات مع [MifBlender](../studio-mcp/SKILL.md). طبّق متطلبات الألعاب والتصدير أدناه عندما يستدعيها التسليم فقط. أعد للمدير نسخة الاختبار وما تغيّر وأي فرق باقٍ عن المرجع.
+For implementation, consult [blender-pipeline-automation](../blender-pipeline-automation/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
 
 Layouts that scale. Clear collections. Linking/overrides for big sets.
 

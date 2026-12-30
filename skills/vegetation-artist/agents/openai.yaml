@@ -1,4 +1,4 @@
 interface:
-  display_name: تصميم الغطاء النباتي
-  short_description: تصميم الغطاء النباتي للأعمال السينمائية وفحص النتيجة في Blender
-  default_prompt: استخدم $vegetation-artist من أجل تصميم الغطاء النباتي، وتحقق من النتيجة على نسخة العمل.
+  display_name: "Vegetation Design"
+  short_description: "Distribute foliage at scale with controlled variation"
+  default_prompt: "Use $vegetation-artist to distribute foliage at scale with controlled variation and return a comparison for the Production Director."

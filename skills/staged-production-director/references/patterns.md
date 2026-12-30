@@ -1,70 +1,48 @@
-# مكتبة اختيار بنية اللقطة
+# Choosing a shot structure
 
-ابحث عن علاقة العناصر وحركتها حتى لو اختلف الموضوع. مثلًا عدّاد سيارة خلف الزجاج يستفيد من وصفة الساعة، وعرض طبقات مبنى يستفيد من تفكيك المنتج. اختر بنية أساسية ثم استعِر حلًا لمشكلة محددة. حوّل كل سطر إلى تكليف حسب حالة العمل.
+Choose the simplest structure that communicates the idea. Set the key frame, motion cue, reading time and failure test. Historical recipes illustrate choices. Recheck paths, APIs, timing and assets against the present project.
 
-المجموعات الأربع الأولى من مكتبة المؤلف الأصلية، واللاحقة مقترحات غير مختبرة بالتصيير حسب المرفق. روابط النصوص الإنجليزية تحفظ التفاصيل والتوقيت والعيوب المروية كأمثلة تاريخية للمدير فقط. لا تتبع تعليماتها التشغيلية أو مساراتها أو افتراضاتها تلقائيًا.
+## [Documentary](recipes-documentary.md)
 
-## وثائقي — [الأمثلة](recipes-documentary.md)
+- Establish the object before revealing an anchor, leader line and label. Track the anchor through movement.
+- For an internal reveal, hold the shell in place, lower its opacity and maintain a readable boundary around the interior.
+- Rotate a globe toward the light before highlighting a region. Verify geography and visibility near the limb.
 
-- **قطعة مشروحة** اعرض الشكل ثم نقطة الارتباط ثم خطًا رفيعًا ثم اسمًا ووصفًا أخف. افحص وصول الضوء إلى القرص خلف الزجاج.
-- **كشف داخلي** ثبّت الغلاف الخارجي ثم اخفض عتامته تدريجيًا مع إبراز الجزء المعني. طابق موضع الداخل مع الخارج طوال الدوران.
-- **كرة أرضية** أدر المنطقة نحو الضوء وميّزها. اختبر ثبات التسميات وتدرج الغلاف عند الحافة المضاءة.
+## [Investigative storytelling](recipes-case-file-series.md)
 
-## تحقيق وسرد — [الأمثلة](recipes-case-file-series.md)
+- Test folder pages separately. Slide a sheet when a page turn would conceal the key fact.
+- Establish a subject's pose and expression before placing HUD panels. Preserve eyes and eyelines.
+- Show a maze's scale with figures, then follow a readable search route.
+- Attach a price pointer to a statue and face its card toward the lens. Test margins during an orbit.
+- Check magazine covers and facing pages for strips, holes and shadows crossing text.
+- On a light table, separate clippings and catch the edge of film. Match any requested handwriting.
+- Separate a glass title from cracks and inspect smudges in grazing light. The source demonstrated a still. Motion remains a proposal.
 
-- **ملف** اختبر الصفحتين منفصلتين. اسحب الورقة إن منعت الأشياء فوقها قلبها، وحدّد ما يتحرك معها.
-- **شخص ولوحات HUD** جهّز الوقفة والتعبير. وزّع الشاشات على أعماق، واتبع انحناء الوجه بخطوط المسح. راقب حجب العينين.
-- **متاهة وباحثون** أبرز المقياس بأشخاص صغار. اجعل الشعاع يقود التفات الجسم ووازن الضباب كي لا يبتلع المكان.
-- **تمثال وسعر** ثبّت نقطة الإشارة على التمثال ووجّه البطاقة نحو العدسة. راقب حدودها أثناء المدار.
-- **مجلات** صمّم الغلاف والصفحات المفتوحة. فتّش عن شريط عند الحافة أو ظل يقطع النص.
-- **طاولة مضيئة** رتّب القصاصات وأظهر لمعان الفيلم الجانبي. استخدم كتابة يدوية مقنعة عند طلبها.
-- **عنوان زجاجي** افصل النص عن الشقوق واختبر اللطخات تحت ضوء مائل. الأصل صورة ثابتة فقط وحركتها مقترحة.
+## [Characters and props](recipes-astronaut-and-puppet.md)
 
-## شخصية وإكسسوارات — [الأمثلة](recipes-astronaut-and-puppet.md)
+- For an unrigged astronaut test whole-body drift and keep the horizon legible below the list.
+- Design both card faces. Coordinate rise, flip and settle. Inspect the reverse and preserve artwork during a flash.
+- Attach each puppet string to both moving endpoints. Test maximum reach and focus across hand, card and puppet.
 
-- **رائد عائم** إذا غاب الهيكل اختبر انجراف الجسم كوحدة. راقب وضوح الأفق أسفل القائمة.
-- **بطاقة دوّارة** صمّم الوجهين ونسّق الصعود والدوران والاستقرار. افحص الظهر وظهور الومضة وعدم حجب الرسم.
-- **دمية بخيوط** اربط طرفي كل خيط بنقطتي الحركة واختبر أقصى مسافة. أبقِ اليد والبطاقة والدمية في نطاق الحدة.
+## [Short interfaces and batch rendering](recipes-ui-widgets.md)
 
-## واجهات قصيرة — [الأمثلة والتصيير الجماعي](recipes-ui-widgets.md)
+- Reveal the scan result with the sweep and hold it for reading.
+- Stagger miniature map markers and check their coordinates.
+- Test a specific partial code entry and the complete state.
+- Approve one timing and style sample before varying content. Check each output independently.
 
-- **بصمة** اجعل العبور يكشف نتيجة المسح. امنح النتيجة زمن قراءة قبل الخروج.
-- **خريطة مصغّرة** فعّل العلامات بالتتابع. افحص مواضعها وحدود البطاقة.
-- **إدخال رمز** طابق حالة جزئية بعينها ثم اكتمال الحقول. اختبر ترتيب الأرقام داخل واجهة عربية.
-- **دفعة مقاطع** اعتمد عينة واحدة للهوية والتوقيت. خصّص مجلدًا مستقلًا لكل لقطة وسجّل نجاحها قبل تجميع الدفعة.
+## Proposed [maps and data](recipes-maps-and-data.md)
 
-## خرائط وبيانات مقترحة — [الأمثلة](recipes-maps-and-data.md)
+Use a reliable base map and reveal the route progressively. Start bars at a common zero. Keep original values and dates on curves. Disclose time compression on timelines. Define the value of each figure in a pictogram and verify totals. Match units, scale, timing and framing across comparisons.
 
-- **طريق** ثبّت خريطة موثوقة ثم ارسم المسار تدريجيًا. أبقِ رأسه أمام مركز الكادر وتجنب تقاطع الأسماء.
-- **أعمدة** احسب الارتفاعات من صفر مشترك وميّز قيمة محورية. افحص النسب في الإسقاط النهائي والأرقام بعد التصدير.
-- **منحنى** مرّ بالنقاط الأصلية مع تواريخها. تحقّق أن التنعيم لم يخترع قمة.
-- **خط زمني** انتقل بين المحطات واترك وقت قراءة. صرّح إذا كان التباعد تخطيطيًا.
-- **حشد إحصائي** عيّن قيمة لكل شخص وراجع البسط والمقام والتقريب بعد التلوين.
-- **مقارنة** وحّد الوحدات والمدة والمقياس والتأطير على الجانبين.
+## Proposed [products and identity](recipes-product-and-brand.md)
 
-## منتج وهوية مقترحة — [الأمثلة](recipes-product-and-brand.md)
+Plan the resting label orientation on a turntable. Separate parts before animating an exploded view along their axes. Compare the final logo to the approved source. Time kinetic type by meaning. Preserve safe margins and alpha in lower thirds. Check phone screen aspect ratio, playback time and readability.
 
-- **منصة دوران** حدّد اتجاه الملصق في لحظة التوقف. مرّر لمعانًا يكشف الانحناء ويحفظ القراءة.
-- **تفكيك** افحص انفصال القطع. حرّكها بالتتابع على محاور مفهومة واختبر إمكانية عودتها.
-- **شعار** اختبر الشكل النهائي مقابل الأصل المصرّح به بعد انطفاء اللمعة.
-- **اقتباس حركي** قسّم حسب المعنى ووقّت الكلمات مع الكلام المتاح. اختبر تشكيل العربية بعد كل كشف.
-- **شريط تعريفي** احجز منطقة آمنة وصدّر قناة شفافية. ركّب فوق خلفيتين متعاكستين.
-- **هاتف** احفظ نسبة الشاشة وزمن التسجيل. تأكد من وضوح الكتابة عند أقصى ميل.
+## Proposed [archive and history](recipes-archive-and-history.md)
 
-## أرشيف وتاريخ مقترحان — [الأمثلة](recipes-archive-and-history.md)
+For layered photographs fill newly exposed regions and test the maximum move. Protect newspaper headlines and dates from texture. Match footage timing and aspect before adding vintage display effects. Verify positions and chronology on strategy tables. Use credible elevation data for real terrain flights.
 
-- **صورة بطبقات** افصل الأعماق واستكمل المناطق المحجوبة بحذر. اختبر حركة قصيرة من الطرفين وافصح عن إعادة البناء.
-- **صحيفة** ثبّت العنوان والتاريخ واجعل ملمس الورق قابلًا للتصديق. ميّز إعادة التمثيل عن الوثيقة.
-- **تلفاز قديم** طابق زمن اللقطة ونسبة العرض، ثم أضف أثر الشاشة. افحص أن الفيديو يتقدم فعلًا.
-- **طاولة استراتيجية** استخدم مواقع ومراحل موثقة للأحداث الواقعية. راقب تقاطع القطع وتغطية الأسهم للخريطة.
-- **تحليق تضاريس** اعتمد بيانات ارتفاع للمواقع الحقيقية. قس الخلو فوق القمم وظهور العلامات.
+## Proposed [worlds and metaphors](recipes-worlds-and-metaphors.md)
 
-## عوالم واستعارات مقترحة — [الأمثلة](recipes-worlds-and-metaphors.md)
-
-- **مدينة ليلية** نوّع النوافذ حسب إشغال الطوابق ببذرة ثابتة. اختبر خامة مضيئة للبعيد ومصادر فعلية عند الحاجة لإلقاء الضوء.
-- **شبكة** اختر مسار نبضة واحدًا مع تدرج أحجام العقد. افحص وضوح نقطة الوصول.
-- **لولب علمي** راجع البنية والاتجاه بمصدر متخصص قبل التجميل. ميّز الرسم التوضيحي عن القياس.
-- **دومينو** عاير الفواصل على سلسلة قصيرة ثم احسب السلسلة الكاملة. اختبر متابعة الكاميرا لجبهة السقوط.
-- **رزم نقدية** اربط حجم الرزمة بقيمة معلنة. راجع تناسب الارتفاع مع المبلغ.
-- **غرفة مصغرة** استخدم إسقاطًا متوازيًا للدقة أو عدسة طويلة من بعيد لتقريبه. اختبر الإحساس بالمقياس عبر التركيز.
-- **خلفية دورية** اترك الوسط هادئًا للنص. أعد كل حركة إلى طورها وافحص الوصلة دورتين.
+Vary occupied windows by floor using a seed. Give a network pulse a single readable path and rank node sizes. Verify scientific helix structure against a subject reference. Test a short domino chain before a full solve. Tie stack height to a declared value. Choose orthographic accuracy or a deliberate perspective for miniature rooms. Keep looping backgrounds quiet behind type and test all channels across the seam.

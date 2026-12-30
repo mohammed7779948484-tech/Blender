@@ -1,24 +1,24 @@
-# البحث في واجهة Blender البرمجية
+# Offline Blender API lookup
 
-ابدأ من فهرس الأدوات والدوال المتاحة. حين تحتاج اسم أمر أو وحدة معامل أو منافذ عقدة، استعلم من مجلد studio-toolkit. لا يتطلب البحث اتصالًا أو مشروعًا أو تشغيل Blender.
+Start with the available operations. When you need the exact Python identifier, parameter units or node inputs, run these commands from studio-toolkit. Lookup works without a project, network connection or running Blender instance.
 
 ~~~powershell
-py -3 -B scripts/api.py --search "مصباح"
-py -3 -B scripts/api.py --search "توزيع عناصر على نقاط" --source geometry_nodes
+py -3 -B scripts/api.py --search "light source"
+py -3 -B scripts/api.py --search "instance objects on points" --source geometry_nodes
 py -3 -B scripts/api.py --symbol bpy.ops.mesh.primitive_cube_add --parameter size
 py -3 -B scripts/api.py --symbol bmesh.ops.bevel
-py -3 -B scripts/api.py --search "فتحة جدار"
+py -3 -B scripts/api.py --search "wall opening"
 py -3 -B scripts/api.py --symbol object.boolean_auto_difference
 py -3 -B scripts/search.py 58 --details
 py -3 -B scripts/api.py --check
 ~~~
 
-يستخدم البحث كلمات عربية وإنجليزية محددة. جرّب اسمًا إنجليزيًا أو رمزًا دقيقًا عند غياب النتائج. يعرض --symbol التوقيع أو خصائص الأمر والعقدة. استخدم --parameter عندما تكون معاملات الأمر مفهرسة كلٌّ على حدة. قد تتغير مقابس العقدة بتغيير وضعها. عند ظهور toolkit_row راجع صف الإضافة في الكتالوج وتحقق من توفرها وأثرها الفعلي في نسخة اختبار على جهازك.
+Search supports English and selected Arabic aliases. For ambiguous results use a precise English name or `--symbol` to inspect operator properties, methods or node definitions. Use `--parameter` when parameters are indexed individually. Sockets can vary with node mode. If a record includes `toolkit_row`, check the corresponding extension and prove the operation on a disposable local scene.
 
-## مصادر البيانات
+## Provenance
 
-يتحقق --check من بصمات 11 فهرسًا وعدد السجلات في كل فهرس. يحوي [سجل المصادر](api/provenance.json) الإصدارات والبصمات. السجلات الـ5,804 تشمل خصائص وطرقًا وعقدًا وتواقيع، ويختلف عددها عن عدد الأدوات القابلة للتشغيل.
+`--check` verifies fingerprints and record counts across 11 indexes. The [provenance file](api/provenance.json) records versions and hashes. The 5,804 records describe properties, methods, nodes and signatures. Many describe parts of a single operation.
 
-- استُخرج 4,960 رمزًا من نواة Blender و264 عقدة بإعداداتها الافتراضية من Blender 5.2.6 LTS على Linux. تأكد من تطابق الإصدار عند التنفيذ.
-- 410 تعريفات مختارة لـ BMesh وmathutils وbpy.data من [fake-bpy-module-5.2](https://pypi.org/project/fake-bpy-module-5.2/) بإصدار 20260730. راجع [رخصة MIT](api/fake-bpy-module-LICENSE.txt).
-- 170 تعريف أمر لست إضافات من فحص أقدم على 5.2.2 وارد في بيانات المستخدم. يعرض الفهرس الحالة المحلية unknown حتى يتأكد الوكيل من البيئة الحالية عبر أدوات الكتالوج. توجد في السجل حالات سابقة فشلت أو ألغيت. لا تُعامل ظهور الرمز كدليل على نجاحه.
+- Blender 5.2.6 LTS on Linux supplied 4,960 core symbols and 264 nodes in their default configurations. Check runtime compatibility.
+- The [fake-bpy-module-5.2](https://pypi.org/project/fake-bpy-module-5.2/) release 20260730 supplied 410 selected BMesh, mathutils and bpy.data definitions under its [MIT license](api/fake-bpy-module-LICENSE.txt).
+- An earlier user-supplied Blender 5.2.2 scan supplied 170 operators across six add-ons. Local status remains unknown until verified. Some historical runs failed or were canceled. A listed symbol alone cannot prove availability.

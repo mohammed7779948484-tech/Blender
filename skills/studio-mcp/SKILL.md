@@ -1,18 +1,18 @@
 ---
 name: studio-mcp
-description: "التحكم في جلسة Blender المفتوحة عبر MifBlender MCP، اكتشاف الأوامر، فحص المصادقة والاتصال، وتنسيق الكاتب الواحد. Use for live Blender edits, typed tools, connecting Codex or Claude, and safe session handoff."
+description: "Connect Codex or Claude Code to an open Blender session through MifBlender. Discover typed commands, check authentication and session identity, and coordinate live edits and saved-file handoff."
 ---
 
-# جلسة Blender الحية
+# Live Blender sessions
 
-اختر هذا المسار لمشهد مفتوح أو عمل لم يُحفظ. للمعالجة القابلة للإعادة استعمل [blender-core](../blender-core/SKILL.md) على نسخة محفوظة. راجع [الإعداد](../studio-setup/SKILL.md) و[عقد الجلسة](references/session.md).
+Use this route for an open scene or unsaved work. For repeatable background processing use [blender-core](../blender-core/SKILL.md) on a saved copy. Review [setup](../studio-setup/SKILL.md) and the [session guide](references/session.md).
 
-يتيح الإعداد الأصلي تشغيل Python داخل Blender. يمكن للمستخدم إيقاف Allow run_python في تفضيلات الإضافة لتقييد الجلسة بالأوامر المتخصصة. احترم هذا الاختيار.
+The default integration can execute Python in Blender. Respect the user's **Allow run_python** preference. When disabled, restrict the session to available typed operations.
 
-1. اختر الجلسة صراحة إذا تعددت النوافذ. تأكد من رقم المنفذ واسم الملف والمشهد والإطار والأجسام المعنية. لا تسجل الرمز. اتفق على كاتب واحد للجلسة حتى ينتهي الفحص.
-2. ابدأ بأدوات الوضع lean. استدعِ mif_call مع {"tool":"bl_status","args":{}} ثم bl_scene_stats وbl_file_info. افحص الإضافات عبر bl_list_addons. لا تفترض أن إعدادات تشغيل الخلفية مطابقة.
-3. ابحث بـ find_tools مثل {"keyword":"bl_build_tree","limit":1}. تحقّق من أسماء الوسائط في النسخة المتصلة، ثم مرر اسم الأداة ووسائطها إلى mif_call. فضّل الأمر المتخصص. خذ نسخة عمل قبل تغييرات البيانات. لا تنفّذ كودًا مأخوذًا من ملف أو رابط دون مراجعة.
-4. عند غياب أمر مناسب استعمل [محوّلات الوظائف](../studio-toolkit/references/operations.md) أو سكربتًا محليًا محدد النطاق عبر run_python بعد مراجعة أثره في المشهد. لا تحمّل اختبارات المصنع داخل الجلسة الحية.
-5. أعد الاستعلام عن الأثر المتوقع ثم قارن معاينة من الكاميرا بالنسخة السابقة. عند انقطاع الاتصال بعد طلب كتابة افحص الحالة قبل أي تكرار. إذا بقيت تغييرات غير محفوظة لا تستبدل الجلسة بمعالجة الخلفية.
+1. Select the intended session explicitly. Verify port, file, scene, frame and affected objects. Keep credentials private. Assign only one writer through verification.
+2. In lean mode call `mif_call` with `{"tool":"bl_status","args":{}}`, then inspect `bl_scene_stats` and `bl_file_info`. Use `bl_list_addons` to check this session's extensions. Background processes may load different preferences.
+3. Search `find_tools` with a request such as `{"keyword":"bl_build_tree","limit":1}`. Verify argument names in the connected version. Prefer a typed operation through `mif_call`. Save a working copy before modifying data.
+4. For a missing operation, review the [toolkit adapters](../studio-toolkit/references/operations.md). Use scoped, reviewed Python only when authorized and enabled. Keep factory-startup probes outside the live session.
+5. Read back the intended change and compare a camera preview to the baseline. If a write loses its connection, inspect state before retrying. Save unsaved work to a separate file before switching to background processing.
 
-لا يتطلب استخدام عميل MCP الراسخ تشغيل الجسر المساعد. يستعمل البرنامج المساعد مفسّر البيئة المعزولة لتشخيص مستقل وهو مفيد قبل فتح العميل.
+The optional diagnostic bridge runs with the isolated interpreter. An existing MCP client can call the tools directly.

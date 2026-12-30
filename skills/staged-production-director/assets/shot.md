@@ -1,34 +1,34 @@
-# بطاقة لقطة لدى المدير
+# Director's shot brief
 
-- اسم اللقطة، الفكرة في جملة، أين تقع العين أولًا وما الذي يتغير؟
-- مرجع البداية واللحظة الأوضح والنهاية، مصدر كل مرجع وحالته (مقترح، اختاره المدير، اعتمده المستخدم).
-- مدة، معدل إطارات، نطاق شامل، أبعاد واتجاه، وجهة عرض، صوت أو صمت، شفافية، وقت متاح.
-- البطل وحجمه وموضعه، المقدمة والوسط والخلفية، اتجاه الضوء والألوان والثوابت عبر السلسلة.
-- موضع الكاميرا وحجم المستشعر ومجال الرؤية، الحركة ودافعها، نقطة التركيز.
-- النص الحرفي والخط والهوامش ومدة القراءة. مصادر الأرقام والأصول وحقوق الاستعمال.
-- ملف المصدر المحمي ونسخة العمل والوحدات والزمن ومهارة التنفيذ المتاحة.
+- Shot name, one-sentence viewer takeaway, first point of attention and visible change
+- Opening, hero and closing references, sources and status (proposed, director-selected or user-approved)
+- Duration, frame rate, inclusive range, resolution, orientation, destination, sound, transparency and time budget
+- Hero size and placement, foreground, middle distance, background, light direction, palette and continuity locks
+- Camera position, sensor fit, field of view, motivated movement and focus target
+- Exact copy, font, safe margins and reading time. Record sources and rights for data and assets.
+- Protected source, working copy, units, timing and available implementation skills
 
-| الزمن أو الإطارات | أين ينظر المشاهد | ما يتحرك وما يثبت | الخطر | الدليل المطلوب |
+| Time or frames | Viewer attention | Motion and locks | Risk | Required evidence |
 |---|---|---|---|---|
-| افتتاح | | | | |
-| انتقال | | | | |
-| لحظة حاسمة | | | | |
-| نهاية | | | | |
+| Opening | | | | |
+| Transition | | | | |
+| Decisive moment | | | | |
+| Ending | | | | |
 
-- اكتب ما يجب أن تطابقه العينة وما يمكن تغييره، واذكر مسارات المصدر والمعاينة والتصدير.
+Record the required match, permissible differences and source, preview and export paths.
 
-## سجل الضوء والمرجع
+## Light and reference plan
 
-| المصدر أو المرجع | وظيفته المحددة | ما يثبت أثره | ما يجب ألا يتغير |
+| Source | Specific purpose | Observable effect | What stays locked |
 |---|---|---|---|
-| صورة التكوين | | | |
-| مرجع اللون | | | |
-| الضوء الرئيسي | | | |
-| تعبئة أو حافة عند الحاجة | | | |
+| Composition reference | | | |
+| Color reference | | | |
+| Key light | | | |
+| Fill or rim if needed | | | |
 
-## قرار الاختبار
+## Test design
 
-- اسم العنصر المطلوب كاملًا وأسماء أجزائه الحرجة، نطاق ظهوره، الهامش لكل طرف، والحجب المتعمّد.
-- الفرضية المراد عزلها، متغيّر واحد للتجربة، نسخة المقارنة ونتيجة المشاهدة.
-- حاجز الانتقال المتفق عليه مع المستخدم إن وُجد، وصاحب قرار الاعتماد.
-- تقدير زمن عينة خفيفة ومتوسطة وثقيلة، والمساحة المتاحة ومواصفات النسخة المصدّرة المقاسة.
+- Full subject and critical part names, visible range, margins per edge and intentional occlusions
+- Hypothesis, single variable, comparison version, observed result and acceptance criterion
+- Requested approval points and decision owner
+- Measured cost of light, typical and heavy frames, available storage and actual export properties

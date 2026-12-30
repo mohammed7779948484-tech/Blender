@@ -1,4 +1,4 @@
 interface:
-  display_name: تجميع المشهد
-  short_description: تجميع المشهد للأعمال السينمائية وفحص النتيجة في Blender
-  default_prompt: استخدم $scene-assembly من أجل تجميع المشهد، وتحقق من النتيجة على نسخة العمل.
+  display_name: "Scene Assembly"
+  short_description: "Organize large scenes, links and local overrides"
+  default_prompt: "Use $scene-assembly to organize large scenes, links and local overrides and return a comparison for the Production Director."
