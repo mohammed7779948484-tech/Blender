@@ -1,5 +1,5 @@
 {
-  "version": "5.0.0",
+  "version": "5.1.0",
   "skills": [
     "archviz",
     "blender-addon-development",
@@ -42,7 +42,6 @@
     "studio-mcp",
     "studio-setup",
     "studio-toolkit",
-    "studio-workflow",
     "vegetation-artist",
     "vehicle-artist"
   ]

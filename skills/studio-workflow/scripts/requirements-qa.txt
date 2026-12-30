@@ -1,6 +1,0 @@
-# Optional independent geometry checks in the host Python 3.12 environment.
-trimesh==5.2.6
-networkx==3.7
-numpy==2.3.5
-scipy==1.18.1
-shapely==2.2.0

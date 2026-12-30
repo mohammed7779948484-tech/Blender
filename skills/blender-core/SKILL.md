@@ -11,8 +11,6 @@ metadata:
 
 Supports Blender 5.2 LTS and 5.3. Prefer 5.3.1 for work in the 5.3 series. [Patch guidance](references/api-changes-5x.md#blender-531) covers differences from 5.3.0. Choose one execution path and load only the specialist relevant to the next decision.
 
-In Blender AI Studio, use [studio-workflow](../studio-workflow/SKILL.md) for indexed API parameter lookup or staged builds of saved scenes. Its index targets 5.2.6. Confirm availability, context and side effects in the active version before relying on an operator.
-
 Start with the output the user will inspect. Identify one visual priority and the measurable requirements. For example, a studio still needs a readable silhouette and controlled reflections. An exported asset needs a fresh import. Use the table below to pick one specialist. Open another when the task reaches that stage or the current result exposes a specific problem.
 
 ## Establish the target

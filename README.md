@@ -1,41 +1,32 @@
-# Blender AI Studio
+# Blender AI Studio 5.1
 
-منظومة مهارات لإخراج مشاهد Blender وتنفيذها ومراجعتها مع Codex وClaude Code. يجمع الإصدار الخامس 44 مهارة، منها مدير الإنتاج و28 تخصصًا تنفيذيًا و11 تخصصًا فنيًا، إضافة إلى الإعداد والاتصال ومكتبة الأدوات ومهارة تشغيل المشاريع على مراحل.
+تعمل المهارات الـ43 مع Codex وClaude Code على Windows. يبدأ الوكيل من [مدير الإنتاج](skills/staged-production-director/SKILL.md) و[خريطة التخصصات](skills/staged-production-director/references/routing.md). يختار طريقة العمل حسب طلبك ويعطي المنفذ مهمة واحدة بعد كل مراجعة. يبقى المشروع على بنية الاستوديو التي استُخدمت في الإصدار الرابع.
 
-[دليل التثبيت على Windows](skills/studio-setup/references/start-ar.md) · [منهجية المدير](skills/staged-production-director/SKILL.md) · [خريطة التخصصات](skills/staged-production-director/references/routing.md) · [تقرير الاختبارات](skills/studio-toolkit/references/validation.md) · [المصادر والتراخيص](skills/studio-setup/references/sources.md)
+[البدء على Windows](skills/studio-setup/references/start-ar.md) · [دليل التثبيت المرئي](skills/studio-setup/references/start-ar.html) · [فهرس الأدوات](skills/studio-toolkit/references/catalogue-ar.html) · [المصادر](skills/studio-setup/references/sources.md)
 
-## الجديد في V5
+![مثال المترو](skills/studio-toolkit/examples/Orbit.png)
 
-يحفظ [studio-workflow](skills/studio-workflow/SKILL.md) مواصفات المشروع وخطة التنفيذ ونقاط الحفظ، ويعيد فحص التغييرات عند الاستئناف. يستفيد من كتالوج الأدوات ويتيح بحثًا محليًا في 5,804 سجلات. جرّب المصباح أو المكتب أو المتجر حسب نوع العمل.
+## الإصدارات في Git
 
-[دليل الوكيل والأوامر](skills/studio-workflow/references/operations-ar.md) · [تقرير الدمج المصوّر](skills/studio-workflow/references/review-ar.html) · [مراجعة المشروع القديم](skills/studio-workflow/references/foundation-review.md) · [نتائج V5 وحدودها](skills/studio-workflow/references/validation.md)
+| الوسم | المحتوى |
+|---|---|
+| v4.0.0 | حزمة الاستوديو الأصلية بمهاراتها الـ43 |
+| v5.0.0 | تجربة مستقلة تضمنت مشغّل studio-workflow والقوالب. احتفظ بها عند الحاجة إلى متابعة مشروع سابق يستخدم .blskill. |
+| v5.1.0 | الإصدار الخامس المبني على طريقة الاستوديو الأصلية، مع المزايا المدمجة في المهارات الحالية. |
 
-![المصباح من مثال Halo](skills/studio-workflow/references/images/halo.png)
+لفتح V4 بجانب أحدث إصدار مع الاحتفاظ بالتعديلات الحالية، نفّذ من داخل مستودع Git الأمر التالي. اختر مسارًا غير موجود للنسخة الإضافية.
 
-## التطوير
+~~~powershell
+git worktree add --detach ../Studio-V4 v4.0.0
+git diff --stat v4.0.0 v5.1.0 -- skills
+~~~
 
-يحفظ الوسم `v4.0.0` ملفات الحزمة الأصلية كما وُزّعت. نطوّر على `main` ونستخدم فرعًا لكل تحسين مستقل. يمكن مقارنة التغييرات بالنسخة الأولى في أي وقت.
+إذا حمّلت ملف Git بصيغة bundle فأنشئ المستودع أولًا. لا يحتوي ملف ZIP على تاريخ Git.
 
-```powershell
-git switch -c feature/camera-review
-git diff --stat v4.0.0
-```
+~~~powershell
+git clone .\Blender-AI-Studio-v5.1.bundle Blender-AI-Studio
+~~~
 
-ضع كل تعديل داخل المهارة المسؤولة عنه. عند إضافة مهارة أو أداة جديدة حدّث قائمة المهارات في `skills/studio-setup/references/distribution.json` والاختبارات، وحدّث خريطة التخصصات أو الفهرس حسب الحاجة. افصل تقارير التجارب المحلية وملفات المشاريع عن أمثلة الإصدار المعتمدة.
+لفتح التجربة السابقة في مجلد مستقل استخدم `git worktree add --detach ../Studio-V5-legacy v5.0.0`. المسار الذي تشغله أو تربطه بالعميل هو الذي يحدد الإصدار المستخدم. لا يلزم تغيير أي ملف في المشروع عند المقارنة. وتظل ملفات عملك ومشاهدك خارج مستودع المهارات. افصل نسخها الاحتياطية عن إصدارات المنظومة.
 
-## اختبار التغييرات
-
-شغّل اختبارات الحزمة من جذر المستودع باستخدام Python 3.11 أو أحدث. لفحص مثال المترو أيضًا، عيّن متغير البيئة `BLENDER_EXE` إلى مسار ملف Blender التنفيذي قبل تشغيل الاختبارات.
-
-```powershell
-py -3 -B skills/studio-setup/tests/test_bundle.py
-py -3 -B skills/studio-workflow/scripts/tests/test_contract.py
-py -3 -B skills/studio-workflow/tests/test_workflow.py
-git status --short
-```
-
-لإنشاء حزمة توزيع من الملفات المسجلة في النسخة الحالية، يُستخدم الأمر التالي مع اسم ملف جديد لكل إصدار.
-
-```powershell
-git archive --format=zip --prefix=Blender-AI-Studio/ --output=../Blender-AI-Studio-dev.zip HEAD
-```
+لتطوير ميزة جديدة أنشئ فرعًا من main واحفظ كل تغيير مستقل في commit. لا تغيّر وسوم الإصدارات المنشورة. حدّث قائمة التوزيع والاختبارات عند إضافة مهارة. شغّل الاختبارات من جذر المستودع باستخدام Python 3.11 أو أحدث، واضبط BLENDER_EXE لفحص مثال المترو.

@@ -24,7 +24,7 @@ class Bundle(unittest.TestCase):
 
     def test_inventory(self):
         names = [p.parent.name for p in ROOT.glob("*/SKILL.md")]
-        self.assertEqual(len(names), 44)
+        self.assertEqual(len(names), 43)
         self.assertEqual(sum(name.startswith("blender-") for name in names), 28)
         for name in names:
             content = (ROOT / name / "SKILL.md").read_text("utf-8")
@@ -33,7 +33,6 @@ class Bundle(unittest.TestCase):
             self.assertIn("description:", content)
             self.assertTrue((ROOT / name / "agents/openai.yaml").exists())
             if name not in (
-                "studio-workflow",
                 "studio-toolkit",
                 "studio-mcp",
                 "studio-setup",
