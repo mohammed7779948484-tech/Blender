@@ -3,7 +3,7 @@
 import argparse, json, subprocess, sys
 from pathlib import Path
 from catalogue import rows, output
-from api_terms import catalogue_terms
+from lookup import note, rank
 
 p = argparse.ArgumentParser()
 p.add_argument("query", nargs="?", default="")
@@ -40,26 +40,29 @@ for f in a.report:
         if r.get("reason") in ("ui", "external", "hold", "reference"):
             continue
         status[r["row"]] = r
-q = a.query.casefold()
-# Preserve literal API names and support translated keywords in mixed queries.
-terms = catalogue_terms(q)
-matches = []
+q = a.query.strip()
+entries = []
 for t in rows():
     if a.route and a.route != t["route"]:
         continue
-    if q.isdigit():
-        if str(t["row"]) != q:
-            continue
-    else:
-        fields = " ".join(
-            str(t.get(c, ""))
-            for c in ("name", "description", "call", "domain", "module")
-        ).casefold()
-        if not all(any(term in fields for term in group) for group in terms):
-            continue
-    r = status.get(t["row"], {})
-    if a.passed and r.get("status") != "passed":
+    if q.isdigit() and str(t["row"]) != q:
         continue
+    if a.passed and status.get(t["row"], {}).get("status") != "passed":
+        continue
+    entries.append(t)
+ranked = rank(
+    entries,
+    "" if q.isdigit() else q,
+    lambda t: (
+        " ".join(str(t.get(c, "")) for c in ("name", "domain", "module")),
+        " ".join(str(t.get(c, "")) for c in ("description", "call")),
+    ),
+)
+if q and (message := note(ranked, "the upstream inventory with --projects")):
+    print(message, file=sys.stderr)
+matches = []
+for t, _ in ranked:
+    r = status.get(t["row"], {})
     if a.details:
         matches.append(dict(t, local=r))
     else:

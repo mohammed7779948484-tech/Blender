@@ -260,6 +260,29 @@ class Bundle(unittest.TestCase):
         self.call(TOOLKIT / "scripts/install.py", "210")
         self.call(TOOLKIT / "scripts/ui/verify.py", "--all")
 
+    def test_task_queries(self):
+        search = TOOLKIT / "scripts/search.py"
+
+        def find(query, *args):
+            return [r[0] for r in json.loads(self.call(search, query, *args))]
+
+        # Ordinary briefs must reach the tool that performs the work.
+        for query, row in {
+            "scatter trees": 72,
+            "product lighting": 210,
+            "walk cycle": 17,
+            "دورة مشي": 17,
+            "vehicle": 201,
+            "car rig": 201,
+            "glass bottle": 11,
+            "زجاج": 11,
+            "create a building facade": 205,
+        }.items():
+            self.assertIn(row, find(query)[:8], query)
+        self.assertEqual(find("tree")[:3], [71, 72, 98])
+        self.assertEqual(find("scatter trees", "--route", "hold"), [])
+        self.assertEqual(find("zeppelin"), [])
+
     def test_skill_references(self):
         """Guides may name only bundled skills, including outside Markdown links."""
         names = {p.parent.name for p in ROOT.glob("*/SKILL.md")}
