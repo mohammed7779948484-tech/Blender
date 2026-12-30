@@ -1,6 +1,6 @@
 # Resume a production project
 
-Read the request, shot brief, `briefs/continuity.json` and last accepted file. Verify the scene and frame before editing. In the [review log](../assets/review-log.md), separate the visual goal from the technique. To clarify a glass edge, test side lighting or a camera angle change individually. Keep simple edits lightweight.
+Read the request, shot brief, `briefs/continuity.json` and last accepted file. Verify the scene and frame before editing. In the [review log](../assets/review-log.md), separate the visual goal from the technique. To clarify a glass edge, test side lighting or a camera angle change individually. Keep simple edits lightweight. A direct edit can use one check without a new template, a fixed number of stages or the optional tracking script.
 
 ## Optional file tracking
 

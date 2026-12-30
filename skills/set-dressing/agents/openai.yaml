@@ -1,4 +1,4 @@
 interface:
   display_name: "Set Dressing"
   short_description: "Place narrative prop clusters and preserve clear paths"
-  default_prompt: "Use $set-dressing to place narrative prop clusters and preserve clear paths and return a comparison for the Production Director."
+  default_prompt: "Use $set-dressing to arrange props around believable activity. Show the pedestrian route and the nearest camera pass. Send the evidence to the Production Director."

@@ -1,6 +1,6 @@
 ---
 name: realistic-style
-description: Photorealistic AAA art direction for Blender including photogrammetry cleanup, real-world scale, high-poly workflows, PBR accuracy, and scan optimization. Use for cinematic and AAA game realism.
+description: Photorealistic art direction for Blender including photogrammetry cleanup, real-world scale, high-poly workflows, PBR accuracy, and scan optimization. Use for cinematic and AAA game realism.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -15,11 +15,11 @@ metadata:
 
 ## Shot decision
 
-Establish primary proportions and contact, then secondary construction and tertiary wear. Connect scratches, fading and grime to use and exposure.
+Read the shot at three scales. Establish proportions, contact and cast shadows in the large forms first. Check how the parts were manufactured and joined. Add local wear only where use or exposure explains it, such as a rubbed door edge.
 
-**Acceptance test.** Hide dirt layers. If the object loses credibility, correct scale, joints or support before adding surface noise.
+**Acceptance test.** Hide the dirt layers. If the object loses its sense of mass, correct shadows, tonal gradients, scale, joints and support before adding surface noise.
 
-For implementation, consult [blender-asset-qa](../blender-asset-qa/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
+For implementation, consult [blender-asset-qa](../blender-asset-qa/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
 Physically accurate materials. Real-world scale. High-poly to baked low-poly pipeline. AAA standards.
 

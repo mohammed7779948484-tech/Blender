@@ -15,11 +15,11 @@ metadata:
 
 ## Shot decision
 
-Use a known doorway, tile size and human reference to establish scale. Lock the horizon and test vertical lens shift before tilting the camera.
+Measure door height and tile width against a human reference. Lock the horizon. For a level architectural view, try vertical lens shift before tilting the camera.
 
-**Acceptance test.** Compare upright joints at the center and edges. Keep convergence only when it supports the intended view.
+**Acceptance test.** Compare a central column with one near the edge and check the legibility of material joints. During a deliberate aerial descent, document the intended convergence of verticals.
 
-For implementation, consult [blender-scene-setup](../blender-scene-setup/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
+For implementation, consult [blender-scene-setup](../blender-scene-setup/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
 Real-world scale architecture. Clean cameras. Believable materials. Delivery stills.
 

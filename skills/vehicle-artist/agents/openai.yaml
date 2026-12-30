@@ -1,4 +1,4 @@
 interface:
   display_name: "Vehicle Design"
   short_description: "Build vehicle proportions, panels and wheel assemblies"
-  default_prompt: "Use $vehicle-artist to build vehicle proportions, panels and wheel assemblies and return a comparison for the Production Director."
+  default_prompt: "Use $vehicle-artist to set vehicle proportions, panel transitions and axle positions. Return three views and a reflection test. Send the evidence to the Production Director."

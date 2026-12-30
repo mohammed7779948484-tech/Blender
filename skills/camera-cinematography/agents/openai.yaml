@@ -1,4 +1,4 @@
 interface:
   display_name: "Cinematography"
   short_description: "Design lens choices, framing and motivated camera moves"
-  default_prompt: "Use $camera-cinematography to design lens choices, framing and motivated camera moves and return a comparison for the Production Director."
+  default_prompt: "Use $camera-cinematography to choose the lens, framing and camera move for this reveal. Return a timed preview and identify any occlusion. Send the evidence to the Production Director."

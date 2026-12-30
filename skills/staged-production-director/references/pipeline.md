@@ -12,9 +12,15 @@ Answer seven questions from the brief and available assets. Ask only for missing
 6. What new information does the camera move reveal?
 7. What exact text appears, and how long can the viewer read it?
 
-Break a reference into proportions, positions and directions. Separate intended traits from incidental defects. A **style frame** sets visual language. A **hero frame** captures the decisive moment. One image can do both. Use multiple states for a page turn or a move from rooftop to street. Work with supplied material, a sketch or a precise frame description. Respect requested approval points and record who made each decision.
+Break a reference into proportions, positions and directions. Separate intended traits from incidental defects. A **style frame** sets visual language. A **hero frame** captures the decisive moment. One image can do both. Use multiple states for a page turn or a move from rooftop to street. Work with supplied material, a sketch or a precise frame description. Use available resources and avoid assuming that a paid service is part of the brief. Respect requested approval points and record who made each decision.
 
 > At roof height, a burgundy car occupies one quarter of the frame width on the right third. A curb crosses the lower left. Facades lead to a cool, distant junction. Low backlight from camera left outlines the roof. Tires remain legible in shadow. Dry asphalt carries a faint reflection. The bakery sign reads clearly in the upper right. Focus favors the car while preserving street depth.
+
+For the original Arabic sign, use the exact source string. This Python literal decodes to the Arabic word for “the bakery” and keeps the English brief unambiguous.
+
+~~~python
+bakery_sign = "\u0627\u0644\u0645\u062e\u0628\u0632"
+~~~
 
 Measure the car's projected width, compare a post shadow with the key direction, read the sign at delivery size and check the junction remains visible. Test motion separately.
 
@@ -42,6 +48,6 @@ The numbers describe dependencies for the director. Skip resolved decisions, spl
 - **Still image.** Lock the view early. A parked vehicle needs no driving rig.
 - **Existing city.** Match a reference frame and solve the missing work. If road elevation changes, retest contact, suspension, camera clearance and dependent caches. Preserve the facades.
 - **Exploded product.** Confirm part separation and local axes before animating. Reserve label space in layout and attach leader lines after motion.
-- **Data visualization.** Validate values, projection and scale first. Lock the camera if movement would distort the comparison.
+- **Data visualization.** Validate values, projection and scale first. Lock the camera if movement would distort the comparison. For consecutive shots, compare the last frame of the outgoing shot with the first frame of the incoming shot side by side.
 - **Reference match.** Fix the target framing and scale before refining surfaces. Reopen any dependent decision when its input changes.
 - **Simulation-led action.** Test a small solve, establish impact timing and design the camera around it. Bake the final cache only after input changes stop.

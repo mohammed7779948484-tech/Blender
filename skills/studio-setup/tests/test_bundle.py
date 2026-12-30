@@ -105,6 +105,49 @@ class Bundle(unittest.TestCase):
             [str(step) for step in range(1, 13)],
         )
 
+    def test_director_examples_and_techniques(self):
+        refs = ROOT / "staged-production-director/references"
+        groups = (refs / "patterns.md").read_text("utf-8").split("\n## ")[1:]
+        # Keep each shot pattern independently addressable, including untested ideas.
+        minimums = {
+            "documentary": 3,
+            "case-file-series": 7,
+            "astronaut-and-puppet": 3,
+            "ui-widgets": 4,
+            "maps-and-data": 6,
+            "product-and-brand": 6,
+            "archive-and-history": 5,
+            "worlds-and-metaphors": 7,
+        }
+        for recipe, minimum in minimums.items():
+            matches = [group for group in groups if f"(recipes-{recipe}.md)" in group]
+            self.assertEqual(len(matches), 1, recipe)
+            labels = re.findall(r"^- \*\*(.+?)\*\*", matches[0], re.M)
+            self.assertGreaterEqual(len(set(labels)), minimum, recipe)
+        briefs = (refs / "motion-briefs.md").read_text("utf-8")
+        self.assertEqual(len(re.findall(r"^## ", briefs, re.M)), 12)
+        terms = (refs / "terms.md").read_text("utf-8")
+        example = terms.split("\n## ")[1]
+        for technique in (
+            "Noise Displacement",
+            "PBR Materials",
+            "Normal Maps",
+            "Planar Reflections",
+            "GPU Instancing",
+            "Raycast Suspension",
+            "Inverse Kinematics",
+            "Cloth Simulation",
+            "GPU Particles",
+            "Volumetric Clouds",
+            "Fractal Lightning",
+            "Voronoi Fracture",
+        ):
+            self.assertIn(technique, example)
+        glossary = (refs / "production-language.md").read_text("utf-8")
+        # A smooth camera transition needs both velocity and acceleration checks.
+        for term in ("C¹ Continuity", "C² Continuity"):
+            self.assertIn(term, glossary)
+
     def test_english_studio_material(self):
         # User projects, query aliases and multilingual fixtures stay out of this check.
         paths = [ROOT.parent / name for name in ("README.md", "AGENTS.md", "CLAUDE.md")]

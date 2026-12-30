@@ -15,11 +15,11 @@ metadata:
 
 ## Shot decision
 
-For a move from overhead to street level, choose the moment a landmark becomes visible. Descend past lamp height at a fixed focal length before adding any zoom.
+Choose the camera position for what it reveals. On a descent from above a street to lamp height, test a fixed focal length first. Change focal length only if framing needs adjustment after the perspective is established.
 
-**Acceptance test.** Review the opening, closest pole crossing and final composition. Check screen direction, eyelines, clearance and the reveal at playback speed.
+**Acceptance test.** Inspect the opening, the closest pass beside the poles and the final composition. Play the entire move at delivery speed. Check for sudden turns, broken sightlines, inconsistent screen direction, poor clearance or a mistimed reveal.
 
-For implementation, consult [blender-camera-framing](../blender-camera-framing/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
+For implementation, consult [blender-camera-framing](../blender-camera-framing/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
 Intentional framing. Lens language. Motivated camera moves. Shot-ready cameras.
 

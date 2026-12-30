@@ -15,11 +15,11 @@ metadata:
 
 ## Shot decision
 
-Measure tree height in meters, lock the distribution seed and exclude tracks and walks. Reserve real branches for near views and instance distant plants.
+Establish a single tree with a clear silhouette at real scale in meters. Lock the seed, exclude tracks and walkways and reserve modeled branches for near views. Use linked instances in the distance.
 
-**Acceptance test.** Check the plan view for repeated patterns. Inspect root contact, canopy clearance and sign occlusion from ground level.
+**Acceptance test.** Check shadows and root contact from ground level. Inspect the plan view for repeated patterns. Follow the camera through the shot to catch floating roots, canopy conflicts and obscured signs.
 
-For implementation, consult [blender-geometry-nodes](../blender-geometry-nodes/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
+For implementation, consult [blender-geometry-nodes](../blender-geometry-nodes/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
 Believable plants. Card efficiency. Wind-ready pivots. Canopy LODs.
 

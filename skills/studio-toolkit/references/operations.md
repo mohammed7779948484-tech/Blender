@@ -8,7 +8,7 @@ py -3 scripts/execute.py examples/street.json --out D:\Shots\Street-v01.blend
 py -3 scripts/execute.py examples/panel.json --input D:\Shots\Street-v01.blend --out D:\Shots\Street-v02.blend
 ~~~
 
-The third example requires a verified installation of row 210. In a JSON recipe, order operations by dependency. A new scene uses meters, linear light and 24 fps by default.
+The third example requires a verified installation of row 210. In a JSON recipe, order operations by dependency. A new scene uses meters, scene-linear RGB values and 24 fps by default.
 
 ~~~json
 [
@@ -38,7 +38,7 @@ The third example requires a verified installation of row 210. In a JSON recipe,
 
 ## Direct Blender Python
 
-Add the trusted scripts directory to the import path and call the intended function. Use unique names. Avoid rerunning initialization on an accepted scene. Deliberately enter Object Mode before creation. Keep `recipe_worker` out of the live session.
+Add the trusted scripts directory to the import path and call the intended function. Use unique names. Avoid rerunning initialization on an accepted scene. If Blender is in Edit Mode or Pose Mode, preserve any work in progress and switch deliberately to Object Mode before creating objects. Keep `recipe_worker` out of the live session.
 
 ~~~python
 import sys
@@ -53,7 +53,7 @@ bay = st.window(name="BayWest", width=2.2, height=1.6, panes=3)
 assert len(bay.children) == 7
 ~~~
 
-Inspect the implementation in `scripts/studio_tools/` for exact parameters. Test new reusable functions with a small deterministic example and measure the evaluated result. Keep probe setup separate from project code.
+Inspect the implementation in `scripts/studio_tools/` for exact parameters. Test new reusable functions with a small deterministic example and measure the evaluated result. Keep probe setup separate from project code. The scripts under `scripts/probes/` use their own temporary scenes and may depend on the factory cube. Import production operations from `studio_tools` rather than reusing a test as an adapter.
 
 ## Recheck Orbit
 

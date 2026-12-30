@@ -17,13 +17,13 @@ Read the [repository overview](README.md). Work on the studio in this checkout, 
 
 ## Authoring conventions
 
-Write skills, references, agent instructions, templates, interface metadata, code comments and catalogue entries in professional English. Use official Blender labels and exact Python identifiers. Explain each production term by the decision it informs, the action to take and the evidence to check. Keep identifiers stable. Preserve user-supplied artwork, names, quotations and multilingual search aliases. Reply in the user's preferred language.
+Write skills, references, agent instructions, templates, interface metadata, code comments and catalogue entries in professional English. Use official Blender labels and exact Python identifiers. Explain each production term by the decision it informs, the action to take and the evidence to check. Keep identifiers stable. When revising or translating guidance, compare the source and revision by task, prerequisite, example, measurement, failure condition and fallback. Preserve independent examples and the scope of each test. Verify code blocks and links. Keyword counts alone cannot establish that the technical meaning survived. Preserve user-supplied artwork, names, quotations and multilingual search aliases. Reply in the user's preferred language.
 
 ## Produce a shot
 
 1. Read the project's instructions, `studio.json` and `briefs/continuity.json`. Inspect a copy of the last accepted scene. For a new workspace run `py -3 skills/studio-setup/scripts/project.py MyShot` and work at the printed path.
 2. Record the brief and constraints in `briefs/`. Split `src/` by responsibility. Save working scenes under `scene/` or `shots/`, previews in `previews/`, measurements in `reports/` and verified deliverables in `delivery/`.
-3. Search existing tools before writing custom code. Test the chosen operation on a copy. Verify a live connection separately. Keep one writer per scene and save a new snapshot before switching to background work.
+3. Search existing tools before writing custom code. Test the chosen operation on a copy. Verify the live MCP connection separately. Keep one writer per scene and save a new snapshot before switching to background work.
 4. Define one visible or measurable change. When delegation is authorized, send only the current assignment, inputs, constraints and acceptance test. Inspect the result yourself before deciding what comes next. Apply the same review loop when working alone.
 5. Compare the preview against the baseline. Play motion at delivery speed. Update the continuity record with accepted work, locks, evidence and the next task. Reopen the deliverable and report paths, checks and limitations.
 
@@ -33,4 +33,4 @@ Write skills, references, agent instructions, templates, interface metadata, cod
 - Read the owning skill, scripts and tests. Extract reusable techniques from examples. Keep project assets and scene-specific assumptions in the production workspace. Verify provenance and licenses before importing code.
 - For a new skill, add `skills/<name>/SKILL.md` and `agents/openai.yaml`, then update the [manifest](skills/studio-setup/references/distribution.json), routing guide, inventory tests and documentation. Test project templates on a new workspace and on one with custom rules.
 - Run `python -B skills/studio-setup/tests/test_bundle.py`, `python -B skills/studio-setup/tests/test_native.py` and `git diff --check` from the repository root. On Windows use `py -3`. Set `BLENDER_EXE` for Blender checks. Verify changed operations directly and report skipped checks.
-- Review and commit only intended changes. Exclude secrets, personal configuration and generated project data. Keep published tags intact. Match the README and manifest versions, then test the extracted archive before release.
+- Review and commit only intended changes. Use separate commits for independent changes. Exclude secrets, personal configuration and generated project data. Keep published tags intact. Match the README and manifest versions, then test the extracted archive before release.

@@ -1,6 +1,6 @@
 # Varenne Drive visual review
 
-The camera descends from the rooftops to follow the red car. The city already exists. Load a working copy and inspect newly exposed backs, roofs and traffic space before adding detail. Define the path before its speed profile. The measurements below come from this production.
+The camera descends from the rooftops to follow the red car. The city already exists. Load a working copy and inspect newly exposed backs, roofs and traffic space before adding detail. Define the path before its speed profile. Correct an invalid trajectory at its source. Preserve the approved road geometry. The measurements below come from this production.
 
 | Requirement | Technique | Evidence |
 |---|---|---|
@@ -38,4 +38,4 @@ Compare the gray car on the right and the depth of its rear light panel. The ima
 
 ## What did the audience receive?
 
-The saved scene was configured for 1536 × 648. The measured preview was 768 × 324, eight seconds at 24 fps. Report both. If the larger size was promised, render and verify it before delivery. A reduced preview can establish movement and composition only.
+The saved scene was configured for 1536 × 648. The measured preview was 768 × 324, 8 seconds at 24 fps. Report both. If the larger size was promised, render and verify it before delivery. A reduced preview can establish movement and composition only.

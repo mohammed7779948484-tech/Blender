@@ -1,13 +1,13 @@
 ---
 name: studio-toolkit
-description: "Find, test and use Blender APIs, libraries, add-ons and scene recipes before writing custom bpy code. Use for geometry, materials, animation, lighting, vehicles, scattering and reusable automation."
+description: "Find, test and use Blender APIs, libraries, extensions, add-ons and scene recipes before writing custom bpy code. Use for geometry, materials, animation, lighting, vehicles, scattering and reusable automation."
 ---
 
 # Studio Toolkit
 
 [Searchable catalogue](references/catalogue.html) · [Test evidence and limitations](references/validation.md)
 
-Start with the intended visible change and the required execution context. Search by name, task or row. Read requirements, acceptance criteria and fallback. Test the smallest suitable operation on a disposable example in the target environment. Consult [operations](references/operations.md) and [installation policy](references/catalogue.md) as needed.
+Start with the intended visible change and the required execution context. Search by name, task or row number. Selected Arabic keywords are also supported. Read requirements, acceptance criteria and fallback. Test the smallest suitable operation on a disposable example in the target environment. Consult [operations](references/operations.md) and [installation policy](references/catalogue.md) as needed.
 
 For Python names or parameters, use [local API lookup](references/api.md). Try `py -3 -B scripts/api.py --search "light source"` and inspect the exact symbol. Confirm compatibility with the actual runtime.
 

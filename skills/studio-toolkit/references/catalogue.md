@@ -1,6 +1,6 @@
 # Selecting and verifying a capability
 
-The original 148 entries cover Blender operations, libraries, add-ons and external processes. Ten additional candidates and 13 connection references bring the total to 171. Search by name or original row number. Gaps in row numbers are intentional.
+The original 148 entries cover Blender operations, libraries, add-ons and external processes. Ten additional candidates and 13 connection references bring the total to 171. Search by name or original row number. Gaps in row numbers are intentional. The numbers identify records and convey no priority. Tool totals in connection descriptions are historical source claims. Discover the tools actually registered in the current session.
 
 | Route | Count | How to use it |
 |---|---:|---|

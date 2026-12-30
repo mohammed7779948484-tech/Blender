@@ -1,4 +1,4 @@
 interface:
   display_name: "Realism Review"
   short_description: "Check scale, physical contact and plausible wear"
-  default_prompt: "Use $realistic-style to check scale, physical contact and plausible wear and return a comparison for the Production Director."
+  default_prompt: "Use $realistic-style to review scale, contact, construction and wear. Return a comparison that isolates the first cause of lost realism. Send the evidence to the Production Director."

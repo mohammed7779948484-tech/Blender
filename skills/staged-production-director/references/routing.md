@@ -9,7 +9,7 @@
 | Story and reading time | camera-cinematography, blender-video-editing | Timed boards showing when each idea becomes clear |
 | Layout | archviz, scene-assembly, blender-scene-setup, blender-environment-kits | Dimensions, depth layers, clear paths and sightlines |
 | Previsualization | blender-animation, blender-camera-framing | Proxy movement and critical occlusions |
-| Hero and props | vehicle-artist, prop-artist, blender-hardsurface-modeling, blender-sculpting | Front, side and three-quarter silhouettes with joint positions |
+| Hero and props | vehicle-artist, prop-artist, blender-hardsurface-modeling, blender-sculpting | A silhouette from each of three views (front, side and three-quarter) with joint positions |
 | Set dressing | set-dressing, vegetation-artist, blender-geometry-nodes | Density layers, exclusions and reproducible seed |
 | Surface response | lookdev, blender-pbr-materials, blender-retopology-uv, blender-texture-baking | Neutral and scene lighting comparison, UV checks for mapped textures |
 | Deformation and interaction | blender-character-rigging, blender-facial-shapekeys, blender-clothing, blender-hair-grooming, blender-simulation | Contact and deformation checks on proxies, then a continuous sample on final assets |
@@ -20,9 +20,9 @@
 
 ## From decision to assignment
 
-1. Choose one outcome. Read the artistic guidance, then the implementation skill. Give the implementer only the information needed for this change.
+1. Choose one outcome. Read the artistic guidance, then the implementation skill. When explaining the choice to the user, give the standard English term alongside the explanation in their preferred language. Give the implementer only the information needed for this change.
 2. For live work, inspect actual session tools. For saved files, search the toolkit and core runner. Probe any add-on on a small copy. Record its version, result or fallback and visual trade-off.
-3. Preserve a matching baseline. Request one change in the owning module, one comparable frame and a measurement. Use one writer per scene. Inspect the output yourself.
+3. Preserve a matching baseline. Request one change in the owning module, one comparable frame and a measurement. Use one writer per scene. Run an independent check, open the preview yourself and select the next assignment from the comparison.
 4. Update `briefs/continuity.json` with accepted file and frame in `approved`, constraints in `locked`, evidence in `proof` and the next decision in `next_task`. Keep director decisions separate from user approval.
 5. When delegated, retain each brief actually sent and its result. Keep drafts separate. Apply the same review standard to direct work.
 

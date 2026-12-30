@@ -2,7 +2,7 @@
 
 **43 skills for directing, building and reviewing Blender projects with Codex or Claude Code.** Describe the result you want, from a product still to a character performance or an architectural walkthrough. The [Production Director](skills/staged-production-director/SKILL.md) starts each creative task, selects specialists and checks the result before commissioning the next change.
 
-[Release v5.1.3](https://github.com/mohammed7779948484-tech/Blender/releases/tag/v5.1.3) · [Windows setup](skills/studio-setup/references/start.md) · [Codex rules](AGENTS.md) · [Claude Code rules](CLAUDE.md) · [Sources and licenses](skills/studio-setup/references/sources.md)
+[Release v5.1.4](https://github.com/mohammed7779948484-tech/Blender/releases/tag/v5.1.4) · [Windows setup](skills/studio-setup/references/start.md) · [Codex rules](AGENTS.md) · [Claude Code rules](CLAUDE.md) · [Sources and licenses](skills/studio-setup/references/sources.md)
 
 ![Orbit train arriving at a station](skills/studio-toolkit/examples/Orbit.png)
 
@@ -78,7 +78,14 @@ Keep the brief, references and decision log in `briefs/` and `references/`. Orga
 
 ## Develop the studio
 
-Work in the original Git checkout. Inspect local changes before starting a branch.
+Use the existing checkout for development. If you have only the downloaded archive, clone the original repository once to retain its history and tags.
+
+~~~powershell
+git clone https://github.com/mohammed7779948484-tech/Blender.git
+Set-Location Blender
+~~~
+
+From the folder containing `README.md` and `skills/`, inspect local changes before starting a branch.
 
 ~~~powershell
 git status -sb

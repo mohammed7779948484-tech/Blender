@@ -15,11 +15,11 @@ metadata:
 
 ## Shot decision
 
-Use a rail in the foreground, props in the middle distance and a skyline behind them. Design their relative motion for the intended camera path.
+Build three depth layers with the track bed and rail in front, platform props in the middle distance and a skyline behind them. Give each layer a framing or motion cue.
 
-**Acceptance test.** Check parallax from both ends of the move. Repair exposed edges or missing rear faces before adding fog.
+**Acceptance test.** Compare the first and last views, then watch the relative speed of the layers during the move. Repair exposed edges or missing rear faces in the background before adding fog.
 
-For implementation, consult [blender-environment-kits](../blender-environment-kits/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
+For implementation, consult [blender-environment-kits](../blender-environment-kits/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
 Modular, scalable environment production for games. Storytelling through space. Performance-conscious.
 

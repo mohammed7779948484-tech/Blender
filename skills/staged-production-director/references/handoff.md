@@ -1,6 +1,6 @@
 # Directing a specialist
 
-The director owns the visual decision and the review. Read only the specialist relevant to the immediate assignment. When none is available, use the same brief and review loop directly. Verify capability names against the installed tools.
+The director owns the visual decision and the review. The same agent can act as director, implementer and reviewer in separate passes. Read only the specialist relevant to the immediate assignment. When none is available, use the same brief and review loop directly. Verify capability names against the installed tools. Translate a creative direction into a technical setting only after checking that the current build supports it.
 
 | Director's decision | Specialist task | Evidence to return |
 |---|---|---|
@@ -20,7 +20,7 @@ These figures are illustrative. Send only the assignment supported by the latest
 
 > Open a working copy of the street. Evaluate the 54 m right lane for a car 1.95 m wide including mirrors. Measure minimum lateral clearance along the proposed route, accounting for the turning body. Target 25 cm per side for this test. Preserve the city. Return a plan view, the tightest location and its clearance, then stop.
 
-If clearance fails, test a path offset and remeasure both sides. Report the constraint before changing the curb or car width. If clearance passes but the wheel floats, move to contact.
+For example, a measured clearance of 12 cm falls short of the 25 cm requirement. Request an offset within the existing lane and remeasure both sides, including the turn. Report the constraint before changing the curb or car width. If clearance passes but the wheel floats, move to contact.
 
 **After observing a contact gap**
 

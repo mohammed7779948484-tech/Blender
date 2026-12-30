@@ -1,4 +1,4 @@
 interface:
   display_name: "Environment Art"
   short_description: "Build depth and continuity across a moving viewpoint"
-  default_prompt: "Use $environment-artist to build depth and continuity across a moving viewpoint and return a comparison for the Production Director."
+  default_prompt: "Use $environment-artist to design foreground, middle distance and background for this camera path. Return a parallax test. Send the evidence to the Production Director."

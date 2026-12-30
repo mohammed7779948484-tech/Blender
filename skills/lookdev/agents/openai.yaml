@@ -1,4 +1,4 @@
 interface:
   display_name: "Look Development"
   short_description: "Evaluate material response under controlled lighting"
-  default_prompt: "Use $lookdev to evaluate material response under controlled lighting and return a comparison for the Production Director."
+  default_prompt: "Use $lookdev to evaluate two materials under controlled lighting. Return matched views and identify the cause of any shading defect. Send the evidence to the Production Director."

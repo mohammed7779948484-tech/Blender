@@ -1,4 +1,4 @@
 interface:
   display_name: "Prop Design"
   short_description: "Model everyday objects with believable construction"
-  default_prompt: "Use $prop-artist to model everyday objects with believable construction and return a comparison for the Production Director."
+  default_prompt: "Use $prop-artist to model the prop at a usable scale. Show construction details and support points in the closest view. Send the evidence to the Production Director."

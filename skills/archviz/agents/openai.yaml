@@ -1,4 +1,4 @@
 interface:
   display_name: "Architectural Visualization"
   short_description: "Set architectural scale, perspective and sightlines"
-  default_prompt: "Use $archviz to set architectural scale, perspective and sightlines and return a comparison for the Production Director."
+  default_prompt: "Use $archviz to set scale and perspective for the architectural view. Return a dimensioned comparison of the center and edges. Send the evidence to the Production Director."

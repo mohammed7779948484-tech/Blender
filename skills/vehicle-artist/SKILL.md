@@ -15,11 +15,11 @@ metadata:
 
 ## Shot decision
 
-Lock body width, wheelbase and glazing in front, side and three-quarter views. Loft the nose from tapered cross sections. Separate glass, trim and lamps from the shell.
+Establish body width, wheelbase and glazing profile in front, side and three-quarter views. Loft the nose from tapered cross sections. Model the glazing, beltline trim and lamps separately from the shell.
 
-**Acceptance test.** Sweep a reflection across the nose. Correct section spacing before shading if the stripe breaks. Match wheel radius to axle height above the rail and test rotation against distance.
+**Acceptance test.** Sweep a reflection across the nose. Correct section spacing and curvature before changing the shader if the stripe breaks. Match wheel radius to axle height above the rail and test rotation against distance traveled.
 
-For implementation, consult [blender-hardsurface-modeling](../blender-hardsurface-modeling/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
+For implementation, consult [blender-hardsurface-modeling](../blender-hardsurface-modeling/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
 Proportion-driven vehicles. Clear body language. Manufacturing panel flow. Engine-ready LODs.
 

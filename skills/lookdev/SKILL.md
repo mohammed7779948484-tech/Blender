@@ -15,11 +15,11 @@ metadata:
 
 ## Shot decision
 
-Lock the camera, AgX view transform and exposure. Compare a neutral setup with a grazing source. Vary roughness first, then surface detail scale.
+Lock the camera, AgX view transform and exposure. Compare two materials under neutral light, then under a grazing source. Vary roughness alone, then the scale of the surface detail. Introduce the shot lighting last.
 
-**Acceptance test.** Move the light across the surface. Distinguish a traveling highlight from a discontinuity fixed to a seam. Check normals before changing the shader.
+**Acceptance test.** Move the light across the surface. If only the position of the highlight changes, inspect the source direction. If a highlight breaks at the same spot on the surface, check normals and curvature before changing the shader or tint.
 
-For implementation, consult [blender-pbr-materials](../blender-pbr-materials/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
+For implementation, consult [blender-pbr-materials](../blender-pbr-materials/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
 Material + light + camera loop. Screenshot compare. Stop when it reads.
 

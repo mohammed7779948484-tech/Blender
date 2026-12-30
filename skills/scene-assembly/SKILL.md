@@ -15,11 +15,11 @@ metadata:
 
 ## Shot decision
 
-Build the platform from linked modules. Use local overrides for hero exceptions. Keep cameras and lights in separate collections.
+Separate a repeatable platform module from the collection of platform instances. Keep the hero, lights and cameras in dedicated collections. Link the library and specify exactly what needs local customization before creating an override.
 
-**Acceptance test.** Reopen from the delivery folder and check dependencies. Change one test chair and verify that propagation matches the intended links.
+**Acceptance test.** Reopen a copy from the delivery folder and verify that libraries and materials resolve. Change a test chair in the source library and confirm the intended instances update while the independently overridden hero property stays intact.
 
-For implementation, consult [blender-pipeline-automation](../blender-pipeline-automation/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
+For implementation, consult [blender-pipeline-automation](../blender-pipeline-automation/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
 Layouts that scale. Clear collections. Linking/overrides for big sets.
 

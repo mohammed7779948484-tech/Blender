@@ -1,4 +1,4 @@
 interface:
   display_name: "Vegetation Design"
   short_description: "Distribute foliage at scale with controlled variation"
-  default_prompt: "Use $vegetation-artist to distribute foliage at scale with controlled variation and return a comparison for the Production Director."
+  default_prompt: "Use $vegetation-artist to place foliage at scale with controlled variation. Check exclusion zones, root contact and moving sightlines. Send the evidence to the Production Director."

@@ -1,4 +1,4 @@
-# Blender AI Studio 5.1.3 on Windows
+# Blender AI Studio 5.1.4 on Windows
 
 Use Codex, Claude Code or both on the same computer as Blender. The local bundle includes 43 skills, a tool catalogue and an editable metro example. Install Blender separately. MifBlender setup and optional downloads require network access.
 
@@ -18,9 +18,9 @@ Check for 43 linked skills per selected client and restart those clients. To ret
 
 ## First installation
 
-1. Extract the entire archive to a permanent local folder such as `C:\Studio`. Open PowerShell in the folder containing `skills`. Keep it there after linking.
+1. Extract the entire Blender AI Studio ZIP archive to a permanent local folder such as `C:\Studio`. Open PowerShell in the folder containing `skills`. Run the scripts from the extracted Blender-AI-Studio folder, never from inside the ZIP. Keep that folder in place after linking.
 2. Install [Python 3.12](https://www.python.org/downloads/windows/) with the `py` launcher, [Blender 5.2 LTS](https://www.blender.org/download/lts/) and the desired client. For Claude Code, confirm `claude` is available. Run as your regular user. Save work and close Blender before configuring the add-on.
-3. Review the scripts. Change the Blender path if necessary and choose `Codex`, `Claude` or `Both`. The following example includes MCP setup. Inspect the dry run before installing.
+3. Use a local client with access to the same computer. Review the scripts. Change the Blender path if necessary and choose `Codex`, `Claude` or `Both`. The following example includes MCP setup. Inspect the dry run before installing.
 
 ~~~powershell
 $env:BLENDER_EXE = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
@@ -45,7 +45,7 @@ py -3 skills/studio-setup/scripts/manage.py Verify --agent Both
 
 ## Paths and permissions
 
-The installer uses directory junctions under `%USERPROFILE%\.agents\skills` and `%USERPROFILE%\.claude\skills` according to the selected clients. It respects `CLAUDE_CONFIG_DIR` for skills. Use a local NTFS location that supports junctions. Preserve any conflicting independent skill outside discovery before retrying.
+On Windows, the installer uses directory junctions under `%USERPROFILE%\.agents\skills` and `%USERPROFILE%\.claude\skills` according to the selected clients. It respects `CLAUDE_CONFIG_DIR` for skills. Use a local NTFS location that supports junctions. Preserve any conflicting independent skill outside discovery before retrying.
 
 State, the private environment and default projects live under `%LOCALAPPDATA%\BlenderAIStudio`. To customize the root, set `STUDIO_HOME` consistently before the first run and in future sessions. Examples assume the default root.
 
@@ -74,7 +74,7 @@ Invoke `$staged-production-director` in Codex or `/staged-production-director` i
 - Run Update from the new folder using the same client selection. Review `-DryRun` first. Use `-SkipMcp` for skill links only. Roll back by updating from the retained version.
 - To unlink skills alone, use `-SkipMcp` during removal. Full removal asks Mif to unregister managed clients and remove the add-on for the final client. The bundle, projects, reports, libraries, Python environment and optional components remain.
 - If server setup fails after linking, skills remain available. Inspect Mif output, confirm actual client registration and rerun Install after resolving the cause. Partial untracked registration can require upstream cleanup.
-- Verify checks skill paths and requests a Mif configuration check for managed registrations. Test live connectivity with `bridge.py` and individual capabilities with catalogue probes.
+- `Verify.ps1` checks skill paths and requests a Mif configuration check for managed registrations. Test live connectivity with `bridge.py` and individual capabilities with catalogue probes.
 
 ~~~powershell
 .\skills\studio-setup\scripts\Update.ps1 -Agent Both -DryRun

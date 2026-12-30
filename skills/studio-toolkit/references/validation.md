@@ -22,10 +22,10 @@ In total, 90 of 158 functional entries passed a specific probe. Live MCP checks 
 | 202 Building Tools | Floor plan area of 16 square units | A fully detailed building |
 | 204 Camera Shakify | Added a layer and observed a camera matrix change across three samples. | Appropriate shake for a specific shot |
 | 208 svgpathtools | A semicircle of radius 1 m measured 3.14103 m. | Full SVG import |
-| 209 OpenTimelineIO | A 72-frame round trip retained the next cut at 49. | Media exchange |
+| 209 OpenTimelineIO | A 72-frame round trip retained the next cut at frame 49. | Media exchange |
 | 210 LeoMoon LightStudio | Created a studio and panel and set material node intensity to 3.5. | Other operations and product lighting quality |
 | MifBlender 1.5.8 | Local stdio connection, discovery, scene read, tree creation and readback | Live Windows client setup |
-| Orbit | Reopened 1,159 objects, measured 72 frames, checked three parts with qa_check and reviewed one camera image. | Final movie and every object in the scene |
+| Orbit | Reopened 1,159 objects, measured 72 frames, checked three parts with `qa_check` and reviewed one camera image. See the [0.72 m warning and its scope](../../staged-production-director/references/metro.md). | Final movie and every object in the scene |
 | Street | Generated and saved a 794-object test scene. | Finished realism and traffic simulation |
 
 ## Environment limits

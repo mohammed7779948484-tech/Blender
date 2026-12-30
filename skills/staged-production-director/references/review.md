@@ -19,10 +19,10 @@ Match crop, frame and display size. Compare composition, then light, materials, 
 ## Check time separately
 
 - Inspect target-resolution samples at opening, middle, end, closest approach and fastest passage. Play the entire preview at speed, then step through the hardest transition. Include a continuous final-quality sample to expose shimmer.
-- A three-second UI at 30 fps could use frames 1–15 for entry, 16–52 for staggered reveal, 53–82 for reading and 83–90 for exit. Adjust the hold to the copy and editorial needs.
+- A 3-second interface animation at 30 fps could use frames 1–15 for entry, 16–52 for staggered reveal, 53–82 for reading and 83–90 for exit. Adjust the hold to the copy and editorial needs.
 - For an N-frame loop, match state and velocity at N+1 to frame 1. Export 1–N and watch the join twice including particles, shadows and blur.
 - For embedded movies compare two recognizable events between source and output. Resample to preserve duration. Check for freezes and stretching.
-- For PNG RGBA, inspect over black and white using the correct straight or premultiplied interpretation. Check portrait crops on a phone-sized display.
+- For PNG RGBA, inspect the alpha channel over black and white using the correct straight or premultiplied interpretation. Check portrait crops on a phone-sized display.
 
 ## Estimate cost and inspect delivery
 

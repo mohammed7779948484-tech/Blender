@@ -15,11 +15,11 @@ metadata:
 
 ## Shot decision
 
-Read the sun direction from a post shadow. Shape the train nose with a broad reflection, then isolate sign brightness. If the reflection needs a controllable panel, test LeoMoon on a copy.
+In a morning station scene, infer the sun direction from a post shadow. Shape the train nose with a broad reflection, then isolate the brightness of the destination sign. If the reflection needs a controllable panel, test LeoMoon LightStudio on a copy.
 
-**Acceptance test.** Lock exposure and compare the key alone with key plus fill. Separate glass from paint and keep the route number legible without clipping.
+**Acceptance test.** Lock exposure and compare the key alone with the key plus fill. Separate glass from paint and keep the route number legible without clipping highlights.
 
-For implementation, consult [blender-lighting-lookdev](../blender-lighting-lookdev/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
+For implementation, consult [blender-lighting-lookdev](../blender-lighting-lookdev/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
 Mood-driven illumination. Guide player attention. Support art direction.
 

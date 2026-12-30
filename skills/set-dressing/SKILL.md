@@ -15,11 +15,11 @@ metadata:
 
 ## Shot decision
 
-Group a seat, sign and planter around a plausible waiting area. Keep pedestrian routes and the subject's negative space open. Link distant repeats.
+Place large objects first. Group a seat, sign and planter around a plausible waiting area. Keep pedestrian routes and the subject's negative space open. Use linked data and a fixed seed for distant repeats.
 
-**Acceptance test.** Read the scene at thumbnail size, then inspect the closest camera pass for repetition, collisions and blocked signage.
+**Acceptance test.** Read the scene at thumbnail size. Reposition or remove anything merging with the hero outline. Check the nearest camera pass for repetition, collisions and blocked signs. Explain the function of each cluster.
 
-For implementation, consult [blender-environment-kits](../blender-environment-kits/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
+For implementation, consult [blender-environment-kits](../blender-environment-kits/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
 Story through placement. Controlled clutter. Readable clusters.
 

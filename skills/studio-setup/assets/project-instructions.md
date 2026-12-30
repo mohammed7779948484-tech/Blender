@@ -2,7 +2,7 @@
 
 **Start with `staged-production-director` for every creative Blender request.** Read its `SKILL.md` and `references/routing.md` before selecting specialists. The Production Director sets the visual intent, protects accepted work, chooses one assignment at a time and reviews the result. For planning or explanation alone, stop at the requested output.
 
-Find skills under `~/.agents/skills/` for Codex, `~/.claude/skills/` for Claude Code, the client's configured location or the studio's `skills/` directory. Read only the specialist instructions needed now. If the task is to develop the studio, work in the studio repository and follow its root instructions.
+Find skills under `~/.agents/skills/` for Codex, `~/.claude/skills/` for Claude Code, the client's configured location or the studio's `skills/` directory. Read only the specialist instructions needed now. If the task is to develop the studio, work in the Blender AI Studio repository and follow its root instructions.
 
 ## Establish the baseline
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Lighting"
   short_description: "Shape cinematic lighting and test subject separation"
-  default_prompt: "Use $lighting to shape cinematic lighting and test subject separation and return a comparison for the Production Director."
+  default_prompt: "Use $lighting to shape the subject with light. Return matched exposures showing what each source contributes. Send the evidence to the Production Director."

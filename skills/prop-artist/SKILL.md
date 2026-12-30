@@ -1,6 +1,6 @@
 ---
 name: prop-artist
-description: Everyday and hero prop modeling for furniture, tools, household objects, kitbash parts, and readable game props. Use when hard-surface is too sci-fi/mechanical and the asset is a grounded prop.
+description: Everyday and hero prop modeling for furniture, tools, household objects, kitbash parts, and readable game props. Choose this skill for a grounded, everyday asset when ergonomics, construction and signs of use matter more than mechanical detailing.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -15,11 +15,11 @@ metadata:
 
 ## Shot decision
 
-Measure a bench seat against paving tiles and human height. Build the supports and braces before bevels and fasteners.
+Start with dimensions dictated by use. For a platform bench, set seat height relative to the paving tiles and human scale. Build legs, supports and brace joints, then choose a realistic bevel radius.
 
-**Acceptance test.** Check foot contact, the shadow under the seat and the nearest visible joint. Model fasteners only where they read in the shot.
+**Acceptance test.** Check foot contact in profile and the shadow under the seat. Inspect the nearest joint and edge highlight at the closest camera position. Model fasteners only where they are visible.
 
-For implementation, consult [blender-hardsurface-modeling](../blender-hardsurface-modeling/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify actual tool names with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences to the Production Director.
+For implementation, consult [blender-hardsurface-modeling](../blender-hardsurface-modeling/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
 Grounded, readable props. Silhouette first. Real-world scale. Kitbash-friendly parts.
 

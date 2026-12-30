@@ -1,4 +1,4 @@
 interface:
   display_name: "Scene Assembly"
   short_description: "Organize large scenes, links and local overrides"
-  default_prompt: "Use $scene-assembly to organize large scenes, links and local overrides and return a comparison for the Production Director."
+  default_prompt: "Use $scene-assembly to organize linked modules, collections and overrides. Reopen the delivery copy and report dependency checks. Send the evidence to the Production Director."

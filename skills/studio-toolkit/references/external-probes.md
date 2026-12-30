@@ -1,6 +1,6 @@
 # External process checks
 
-Run from studio-toolkit using a trusted local Python interpreter outside Blender. Only `route=external` entries are eligible. Use FFmpeg from PATH or an explicit executable. The probes run local examples without installing packages. Review `scripts/external/checks.py` before running. The default timeout is 60 seconds per test.
+Run from studio-toolkit using a trusted local Python interpreter outside Blender. Only `route=external` entries are eligible. Use FFmpeg from PATH or an explicit executable. The runner uses the invoking interpreter unless a different path is supplied. Each check starts in a separate process with its own temporary directory. The probes run locally without installing packages or contacting a provider. Review `scripts/external/checks.py` before running. Launch it through `verify.py` so the runner supplies the fixture and isolation settings. The default timeout is 60 seconds per test.
 
 ```powershell
 python scripts/external/verify.py --all
@@ -8,7 +8,7 @@ python scripts/external/verify.py --tool CadQuery --python C:\Studio\CAD\Scripts
 python scripts/external/verify.py --tool 46 --ffmpeg C:\Studio\Tools\ffmpeg.exe --out "$env:TEMP\studio-video-$([guid]::NewGuid()).json"
 ```
 
-Repeat `--tool` with names or row numbers. Set `--timeout 120` for longer checks. With `--out`, choose a new JSON path and read the printed summary. Otherwise the command prints the full report. A pass establishes only the tested example. Skipped entries lack prerequisites. Execution or measurement failures return 2. Strict mode also returns 2 for skipped tests. Python `-I` excludes the user site and PYTHONPATH. Choose the interpreter from the environment containing the packages.
+Repeat `--tool` with names or row numbers. Set `--timeout 120` for longer checks. With `--out`, choose a new JSON path and read the printed summary. Otherwise the command prints the full report. A `passed` result establishes only the tested example. A `skipped` result identifies a missing prerequisite. A `failed` result indicates an execution or measurement error and returns 2. Strict mode also returns 2 for skipped tests. Python `-I` excludes the user site and PYTHONPATH. Choose the interpreter from the environment containing the packages.
 
 | Rows | Probe | Scope |
 |---|---|---|
