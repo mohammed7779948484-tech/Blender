@@ -73,13 +73,13 @@ Ortho refs → Chassis blockout → Body volumes → Wheel/suspension
 | LOD2 | Body + wheels + glass only |
 | LOD3 | Impostor / ultra-low hull |
 
-Use `lod-pipeline` for generation and validation.
+Use [blender-game-optimization](../blender-game-optimization/SKILL.md) (`make_lods`, `mesh_stats`) for generation and validation.
 
 ## Collision
 
 - Simple convex hulls per major volume
 - Wheel capsules/cylinders separate if physics-driven
-- See `collision-proxy`
+- See [blender-export-pipelines](../blender-export-pipelines/SKILL.md) for engine collision naming and [blender-simulation](../blender-simulation/SKILL.md) for physics colliders
 
 ## Constraints
 

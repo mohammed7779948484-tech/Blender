@@ -68,10 +68,10 @@ Reference → Scale blockout → Primary volumes → Secondary forms
 
 ## Handoff
 
-- UVs → `uv-workflow`
-- Look → `materials` / `lookdev`
-- Placement → `set-dressing`
-- Ship → `asset-optimization` → `export-pipeline` or engine export skill
+- UVs → [blender-retopology-uv](../blender-retopology-uv/SKILL.md)
+- Look → [blender-pbr-materials](../blender-pbr-materials/SKILL.md) / [lookdev](../lookdev/SKILL.md)
+- Placement → [set-dressing](../set-dressing/SKILL.md)
+- Ship → [blender-game-optimization](../blender-game-optimization/SKILL.md) → [blender-export-pipelines](../blender-export-pipelines/SKILL.md)
 
 ## Constraints
 

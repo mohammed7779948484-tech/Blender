@@ -85,7 +85,7 @@ Example: `SM_Env_Wall_Corner_2m`
 | Bush | Cards + cluster | 500–2k tris |
 | Grass | Cards or geo nodes scatter | 2–50 tris per blade |
 
-Use geometry nodes for scatter; see geometry-nodes skill.
+Use geometry nodes for scatter; see [blender-geometry-nodes](../blender-geometry-nodes/SKILL.md).
 
 ## Architecture
 
@@ -156,13 +156,13 @@ Use geometry nodes for scatter; see geometry-nodes skill.
 |-------|-----------|-----------|
 | Modular kit design | `references/modular-kits.md` | Kit creation |
 | Composition | `references/composition.md` | Scene layout |
-| Pipeline | `../references/asset-pipeline.md` | Phase context |
+| Pipeline | [asset-pipeline.md](../staged-production-director/references/visual/asset-pipeline.md) | Phase context |
 
 ## Style Integration
 
 | Style | Approach |
 |-------|----------|
-| horror-style | Claustrophobic corridors; sparse lighting |
-| lowpoly-style | Large flat shapes; minimal modules |
-| stylized-style | Exaggerated proportions; bold colors |
-| realistic-style | High detail hero; scanned textures |
+| Horror | Claustrophobic corridors; sparse lighting |
+| Low-poly | Large flat shapes; minimal modules |
+| Stylized ([blender-stylized-npr](../blender-stylized-npr/SKILL.md)) | Exaggerated proportions; bold colors |
+| Realistic ([realistic-style](../realistic-style/SKILL.md)) | High detail hero; scanned textures |

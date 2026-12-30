@@ -76,9 +76,9 @@ Prefer non-destructive linking for repeated kits.
 
 ## Handoff
 
-- Dressing → `set-dressing`
-- Mood → `lighting` + style skill
-- Gate → `qa-review`
+- Dressing → [set-dressing](../set-dressing/SKILL.md)
+- Mood → [lighting](../lighting/SKILL.md), with [realistic-style](../realistic-style/SKILL.md) or [blender-stylized-npr](../blender-stylized-npr/SKILL.md) for the chosen look
+- Gate → [blender-asset-qa](../blender-asset-qa/SKILL.md)
 
 ## Constraints
 

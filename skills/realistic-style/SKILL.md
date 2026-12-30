@@ -118,7 +118,7 @@ Use photographic reference for albedo; never guess saturated colors.
 2. Setup bake high/low pairs via MCP
 3. Assign PBR materials with accurate values via MCP
 4. Query dimensions for scale validation via MCP
-5. Export with full texture set via export-pipeline
+5. Export with full texture set via [blender-export-pipelines](../blender-export-pipelines/SKILL.md)
 
 ## Constraints
 
@@ -144,4 +144,4 @@ Use photographic reference for albedo; never guess saturated colors.
 | Scan cleanup | `references/scan-cleanup.md` | Photogrammetry |
 
 ## Related
-- Photoreal path stays here; for era crunch use `visual-console-eras` or `lowpoly-style`.
+- Photoreal path stays here; for cel shading, outlines and other non-photoreal looks use [blender-stylized-npr](../blender-stylized-npr/SKILL.md).

@@ -28,7 +28,7 @@ Material + light + camera loop. Screenshot compare. Stop when it reads.
 - Finalizing asset shading before export/portfolio
 - Turntable / grey shader checks
 - Matching material references
-- Bridging `materials` and `lighting` intentionally
+- Bridging [blender-pbr-materials](../blender-pbr-materials/SKILL.md) and [lighting](../lighting/SKILL.md) intentionally
 
 ## Workflow
 
@@ -66,7 +66,7 @@ Each pass: change one major variable (material OR light OR camera), then screens
 ### MUST DO
 - Grey pass before fancy textures when forms unsure
 - Capture screenshots each iteration
-- Hand off to `qa-review` before ship
+- Hand off to [blender-asset-qa](../blender-asset-qa/SKILL.md) before ship
 
 ### MUST NOT DO
 - Fix modeling problems only with roughness maps

@@ -81,7 +81,7 @@ Horror: mix warm interior tungsten with cold exterior moonlight.
 
 ## Horror Lighting
 
-See horror-style skill. Key techniques:
+See [horror lighting setups](references/horror-lighting-setups.md). Key techniques:
 - High contrast; deep shadows
 - Single source motivation (one visible lamp)
 - Flicker via noise modifier on strength
@@ -120,7 +120,7 @@ Anisotropy: 0.3–0.8 for visible light shafts
 - Motivate every light source (visible fixture or logical source)
 - Name lights `LGT_[Role]_[Descriptor]`
 - Test readability of gameplay-critical areas
-- Match lighting to style skill (horror, realistic, etc.)
+- Match lighting to the art direction (horror, realistic, etc.)
 - Separate lighting collections from geometry
 
 ### MUST NOT DO

@@ -9,6 +9,21 @@ TOOLKIT = ROOT / "studio-toolkit"
 sys.path.insert(0, str(TOOLKIT / "scripts"))
 from catalogue import rows
 
+ARTISTIC = {
+    "archviz",
+    "camera-cinematography",
+    "environment-artist",
+    "lighting",
+    "lookdev",
+    "prop-artist",
+    "realistic-style",
+    "scene-assembly",
+    "set-dressing",
+    "staged-production-director",
+    "vegetation-artist",
+    "vehicle-artist",
+}
+
 
 class Bundle(unittest.TestCase):
     def call(self, script, *args, ok=True, env=None):
@@ -244,6 +259,33 @@ class Bundle(unittest.TestCase):
         self.call(TOOLKIT / "scripts/install.py", "96", ok=False)
         self.call(TOOLKIT / "scripts/install.py", "210")
         self.call(TOOLKIT / "scripts/ui/verify.py", "--all")
+
+    def test_skill_references(self):
+        """Guides may name only bundled skills, including outside Markdown links."""
+        names = {p.parent.name for p in ROOT.glob("*/SKILL.md")}
+        other = {
+            "mifblender-mcp",
+            "nvidia-smi",
+            "query-docs",
+            "reference-image-match",
+            "resolve-library-id",
+        }
+        # Names used by the source packs for skills this studio does not include.
+        absent = re.compile(
+            r"(?<![\w/-])(?:asset-optimization|blender-director|character-artist"
+            r"|cloth-sim|collision-proxy|creature-artist|export-pipeline"
+            r"|geometry-nodes|(?:psx-)?horror-style|lod-pipeline"
+            r"|lowpoly-style|procedural-modeling|qa-review|stylized-style"
+            r"|uv-workflow|visual-console-eras)(?![\w-])"
+        )
+        for path in ROOT.rglob("*.md"):
+            content = path.read_text("utf-8")
+            used = set(re.findall(r"`([a-z]+(?:-[a-z]+)+)`", content))
+            used |= set(re.findall(r"\b([a-z]+(?:-[a-z]+)+) skill\b", content))
+            self.assertLessEqual(used, names | other, path)
+            # Artistic guidance also names skills in tables and diagrams.
+            if path.relative_to(ROOT).parts[0] in ARTISTIC:
+                self.assertIsNone(absent.search(content), path)
 
     def test_reference_catalogue(self):
         refs = TOOLKIT / "references"

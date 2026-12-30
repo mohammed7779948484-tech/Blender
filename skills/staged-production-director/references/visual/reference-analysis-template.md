@@ -65,7 +65,7 @@ Copy and fill this **before any Blender MCP operations** when a reference image 
 | | | | P0/P1/P2 |
 
 ### 9. Active Skills
-1. blender-director
+1. staged-production-director
 2. [discipline skill]
 3. [style skill]
 4. materials → lighting → rendering

@@ -55,7 +55,7 @@ Layout locked → Hero narrative props → Secondary clusters
 
 ## Prop Sources
 
-- `prop-artist` for unique pieces
+- [prop-artist](../prop-artist/SKILL.md) for unique pieces
 - Kitbash / modular libraries for filler
 - Instance repeats; vary rotation/scale slightly
 
@@ -63,7 +63,7 @@ Layout locked → Hero narrative props → Secondary clusters
 
 - Fewer props, more meaning
 - Negative space intentional
-- Coordinate with `horror-style` / `psx-horror-style`
+- Coordinate with [horror lighting setups](../lighting/references/horror-lighting-setups.md)
 
 ## Constraints
 

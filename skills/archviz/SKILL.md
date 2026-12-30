@@ -46,7 +46,7 @@ CAD/scale check → Greybox → Final modeling → Materials
 
 - Verticals corrected (shift) for exteriors when needed
 - 24–35mm interiors common; avoid extreme wide unless intentional
-- Use `camera-cinematography`
+- Use [camera-cinematography](../camera-cinematography/SKILL.md)
 
 ## Lighting
 
@@ -57,7 +57,7 @@ CAD/scale check → Greybox → Final modeling → Materials
 ## Delivery
 
 - High-res stills; optional depth/mist for comp
-- `compositing` for exposure polish
+- [blender-compositing](../blender-compositing/SKILL.md) for exposure polish
 - Keep layered EXR for revisions
 
 ## Constraints
