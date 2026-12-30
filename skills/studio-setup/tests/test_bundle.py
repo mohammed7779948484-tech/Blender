@@ -9,6 +9,21 @@ TOOLKIT = ROOT / "studio-toolkit"
 sys.path.insert(0, str(TOOLKIT / "scripts"))
 from catalogue import rows
 
+ARTISTIC = {
+    "archviz",
+    "camera-cinematography",
+    "environment-artist",
+    "lighting",
+    "lookdev",
+    "prop-artist",
+    "realistic-style",
+    "scene-assembly",
+    "set-dressing",
+    "staged-production-director",
+    "vegetation-artist",
+    "vehicle-artist",
+}
+
 
 class Bundle(unittest.TestCase):
     def call(self, script, *args, ok=True, env=None):
@@ -182,6 +197,25 @@ class Bundle(unittest.TestCase):
             for name in ("AGENTS.md", "CLAUDE.md"):
                 self.assertEqual((root / name).read_bytes(), template)
 
+    def test_arabic_paths_on_legacy_code_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            home = Path(d) / "محمد"
+            env = dict(
+                os.environ,
+                PYTHONIOENCODING="cp1252",
+                HOME=str(home),
+                USERPROFILE=str(home),
+                STUDIO_HOME=str(home / "state"),
+            )
+            shown = self.call(SCRIPTS / "project.py", "كرسي", env=env)
+            self.assertIn("كرسي", shown)
+            shown = self.call(
+                *(SCRIPTS / "manage.py", "Uninstall", "--agent", "Both"),
+                *("--skip-mcp", "--dry-run"),
+                env=env,
+            )
+            self.assertIn("محمد", shown)
+
     def test_preserve_custom_project_rules(self):
         for custom, missing in (("AGENTS.md", "CLAUDE.md"), ("CLAUDE.md", "AGENTS.md")):
             with self.subTest(custom=custom), tempfile.TemporaryDirectory() as d:
@@ -244,6 +278,56 @@ class Bundle(unittest.TestCase):
         self.call(TOOLKIT / "scripts/install.py", "96", ok=False)
         self.call(TOOLKIT / "scripts/install.py", "210")
         self.call(TOOLKIT / "scripts/ui/verify.py", "--all")
+
+    def test_task_queries(self):
+        search = TOOLKIT / "scripts/search.py"
+
+        def find(query, *args):
+            return [r[0] for r in json.loads(self.call(search, query, *args))]
+
+        # Ordinary briefs must reach the tool that performs the work.
+        for query, row in {
+            "scatter trees": 72,
+            "product lighting": 210,
+            "walk cycle": 17,
+            "دورة مشي": 17,
+            "vehicle": 201,
+            "car rig": 201,
+            "glass bottle": 11,
+            "زجاج": 11,
+            "create a building facade": 205,
+        }.items():
+            self.assertIn(row, find(query)[:8], query)
+        self.assertEqual(find("tree")[:3], [71, 72, 98])
+        self.assertEqual(find("scatter trees", "--route", "hold"), [])
+        self.assertEqual(find("zeppelin"), [])
+
+    def test_skill_references(self):
+        """Guides may name only bundled skills, including outside Markdown links."""
+        names = {p.parent.name for p in ROOT.glob("*/SKILL.md")}
+        other = {
+            "mifblender-mcp",
+            "nvidia-smi",
+            "query-docs",
+            "reference-image-match",
+            "resolve-library-id",
+        }
+        # Names used by the source packs for skills this studio does not include.
+        absent = re.compile(
+            r"(?<![\w/-])(?:asset-optimization|blender-director|character-artist"
+            r"|cloth-sim|collision-proxy|creature-artist|export-pipeline"
+            r"|geometry-nodes|(?:psx-)?horror-style|lod-pipeline"
+            r"|lowpoly-style|procedural-modeling|qa-review|stylized-style"
+            r"|uv-workflow|visual-console-eras)(?![\w-])"
+        )
+        for path in ROOT.rglob("*.md"):
+            content = path.read_text("utf-8")
+            used = set(re.findall(r"`([a-z]+(?:-[a-z]+)+)`", content))
+            used |= set(re.findall(r"\b([a-z]+(?:-[a-z]+)+) skill\b", content))
+            self.assertLessEqual(used, names | other, path)
+            # Artistic guidance also names skills in tables and diagrams.
+            if path.relative_to(ROOT).parts[0] in ARTISTIC:
+                self.assertIsNone(absent.search(content), path)
 
     def test_reference_catalogue(self):
         refs = TOOLKIT / "references"

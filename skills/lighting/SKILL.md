@@ -38,6 +38,18 @@ Art Direction → Key Light → Fill/Rim → Accent → Environment
     → Volumetrics → Color Grade Prep → Validation Renders
 ```
 
+## Power and distance
+
+Blender watts are radiant power, so a 60 W bulb rating does not transfer. Light falls with the square of distance. A wattage without a distance is incomplete. These values make an 18% gray card facing the light read 0.18 at exposure 0, measured in Cycles 5.2.6.
+
+| Light | Power for middle gray at distance *d* meters | At 2 m |
+|---|---|---|
+| Area, smaller than the distance | 10 × d² W | 40 W |
+| Point or Spot | 40 × d² W | 160 W |
+| Sun | 3.14 strength at any distance | 3.14 |
+
+Set the key from this table, then scale fill and rim from the key. Changing a Spot cone does not change its brightness inside the cone. Use `light.exposure` for changes in stops.
+
 ## Three-Point Lighting
 
 | Light | Purpose | Typical Setup |
@@ -59,13 +71,15 @@ Naming: `LGT_Key_Main`, `LGT_Fill_Soft`, `LGT_Rim_Back`
 
 ## Color Temperature
 
-| Mood | Kelvin | RGB Approx |
+| Mood | Kelvin | Appearance |
 |------|--------|------------|
 | Candle/warm | 1800K | Orange |
 | Tungsten | 3200K | Warm white |
 | Daylight | 5500K | Neutral white |
 | Overcast | 6500K | Cool white |
-| Moonlight | 8000K+ | Blue |
+| Moonlight | 8000K+ | Blue. This is a film convention. Measured moonlight is near 4100K |
+
+Set `light.use_temperature = True` and `light.temperature = 3200` instead of guessing an RGB value.
 
 Horror: mix warm interior tungsten with cold exterior moonlight.
 
@@ -81,7 +95,7 @@ Horror: mix warm interior tungsten with cold exterior moonlight.
 
 ## Horror Lighting
 
-See horror-style skill. Key techniques:
+See [horror lighting setups](references/horror-lighting-setups.md). Key techniques:
 - High contrast; deep shadows
 - Single source motivation (one visible lamp)
 - Flicker via noise modifier on strength
@@ -90,12 +104,15 @@ See horror-style skill. Key techniques:
 
 ## Volumetrics
 
-```
-World shader → Volume Scatter
-Light → Volume contribution enabled
-Density: 0.01–0.1 (subtle to heavy fog)
-Anisotropy: 0.3–0.8 for visible light shafts
-```
+Put Volume Scatter in a mesh that encloses the shot and the camera. **Do not connect it to the World output in a sunlit scene.** A World volume has no edge, so it absorbs the Sun and sky completely. The same test scene rendered black in Cycles and EEVEE with a World density of 0.02 and rendered normally with a 30 m box.
+
+| Setting | Start with | Check |
+|---|---|---|
+| Density | 3.9 divided by visibility in meters. 0.02 gives about 200 m and 0.1 gives about 40 m | Read the farthest object that must remain visible |
+| Anisotropy | 0.3–0.8 to brighten shafts seen toward the light | Compare the view toward and away from the light |
+| `light.volume_factor` | 1.0 | Raise it to separate one shaft without changing the surfaces |
+
+For metered sun, sky and height fog in one step, use `scene_mood` from [blender-weather-fx](../blender-weather-fx/SKILL.md). It builds the box.
 
 ## Game vs Cinematic
 
@@ -106,21 +123,13 @@ Anisotropy: 0.3–0.8 for visible light shafts
 | Dynamic | Real-time shadows | Ray traced |
 | Mood | Gameplay readability | Artistic freedom |
 
-## MCP Integration
-
-1. Create lights with naming convention via MCP
-2. Set color, intensity, angle via MCP
-3. Configure world HDRI via MCP
-4. Query light count and types
-5. Organize in `COL_Lights` collection
-
 ## Constraints
 
 ### MUST DO
 - Motivate every light source (visible fixture or logical source)
 - Name lights `LGT_[Role]_[Descriptor]`
 - Test readability of gameplay-critical areas
-- Match lighting to style skill (horror, realistic, etc.)
+- Match lighting to the art direction (horror, realistic, etc.)
 - Separate lighting collections from geometry
 
 ### MUST NOT DO

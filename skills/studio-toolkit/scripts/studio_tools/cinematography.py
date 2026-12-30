@@ -18,6 +18,7 @@ def camera(
     end=None,
     end_target=None,
     frames=72,
+    fstop=None,
 ):
     s = bpy.context.scene
     data = bpy.data.cameras.new(name)
@@ -26,6 +27,10 @@ def camera(
     ob = attach(name, data, location, "Camera")
     s.camera = ob
     point(ob, target)
+    if fstop is not None:
+        data.dof.use_dof = True
+        data.dof.aperture_fstop = fstop
+        data.dof.focus_distance = (Vector(target) - ob.location).length
     if end is not None:
         prev = ob.rotation_euler.copy()
         if not 2 <= frames <= 5000:
@@ -38,6 +43,10 @@ def camera(
             if f > 1:
                 ob.rotation_euler.make_compatible(prev)
             prev = ob.rotation_euler.copy()
+            if fstop is not None:
+                aim = Vector(target).lerp(Vector(end_target or target), t)
+                data.dof.focus_distance = (aim - ob.location).length
+                data.dof.keyframe_insert(data_path="focus_distance", frame=f)
             for prop in ["location", "rotation_euler"]:
                 ob.keyframe_insert(data_path=prop, frame=f)
         s.frame_end = frames

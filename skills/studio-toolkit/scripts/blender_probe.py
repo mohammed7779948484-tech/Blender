@@ -78,6 +78,14 @@ else:
             info.update(status="skipped", reason="dedicated fixture required")
         elif mod and mod.startswith("bl_ext.") and mod not in addons:
             info.update(status="missing", reason=mod)
+        elif (
+            mod
+            and t["route"] == "candidate"
+            and mod not in addons
+            and importlib.util.find_spec(mod.split(".")[0]) is None
+        ):
+            # Legacy add-ons have no bl_ext prefix. Absent is not a failed operation.
+            info.update(status="missing", reason=mod)
         else:
             if mod in addons and not addon_utils.check(mod)[1]:
                 if not addon_utils.enable(mod, default_set=True):

@@ -48,6 +48,22 @@ class Projects(unittest.TestCase):
         self.assertEqual(proc.returncode != 0, fail, proc.stderr + proc.stdout[:200])
         return json.loads(proc.stdout)
 
+    def test_task_queries(self):
+        def ids(query):
+            return [r["id"] for r in self.cli("find", query)]
+
+        self.assertIn("P042", ids("building facade"))
+        self.assertEqual(ids("building"), ids("مبنى"))
+        self.assertEqual(ids("water simulation"), ids("محاكاة الماء"))
+        # Short words match whole words, so car is neither card nor carson-katri.
+        self.assertEqual(ids("car"), [])
+        partial = self.cli("find", "stylized trees zeppelin")
+        self.assertEqual(partial[0]["id"], "P052")
+        self.assertEqual(partial[0]["unmatched"], ["zeppelin"])
+        self.assertNotIn("unmatched", self.cli("find", "stylized trees")[0])
+        self.assertEqual(ids("zeppelin"), [])
+        self.assertEqual(self.cli("find", "building", "--level", "failed"), [])
+
     def test_inventory_and_evidence(self):
         self.assertEqual(
             [r["id"] for r in self.rows],

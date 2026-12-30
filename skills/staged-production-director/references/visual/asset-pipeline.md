@@ -53,7 +53,7 @@ Collision Planning (if game asset)
 - Define asset purpose: hero prop, modular kit piece, background filler
 - Target platform: mobile, console, PC, cinematic-only
 - Document polycount, texture resolution, LOD requirements
-- Choose style skill: horror, lowpoly, stylized, realistic
+- Choose the style: `realistic-style` for photoreal work, `blender-stylized-npr` for stylized work
 
 ### Scale Planning
 - Establish scene scale (1 Blender unit = 1 meter default)
@@ -115,7 +115,7 @@ Collision Planning (if game asset)
 - Run `visual-match-checklist.md` when reference was provided
 
 ### Optimization
-- Run asset-optimization validation
+- Run `blender-game-optimization` checks
 - Create LODs if required
 - Collapse unnecessary subdivisions
 
@@ -129,7 +129,7 @@ Collision Planning (if game asset)
 - Separate `COL_` collection; never export render mesh as collision
 
 ### Export
-- Apply export-pipeline skill for target format
+- Apply `blender-export-pipelines` for target format
 - Verify scale, axis, pivot, normals, animation
 
 ### Validation
@@ -142,10 +142,10 @@ Collision Planning (if game asset)
 
 | Asset Type | Critical Phases | Typical Skills |
 |------------|-----------------|----------------|
-| Hard surface prop | Scale → Silhouette → Bevel → UV → PBR | hard-surface, materials, export-pipeline |
-| Environment modular | Modular planning → Instances → Texel density | environment-artist, geometry-nodes, uv-workflow |
-| Character | Anatomy → Topology → Retopo → Rig | character-artist, retopology, rigging |
-| Creature | Anatomy → Sculpt → Retopo → Rig | creature-artist, sculpting, retopology |
-| Procedural kit | Node design → Variation → Optimization | geometry-nodes, procedural-modeling |
-| Cinematic set | Composition → Lighting → Rendering | lighting, rendering, realistic-style |
-| **Reference image match** | Analysis → Camera → Tiers → Materials → Lighting → Compare | reference-image-match, blender-director, rendering |
+| Hard surface prop | Scale → Silhouette → Bevel → UV → PBR | prop-artist, blender-hardsurface-modeling, blender-pbr-materials, blender-export-pipelines |
+| Environment modular | Modular planning → Instances → Texel density | environment-artist, blender-geometry-nodes, blender-retopology-uv |
+| Character | Anatomy → Topology → Retopo → Rig | blender-sculpting, blender-retopology-uv, blender-character-rigging |
+| Creature | Anatomy → Sculpt → Retopo → Rig | blender-sculpting, blender-retopology-uv, blender-character-rigging |
+| Procedural kit | Node design → Variation → Optimization | blender-geometry-nodes, blender-environment-kits |
+| Cinematic set | Composition → Lighting → Rendering | scene-assembly, lighting, blender-rendering, realistic-style |
+| **Reference image match** | Analysis → Camera → Tiers → Materials → Lighting → Compare | staged-production-director with [reference-image-match.md](reference-image-match.md), blender-rendering |

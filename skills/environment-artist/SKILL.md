@@ -53,7 +53,7 @@ Grid Definition → Corner/Edge/Fill Pieces → Trim Sheets
 |----------|-----------|------|
 | Interior walls | 2m or 4m | 0.5m sub-grid |
 | Exterior facades | 4m modules | 1m sub-grid |
-| Roads | 4m lane width | Centerline snap |
+| Roads | 3–3.7m lane width, 4m if the kit grid requires it | Centerline snap |
 | Props | 0.5m | Free placement |
 
 Name modules: `SM_Env_[Type]_[Role]_[Size]`
@@ -83,9 +83,9 @@ Example: `SM_Env_Wall_Corner_2m`
 | Hero tree | Hand model + cards | 5k–15k tris |
 | Mid tree | Simplified + impostor LOD | 2k–5k tris |
 | Bush | Cards + cluster | 500–2k tris |
-| Grass | Cards or geo nodes scatter | 2–50 tris per blade |
+| Grass | Cards or geo nodes scatter | 1–7 tris per blade |
 
-Use geometry nodes for scatter; see geometry-nodes skill.
+Use geometry nodes for scatter; see [blender-geometry-nodes](../blender-geometry-nodes/SKILL.md).
 
 ## Architecture
 
@@ -126,13 +126,12 @@ Use geometry nodes for scatter; see geometry-nodes skill.
 - LODs: 50%/25%/10% per module
 - Occlusion: don't model unseen backsides
 
-## MCP Integration
+## Blender operations
 
-1. Create modular pieces with exact dimensions via MCP
-2. Set up collection instances for kit preview
-3. Scatter vegetation via geometry nodes (MCP)
-4. Query total scene polycount
-5. Organize export collections by kit type
+- `kit_check --grid 2 --pivot corner` measures module dimensions and pivots. `--fix` moves the pivots on a saved copy.
+- `scatter --target Ground --collection Rocks --min-distance 0.5 --max-slope 35 --seed 7` places instances with a repeatable layout.
+- `terrain --size 200 --res 512 --erosion 30 --material` builds the ground. Read `slope_mean_deg` before placing buildings.
+- `mesh_stats` reports triangles, materials and estimated draw calls for the assembled kit.
 
 ## Constraints
 
@@ -156,13 +155,13 @@ Use geometry nodes for scatter; see geometry-nodes skill.
 |-------|-----------|-----------|
 | Modular kit design | `references/modular-kits.md` | Kit creation |
 | Composition | `references/composition.md` | Scene layout |
-| Pipeline | `../references/asset-pipeline.md` | Phase context |
+| Pipeline | [asset-pipeline.md](../staged-production-director/references/visual/asset-pipeline.md) | Phase context |
 
 ## Style Integration
 
 | Style | Approach |
 |-------|----------|
-| horror-style | Claustrophobic corridors; sparse lighting |
-| lowpoly-style | Large flat shapes; minimal modules |
-| stylized-style | Exaggerated proportions; bold colors |
-| realistic-style | High detail hero; scanned textures |
+| Horror | Claustrophobic corridors; sparse lighting |
+| Low-poly | Large flat shapes; minimal modules |
+| Stylized ([blender-stylized-npr](../blender-stylized-npr/SKILL.md)) | Exaggerated proportions; bold colors |
+| Realistic ([realistic-style](../realistic-style/SKILL.md)) | High detail hero; scanned textures |

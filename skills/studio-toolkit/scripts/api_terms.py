@@ -126,13 +126,6 @@ CATALOGUE_ALIASES = {
 }
 
 
-def catalogue_terms(query):
-    return [
-        (word, *CATALOGUE_ALIASES.get(word.removeprefix("ال"), ()))
-        for word in query.casefold().split()
-    ]
-
-
 def tokens(value):
     value = unicodedata.normalize("NFKC", str(value))
     value = (

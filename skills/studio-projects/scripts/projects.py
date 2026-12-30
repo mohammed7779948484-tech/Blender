@@ -15,43 +15,9 @@ from dependencies import dependencies
 from snapshots import location, package, prepare, verify
 
 ROOT = Path(__file__).resolve().parents[1]
-ALIASES = {
-    "سوائل": "fluid",
-    "ماء": "water",
-    "مياه": "water",
-    "محاكاة": "simulation",
-    "عمائر": "building",
-    "مباني": "building",
-    "مبنى": "building",
-    "عقار": "architecture",
-    "مدن": "city",
-    "مدينة": "city",
-    "خرائط": "map",
-    "تضاريس": "terrain",
-    "اشجار": "tree",
-    "أشجار": "tree",
-    "تدمير": "fracture",
-    "سائل": "fluid",
-    "مبانٍ": "building",
-    "شجر": "tree",
-    "شجرة": "tree",
-    "صخور": "rock",
-    "ثلج": "snow",
-    "خامات": "material",
-    "خامة": "material",
-    "تظليل": "shader",
-    "إضاءة": "lighting",
-    "اضاءة": "lighting",
-    "كاميرا": "camera",
-    "حركة": "animation",
-    "تحريك": "animation",
-    "عظام": "rig",
-    "تكسير": "fracture",
-    "عقد": "nodes",
-    "صوت": "audio",
-    "مهارات": "skills",
-}
-
+# Both inventories share one matcher. Appending keeps local module names first.
+sys.path.append(str(ROOT.parent / "studio-toolkit/scripts"))
+from lookup import note, rank
 
 def catalogue():
     rows = json.loads((ROOT / "catalog/projects.json").read_text(encoding="utf-8"))
@@ -78,22 +44,22 @@ def search(rows, query, level=None, gpu=False, context7=False):
     if re.fullmatch("p?[0-9]+", query.strip().lower()):
         rows = [select(rows, query.strip())]
         query = ""
-    terms = [
-        ALIASES.get(w, ALIASES.get(w.removeprefix("ال"), w))
-        for w in query.casefold().split()
+    rows = [
+        p
+        for p in rows
+        if not (
+            (context7 and not p.get("context7"))
+            or (level and p["level"] != level)
+            or (gpu and not p.get("gpu"))
+        )
     ]
-
-    def score(p):
-        if context7 and not p.get("context7"):
-            return -1
-        key = (p["id"] + " " + p["repo"] + " " + p["tags"]).casefold()
-        desc = (p["use"] + " " + p["entry"]).casefold()
-        scores = [2 if t in key else 1 if t in desc else 0 for t in terms]
-        if 0 in scores or (level and p["level"] != level) or (gpu and not p.get("gpu")):
-            return -1
-        return sum(scores)
-
-    found = [(score(r), r) for r in rows]
+    found = rank(
+        rows,
+        query,
+        lambda p: (f"{p['id']} {p['repo']} {p['tags']}", f"{p['use']} {p['entry']}"),
+    )
+    if query and (message := note(found, "studio-toolkit/scripts/search.py")):
+        print(message, file=sys.stderr)
     return [
         dict(
             id=r["id"],
@@ -106,9 +72,9 @@ def search(rows, query, level=None, gpu=False, context7=False):
             rights_review=r.get("rights_review"),
             local_scope=r.get("local_scope"),
             context7=r.get("context7"),
+            **({"unmatched": missing} if missing else {}),
         )
-        for s, r in sorted(found, key=lambda x: -x[0])
-        if s >= 0
+        for r, missing in found
     ]
 
 

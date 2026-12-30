@@ -183,6 +183,7 @@ def run(engine=None, preset="preview", res=None, percent=None, samples=None, out
             info["warning"] = f"{format} preset does not deliver alpha. Use PNG or EXR for transparency"
         info["res"] = [r.resolution_x * r.resolution_percentage // 100,
                        r.resolution_y * r.resolution_percentage // 100]
+        info["percent"] = r.resolution_percentage
         info["view"] = color.view_transform
         if movie and any(size % 2 for size in info["res"]):
             raise ValueError("movie output needs even dimensions after applying --percent")

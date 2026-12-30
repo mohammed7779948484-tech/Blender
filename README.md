@@ -4,6 +4,10 @@
 
 [Release v6.1.0](https://github.com/mohammed7779948484-tech/Blender/releases/tag/v6.1.0) · [Windows setup](skills/studio-setup/references/start.md) · [Codex rules](AGENTS.md) · [Claude Code rules](CLAUDE.md) · [Sources and licenses](skills/studio-setup/references/sources.md)
 
+![Green perfume bottle on dark stone with a strip of light crossing the glass](skills/studio-toolkit/examples/Verdant.png)
+
+*Verdant, frame 84. Open the [Blender scene](skills/studio-toolkit/examples/Verdant.blend), inspect the [scene recipe](skills/studio-toolkit/examples/bottle.json) or read [what each review changed](skills/staged-production-director/references/product-shot.md).*
+
 ![Orbit train arriving at a station](skills/studio-toolkit/examples/Orbit.png)
 
 *Orbit, frame 72. Open the [Blender scene](skills/studio-toolkit/examples/Orbit.blend) or inspect the [scene recipe](skills/studio-toolkit/examples/metro.json).*
@@ -47,6 +51,8 @@ For a live session, follow [MifBlender setup](skills/studio-mcp/SKILL.md) and th
 ## How direction works
 
 > Create a six-second spot for a green perfume bottle on dark stone. Move a band of light across the glass while keeping the label legible. Deliver the editable scene, video and review previews.
+
+The [Verdant example](skills/staged-production-director/references/product-shot.md) carries this brief through five review decisions.
 
 1. **Art direction** defines the intended image, reference and reading time. Here the label must survive the moving reflection.
 2. **The Production Director** chooses a decision from the [12-stage workflow](skills/staged-production-director/references/pipeline.md), consults the [specialist map](skills/staged-production-director/references/routing.md) and verifies an available tool. Small tasks may need one pass.
@@ -122,7 +128,10 @@ git switch -c feature/camera-review origin/main
 py -3 -B skills/studio-setup/tests/test_bundle.py
 py -3 -B skills/studio-setup/tests/test_native.py
 py -3 -B skills/studio-projects/tests/test_projects.py
+py -3 -B skills/blender-core/tests/test_tools.py
 git diff --check
 ~~~
+
+The last test needs `BLENDER_EXE`. [GitHub Actions](.github/workflows/checks.yml) runs the same tests on Linux and Windows for every pull request. It also rebuilds Orbit and Verdant in Blender 5.2.6 and 5.3.1 and exercises the installer with MCP setup skipped.
 
 Compare [V4](https://github.com/mohammed7779948484-tech/Blender/tree/v4.0.0) with `git diff --stat v4.0.0 HEAD -- skills`. To inspect it separately, use `git worktree add --detach ../Studio-V4 v4.0.0` with an unused path.

@@ -2,7 +2,7 @@
 
 import argparse, html, json
 from pathlib import Path
-from api_terms import CATALOGUE_ALIASES
+from lookup import browser_matcher
 from catalogue import rows
 
 ROUTES = {
@@ -93,17 +93,16 @@ span{border-radius:28px;text-align:center;padding:5px 8px;font-size:.8rem;backgr
                 f'<a href="{esc(link)}" target="_blank" rel="noopener noreferrer">Source ↗</a>'
             )
         parts.append("</article></details>")
-    aliases = json.dumps(CATALOGUE_ALIASES, ensure_ascii=True)
-    parts.append(f"</main><script>const aliases=new Map(Object.entries({aliases}));")
+    parts.append("</main><script>" + browser_matcher())
     parts.append(r"""
 const el=id=>document.getElementById(id),items=[...document.querySelectorAll('details')];
-function filterRows(){let n=0,term=el('q').value.trim().toLowerCase(),route=el('route').value,state=el('state').value;
- const groups=term.split(/\s+/).map(word=>[word,...(aliases.get(word.replace(/^\u0627\u0644/,''))||[])]);
- for(const d of items){
- const text=d.textContent.toLowerCase();
- const matched=/^[0-9]+$/.test(term)?d.firstElementChild.dataset.index===term:groups.every(g=>g.some(word=>text.includes(word)));
- d.hidden=!matched||!!route&&route!==d.dataset.route||!!state&&state!==d.dataset.status;if(!d.hidden)n++}
- el('count').textContent=n+' of '+items.length+' records'}
+function filterRows(){let n=0,term=el('q').value.trim(),route=el('route').value,state=el('state').value;
+ const row=/^[0-9]+$/.test(term),groups=row?[]:parseQuery(term);
+ const allowed=items.filter(d=>(!route||route===d.dataset.route)&&(!state||state===d.dataset.status)&&(!row||d.firstElementChild.dataset.index===term));
+ const scores=new Map(allowed.map(d=>[d,matchedWords(groups,d.querySelector('bdi').textContent,d.textContent)]));
+ const best=Math.max(0,...scores.values()),partial=best<groups.length;
+ for(const d of items){d.hidden=!scores.has(d)||scores.get(d)!==best||partial&&!best;if(!d.hidden)n++}
+ el('count').textContent=n+' of '+items.length+' records'+(partial&&best?' · Partial match, '+best+' of '+groups.length+' words':'')}
 for(const id of ['q','route','state'])el(id).addEventListener('input',filterRows);filterRows()
 </script></html>""")
     return "".join(parts)

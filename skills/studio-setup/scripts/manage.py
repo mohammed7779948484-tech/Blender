@@ -221,4 +221,6 @@ def main():
 
 
 if __name__ == "__main__":
+    # Redirected output on Windows defaults to a legacy code page.
+    sys.stdout.reconfigure(encoding="utf-8")
     main()

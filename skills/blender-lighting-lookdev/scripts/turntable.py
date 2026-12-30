@@ -85,6 +85,7 @@ def run(objects=None, rig="studio", hdri=None, hdri_strength=1.0, frames=120, le
         raise ValueError("an HDRI rig needs an existing --hdri image")
     bx.clear_generated("turntable")
     sc = bpy.context.scene
+    others = [ob.name for ob in sc.objects if ob.type == "LIGHT" and not ob.hide_render]
     col = bpy.data.collections.get(PREFIX + "Lookdev") or bpy.data.collections.new(PREFIX + "Lookdev")
     if col.name not in sc.collection.children:
         sc.collection.children.link(col)
@@ -110,7 +111,7 @@ def run(objects=None, rig="studio", hdri=None, hdri_strength=1.0, frames=120, le
     nlights = 0
     if rig in ("studio", "both"):
         d = dist * 0.8
-        key_power = 60 * d * d
+        key_power = 10 * d * d  # an area light of 10 d^2 W reads an 18% card as 0.18 at distance d
         for name, az, elv, k, size in (("Key", -45, 35, 1.0, 1.0), ("Fill", 50, 15, 0.35, 1.5),
                                        ("Rim", 160, 40, 0.8, 0.6)):
             a, e = math.radians(az), math.radians(elv)
@@ -155,7 +156,9 @@ def run(objects=None, rig="studio", hdri=None, hdri_strength=1.0, frames=120, le
         for fc in _fcurves(pivot):
             for kp in fc.keyframe_points:
                 kp.interpolation = "LINEAR"
-    return {"ok": True, "camera": cam.name, "lens": lens, "distance": round(dist, 3), "lights": nlights,
+    extra = {"other_lights": others, "warnings": [
+        "existing lights still illuminate this view; hide them in renders to judge the rig alone"]} if others else {}
+    return {"ok": True, **extra, "camera": cam.name, "lens": lens, "distance": round(dist, 3), "lights": nlights,
             "frames": frames, "pivot": pivot.name, "collection": col.name,
             "note": "frame N+1 == frame 1, so 1..N loops seamlessly"}
 

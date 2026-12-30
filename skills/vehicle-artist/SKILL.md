@@ -64,6 +64,12 @@ Ortho refs → Chassis blockout → Body volumes → Wheel/suspension
 | `SM_Vehicle_Light_*` | Emissive materials |
 | `SM_Vehicle_Interior` | Cull on distant LODs |
 
+## Wheels and reflections
+
+- Drive wheel rotation from signed travel divided by radius. Check an intermediate angle as well as a full turn. Toolkit 201 Rigacar provides the rig when installed.
+- Test the body with a long, narrow Area light. The reflection should flow across a panel without a kink. A kink marks a curvature fault in the mesh.
+- Use Coat for clear lacquer over paint with a lower roughness than the base.
+
 ## LOD Guidance
 
 | LOD | Focus |
@@ -73,13 +79,13 @@ Ortho refs → Chassis blockout → Body volumes → Wheel/suspension
 | LOD2 | Body + wheels + glass only |
 | LOD3 | Impostor / ultra-low hull |
 
-Use `lod-pipeline` for generation and validation.
+Use [blender-game-optimization](../blender-game-optimization/SKILL.md) (`make_lods`, `mesh_stats`) for generation and validation.
 
 ## Collision
 
 - Simple convex hulls per major volume
 - Wheel capsules/cylinders separate if physics-driven
-- See `collision-proxy`
+- See [blender-export-pipelines](../blender-export-pipelines/SKILL.md) for engine collision naming and [blender-simulation](../blender-simulation/SKILL.md) for physics colliders
 
 ## Constraints
 
@@ -97,6 +103,6 @@ Use `lod-pipeline` for generation and validation.
 
 | Topic | Reference | Load When |
 |-------|-----------|----------|
-| Proportion Blockout | `references/proportion-blockout.md` | When needed |
-| Vehicle Object Split | `references/vehicle-object-split.md` | When needed |
-| Vehicle Lod Targets | `references/vehicle-lod-targets.md` | When needed |
+| Proportion Blockout | `references/proportion-blockout.md` | Before panel detail |
+| Vehicle Object Split | `references/vehicle-object-split.md` | Separating animated and transparent parts |
+| Vehicle Lod Targets | `references/vehicle-lod-targets.md` | Planning levels of detail |

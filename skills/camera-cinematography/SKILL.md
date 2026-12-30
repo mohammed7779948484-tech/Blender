@@ -21,81 +21,46 @@ Choose the camera position for what it reveals. On a descent from above a street
 
 For implementation, consult [blender-camera-framing](../blender-camera-framing/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
-Intentional framing. Lens language. Motivated camera moves. Shot-ready cameras.
+Use for stills with intent, animated moves, matching a reference lens and shot layout.
 
-## When to Use
+## Lens
 
-- Cinematic stills and turntables with purpose
-- Animated camera moves (dolly, crane, orbit, handheld)
-- Matching reference camera / lens feel
-- Shot layout for lookdev and portfolio
-
-## Workflow
-
-```
-Shot intent → Camera + target empty → Lens/FOV → Composition
-  → Focus/DoF → Move (if animated) → Viewport check → Render/comp
-```
-
-## Naming
-
-- `CAM_[Shot]_[Angle]`
-- `EMPTY_CamTarget_[Shot]`
-- Collection: `COL_Cameras`
-
-## Lens Guide
-
-| Feel | Focal (FF equiv) | Notes |
+| Intent | Full-frame focal length | Watch for |
 |------|------------------|-------|
-| Wide establishing | 18–28mm | Distortion; watch edges |
-| Story / product | 35–50mm | Natural |
-| Portrait / hero | 85–135mm | Compression |
-| Tele drama | 150mm+ | Flat space |
+| Wide establishing | 18–28 mm | Stretched objects near the edges |
+| Story or product | 35–50 mm | A default choice without a reason |
+| Portrait or hero | 85–135 mm | Background compression |
+| Surveillance or long view | 150 mm+ | Flattened depth |
 
-Sensor fit and resolution affect FOV — set camera sensor intentionally.
+Perspective comes from camera distance. Choose the position first, then the focal length that frames it. These numbers assume a 36 mm sensor width, so check `camera.data.sensor_width` and `sensor_fit` before matching a reference.
 
-## Composition Checklist
+## Composition
 
-- [ ] Subject readable in silhouette
-- [ ] Headroom / lead room intentional
-- [ ] Horizon level (unless motivated)
-- [ ] Foreground / mid / background depth
-- [ ] Avoid tangent mergers on edges
+- Subject reads in silhouette with no tangent at its edges
+- Headroom and lead room are intentional
+- Horizon is level unless the story motivates a tilt
+- Foreground, midground and background separate in value
 
-## Camera Animation
+## Movement
 
-| Move | Use |
-|------|-----|
-| Orbit | Product / character showcase |
-| Dolly in | Reveal / tension |
-| Crane | Scale / establishing |
-| Handheld noise | Documentary / horror unease |
-| Locked off | Archviz / product purity |
+| Move | Use | Tip |
+|------|-----|-----|
+| Orbit | Product or character showcase | Aim at a target empty |
+| Slow dolly in | Focus, tension or a reveal | Ease both ends |
+| Crane | Scale or establishing | Start with the view partly covered |
+| Handheld | Documentary or unease | Low amplitude. Toolkit 204 applies recorded shake |
+| Locked off | Architecture or product | Exactly level |
 
-Animate camera + target empties; prefer slow ease-in/out.
+Animate the camera and its target separately. Change focal length during a move only for a motivated effect.
 
-## DoF
+## Depth of field
 
-- Focus on primary subject empty
-- F-stop for style: shallow for hero, deeper for environments
-- Preview in Eevee; final in Cycles if needed
+- Set `camera.data.dof.focus_object` to an empty on the subject. It takes precedence over `focus_distance`.
+- Blur depends on real scale. A bottle modeled at 10 m will not blur like a 10 cm bottle at the same f-stop. Fix scale before changing `aperture_fstop`.
+- Use shallow focus for a hero and deeper focus for environments. Confirm the final blur in the delivery engine and avoid focus changes that lack a cue.
 
-## Constraints
+## Measure
 
-### MUST DO
-- Name cameras and targets
-- Match aspect ratio to delivery
-- Check framing at start, mid, end of moves
+Run `camera_frame --objects Hero --frames 1,36,72 --safe 0.05 0.05 0.95 0.95` from [blender-camera-framing](../blender-camera-framing/SKILL.md). Read `failures` for each frame. Match the render aspect ratio to the delivery before framing.
 
-### MUST NOT DO
-- Default 50mm for every shot without intent
-- Animate FOV wildly unless motivated
-- Crop critical silhouette out of frame
-
-## Reference Guide
-
-| Topic | Reference | Load When |
-|-------|-----------|----------|
-| Lens And Composition | `references/lens-and-composition.md` | When needed |
-| Camera Move Library | `references/camera-move-library.md` | When needed |
-| Dof Guide | `references/dof-guide.md` | When needed |
+Name cameras `CAM_[Shot]_[Angle]`, targets `EMPTY_CamTarget_[Shot]` and the collection `COL_Cameras`.

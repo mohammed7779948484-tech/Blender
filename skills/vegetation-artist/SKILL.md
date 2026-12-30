@@ -21,65 +21,35 @@ Establish a single tree with a clear silhouette at real scale in meters. Lock th
 
 For implementation, consult [blender-geometry-nodes](../blender-geometry-nodes/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
-Believable plants. Card efficiency. Wind-ready pivots. Canopy LODs.
+Use for trees, bushes, grass, ivy, flowers and forest kits.
 
-## When to Use
+## Choose the construction
 
-- Trees, bushes, grass, ivy, flowers
-- Forest kits and hero trees
-- Grass card / leaf atlas workflows
+| Shot | Construction | Generator |
+|---|---|---|
+| Hero tree near the camera | Modeled branches with leaf cards or meshes | Toolkit 72 Sapling or 98 Modular Tree |
+| Midground | Simplified branches and card clusters | Same generator with fewer levels |
+| Distant forest | Instances or billboards | `scatter` with a fixed seed |
+| Grass field | Blade meshes or cards, instanced | Geometry Nodes |
 
-## Path Decision
+Confirm that the generator is installed before planning around it. See [studio-toolkit](../studio-toolkit/SKILL.md).
 
-```
-Hero tree close-up → Branch hierarchy + leaf cards
-Background forest → Billboards / GN instances + heavy LOD
-Grass field → Cards + GN scatter
-```
+## Build
 
-## Workflow
+1. Block the trunk and main branches at real height. Judge the silhouette against the sky.
+2. Add branch levels until the closest view holds. Then place leaves.
+3. Put the origin at the ground contact. Scatter tools align and scale from that point.
+4. Instance with `scatter --max-slope`, `--height-min` and `--min-distance`. Keep instances unrealized. A realized forest multiplies memory by the number of trees.
 
-```
-Trunk/branch blockout → Branch levels → Leaf/card placement
-  → Atlas materials → Wind vertex colors → LODs → Scatter
-```
+**Leaf materials.** Thin leaves need light from behind. Mix Translucent BSDF with the surface and compare a backlit leaf with a photograph. Pack species variants in one atlas with the pivot at the stem. Use alpha clip or dither for engines.
 
-## Game Plant Structure
+## Game levels of detail
 
-| Part | Notes |
-|------|-------|
-| Trunk | Opaque; solid materials |
-| Branches | Merge small twigs early on LODs |
-| Leaves | Alpha cards; atlas |
-| Impostor | Billboard or baked card for far LOD |
+| LOD | Contents |
+|---|---|
+| 0 | Trunk, branches and leaf cards |
+| 1 | Fewer cards, merged twigs |
+| 2 | Crown clusters |
+| 3 | Billboard impostor |
 
-## Atlas Rules
-
-- Pack leaf variants in one atlas
-- Consistent pivot at card base
-- Alpha tested or dithered for engines
-
-## Wind Prep
-
-- Vertex colors: `VC_Wind` (trunk=0 → tips=1)
-- Pivot at ground plant base
-- Optional GN wind for cinematic only
-
-## Constraints
-
-### MUST DO
-- Plan LODs with canopy silhouette
-- Keep leaf alpha cheap
-- Ground pivot correct for scatter
-
-### MUST NOT DO
-- Unique leaf mesh per leaf on game trees
-- Skip impostor for dense forests
-
-## Reference Guide
-
-| Topic | Reference | Load When |
-|-------|-----------|----------|
-| Leaf Atlas | `references/leaf-atlas.md` | When needed |
-| Tree Lod | `references/tree-lod.md` | When needed |
-| Wind Vertex Colors | `references/wind-vertex-colors.md` | When needed |
+Preserve the canopy silhouette at every level. For wind, store a `VC_Wind` color attribute from 0 at the trunk to 1 at the tips and document what the engine shader expects.

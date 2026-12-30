@@ -1,11 +1,14 @@
 # Cinematic Light Rigs
 
+Power values assume the stated distance. For another distance, multiply by the square of the ratio. See [power and distance](../SKILL.md#power-and-distance).
+
 ## Three-Point Studio
 
 ```
-LGT_Key: Area 1m², 45° elevation, 30° azimuth, 5500K, strength 500W
-LGT_Fill: Area 2m², opposite side, 5500K, strength 150W (30% key)
-LGT_Rim: Spot, behind subject 135°, 3200K warm, strength 300W
+Distance: 3m for every light
+LGT_Key: Area 1m², 45° elevation, 30° azimuth, 5500K, 90W
+LGT_Fill: Area 2m², opposite side, 5500K, 30W (one third of key)
+LGT_Rim: Spot, behind subject 135°, 3200K warm, 360W (equal to key)
 ```
 
 ## Product Hero Shot
@@ -22,7 +25,7 @@ Camera: 85mm, f/2.8 DOF on hero detail
 ```
 Sun: 3000K, angle 5° above horizon
 Fill: Sky HDRI warm, strength 0.3
-Volumetrics: Light density 0.01 for atmospheric haze
+Volumetrics: Volume Scatter in a box around the shot, density 0.01 (about 400m visibility)
 ```
 
 ## Turntable Asset Preview
@@ -37,4 +40,4 @@ Background: Mid-gray for PBR accuracy
 
 ## Render Settings Pairing
 
-Cycles 256+ samples, Denoise ON, AgX view transform, Medium Contrast look.
+Cycles 256+ samples, Denoise ON, AgX view transform, `AgX - Medium High Contrast` look. Judge exposure with the look set to None first.

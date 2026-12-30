@@ -376,9 +376,14 @@ def run(time=None, mood="none", elevation=None, heading=None, overcast=None, fog
         p["heading"] = (yaw + 135.0) % 360
     p["fog_far"] = max(extent * 4, 200.0)
     bx.clear_generated("scene_mood")
+    suns = [ob.name for ob in sc.objects
+            if ob.type == "LIGHT" and ob.data.type == "SUN" and not ob.hide_render]
     col = _coll()
     res = {"ok": True, "time": p["time"], "mood": mood, "heading": round(p["heading"], 1)}
     warnings = []
+    if suns:
+        res["other_suns"] = suns
+        warnings.append("existing sun lights cast a second shadow; hide them in renders")
 
     # key light (sun / moon) in sky-model units, before the brightness multiplier
     key_dir, key_e, key_rgb = None, 0.0, (1, 1, 1)

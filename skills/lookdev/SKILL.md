@@ -21,60 +21,30 @@ Lock the camera, AgX view transform and exposure. Compare two materials under ne
 
 For implementation, consult [blender-pbr-materials](../blender-pbr-materials/SKILL.md). Check [Studio Toolkit](../studio-toolkit/SKILL.md) before writing a custom algorithm. For live work, verify MifBlender tool names and parameters with [Studio MCP](../studio-mcp/SKILL.md). Apply game and export guidance only when required by the deliverable. Return the test version, observed change and remaining differences from the reference to the Production Director.
 
-Material + light + camera loop. Screenshot compare. Stop when it reads.
+Use to finish an asset's shading, match a material reference or check a surface on a turntable. This skill connects [blender-pbr-materials](../blender-pbr-materials/SKILL.md) and [lighting](../lighting/SKILL.md).
 
-## When to Use
+## Order of work
 
-- Finalizing asset shading before export/portfolio
-- Turntable / grey shader checks
-- Matching material references
-- Bridging `materials` and `lighting` intentionally
+1. Render a gray clay pass. Fix proportions, bevels and normals here. A roughness map cannot repair modeling.
+2. Apply base values under a neutral rig. `turntable --objects Asset --backdrop` places three lights and an 18% gray backdrop. A gray card under this rig reads near 0.2 at exposure 0.
+3. Check values with the `AgX - Greyscale` look, then restore the shot look.
+4. Move to the shot lighting. List the gaps against the reference and stop after three to five passes if the list no longer shrinks.
 
-## Workflow
-
-```
-Clay/grey pass → Base materials → Neutral light rig
-  → Beauty light → Screenshot → Gap list → Iterate (≤3–5)
-  → Optional grade → QA
-```
-
-## Standard Rigs
+Change **one variable per pass**: material, light or camera. Keep every preview with the setting that changed.
 
 | Rig | Use |
 |-----|-----|
-| Neutral 3-point | Evaluate materials fairly |
-| HDRI studio | Product / character |
-| In-situ scene lights | Final context |
-
-Keep a reusable `COL_Lookdev_Lights` + `CAM_Lookdev_*`.
+| Neutral three-point | Evaluate materials fairly |
+| Studio HDRI | Products and characters that need varied reflections |
+| Shot lights | Final context |
 
 ## Checklist
 
-- [ ] Values read in grayscale
-- [ ] Specular roughness believable
-- [ ] Edges catch light (bevels/normals)
-- [ ] Emissive under control
-- [ ] No pure black / pure white traps unless stylized
-- [ ] Matches reference palette if provided
+- [ ] Values read in grayscale without pure black or white traps
+- [ ] Roughness breaks up the highlight at the intended viewing size
+- [ ] Edges catch light through bevels and normals
+- [ ] Emission stays below the level that hides the surface shape
+- [ ] Palette matches the reference under the same view transform
+- [ ] Existing scene lights are hidden while judging the neutral rig. The tool lists them in `other_lights`
 
-## Iteration Rule
-
-Each pass: change one major variable (material OR light OR camera), then screenshot.
-
-## Constraints
-
-### MUST DO
-- Grey pass before fancy textures when forms unsure
-- Capture screenshots each iteration
-- Hand off to `qa-review` before ship
-
-### MUST NOT DO
-- Fix modeling problems only with roughness maps
-- Infinite tweak loops without gap list
-
-## Reference Guide
-
-| Topic | Reference | Load When |
-|-------|-----------|----------|
-| Lookdev Rig | `references/lookdev-rig.md` | When needed |
-| Lookdev Checklist | `references/lookdev-checklist.md` | When needed |
+Keep the reusable rig in `COL_Lookdev_Lights` with cameras named `CAM_Lookdev_*`. Hand off to [blender-asset-qa](../blender-asset-qa/SKILL.md) before delivery.
