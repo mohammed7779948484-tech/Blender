@@ -4,6 +4,7 @@ from html import escape
 from pathlib import Path
 import json
 from projects import catalogue
+from lookup import browser_matcher
 
 TARGET = Path(__file__).resolve().parents[1] / "references/projects.html"
 
@@ -89,7 +90,7 @@ def render(rows):
     return (
         HEAD.replace("{{stats}}", stats).replace("{{count}}", str(len(rows)))
         + cards
-        + TAIL
+        + TAIL.replace("{{matcher}}", browser_matcher())
     )
 
 
@@ -128,19 +129,25 @@ TAIL = """
 <p id="none" hidden>No matching projects. Try a shorter search or clear the filters.</p>
 </main>
 <script>
+{{matcher}}
 const all = Array.from(document.querySelectorAll("details"));
 const byId = id => document.getElementById(id);
 function filterProjects() {
- const words = byId("query").value.toLowerCase().trim().split(/\\s+/);
+ const query = byId("query").value.trim();
+ const exact = /^p?[0-9]+$/i.test(query) ? "P" + query.replace(/^p/i, "").padStart(3, "0") : "";
+ const groups = exact ? [] : parseQuery(query);
  const status = byId("status").value, flag = byId("flag").value;
+ const allowed = all.filter(p => (!exact || p.id === exact) &&
+   (!status || p.dataset.status === status) && (!flag || p.dataset.flags.split(" ").includes(flag)));
+ const scores = new Map(allowed.map(p => [p, matchedWords(groups, p.querySelector(".repo").textContent, p.dataset.terms)]));
+ const best = Math.max(0, ...scores.values()), partial = best < groups.length;
  let count = 0;
  for (const project of all) {
-   const d = project.dataset;
-   project.hidden = !words.every(w => d.terms.includes(w)) ||
-       (!!status && d.status !== status) || (!!flag && !d.flags.split(" ").includes(flag));
+   project.hidden = !scores.has(project) || scores.get(project) !== best || (partial && !best);
    if (!project.hidden) count++;
  }
- byId("found").textContent = count+" of "+all.length;
+ byId("found").textContent = count+" of "+all.length+
+   (partial && best ? " · Partial match, "+best+" of "+groups.length+" words" : "");
  byId("none").hidden = count !== 0;
 }
 byId("filters").addEventListener("input",filterProjects);

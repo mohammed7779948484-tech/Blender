@@ -1,5 +1,6 @@
 """Rank catalogue entries for a short task description. Shared by both inventories."""
 
+import json
 import re
 
 from api_terms import CATALOGUE_ALIASES, STOP
@@ -213,3 +214,45 @@ def note(results, other):
             f"Also search {other}."
         )
     return ""
+
+
+def browser_matcher():
+    """Return JavaScript that applies the same vocabulary in the offline pages."""
+    words = sorted({*ALIASES, *SYNONYMS, *PHRASES.values()})
+    expanded = {}
+    for word in words:
+        # Keep single words only. parse() would drop a stop word or split a phrase.
+        for _, literal, related in parse(word)[:1]:
+            expanded[word] = [*literal, *related]
+    vocabulary = json.dumps(
+        dict(
+            words=expanded,
+            phrases=PHRASES,
+            stop=sorted({fold(word) for word in STOP}),
+        ),
+        ensure_ascii=True,
+        separators=(",", ":"),
+    )
+    return "const vocabulary=" + vocabulary + ";" + BROWSER
+
+
+BROWSER = r"""
+const known=new Map(Object.entries(vocabulary.words));
+const escaped=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const fold=s=>s.toLowerCase().replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0629/g,'\u0647').replace(/\u0649/g,'\u064a');
+const singular=w=>w.length>4&&w.endsWith('ies')?w.slice(0,-3)+'y':w.length>3&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w;
+function parseQuery(query){
+ let text=fold(query).trim().split(/\s+/).join(' ');
+ for(const [phrase,word] of Object.entries(vocabulary.phrases))text=(' '+text+' ').replace(' '+phrase+' ',' '+word+' ').trim();
+ const words=text.split(' ').filter(Boolean),kept=words.filter(w=>!vocabulary.stop.includes(w));
+ return (kept.length?kept:words).map(w=>{
+  const terms=[w,w.replace(/^\u0627\u0644/,''),singular(w)].flatMap(v=>[v,...(known.get(v)||[])]);
+  return [...new Set(terms)].map(term=>({term,at:new RegExp('(?<![\\p{L}\\p{N}])'+escaped(term)+(term.length<4?'s?(?![\\p{L}\\p{N}])':''),'u')}));
+ });
+}
+// Count the matched words. A long term may also start inside a compound name.
+function matchedWords(groups,name,text){
+ name=fold(name);text=fold(text);
+ return groups.filter(g=>g.some(({term,at})=>at.test(name)||at.test(text)||term.length>4&&name.includes(term))).length;
+}
+"""
