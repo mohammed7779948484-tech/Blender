@@ -1,0 +1,1455 @@
+{
+  "scope": "Historical Linux x64 CPU tests. Local compatibility requires a separate run.",
+  "results": [
+    {
+      "id": "P001",
+      "rev": "0112819cec3e417f6d710ea7bb940fd3d45af71c",
+      "probe": "probes/nodebpy.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 12 6"
+      ],
+      "probe_sha256": "aacfec8a8c4c7bc87e6cb2e63793b14bb5856439c5f8563e944e9ead524fcf25"
+    },
+    {
+      "id": "P002",
+      "rev": "b9eb161c0dd691b96e05915335565bb6f940ef90",
+      "probe": "probes/databpy.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 20 59.5"
+      ],
+      "probe_sha256": "7ec370998bb6fc557ce9aa7e0d41e4907f8c586310aa4a7aca4156fb7374757b"
+    },
+    {
+      "id": "P003",
+      "rev": "f6ce0ff59f0cd1f074a6022171c7c1fb8d8f7895",
+      "probe": "probes/geometry_script.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 12 6"
+      ],
+      "probe_sha256": "43ae09279144aa36c1fa70e2420f4adb0afae75fd87f9d80501320e2b6e14904"
+    },
+    {
+      "id": "P004",
+      "rev": "8d5ef64f7da3b0aeb12ea4e1e2d5633b5999fc94",
+      "probe": "probes/geonodes.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 12 6"
+      ],
+      "probe_sha256": "4d8563a62f39aac50027b99de2252259f6e5ff2f94acad935edb7ff766c20eb3"
+    },
+    {
+      "id": "P005",
+      "rev": "1358500ef61fc5bf7dbdda6b084ae788067c60b7",
+      "probe": "probes/pynodes.py",
+      "reference_level": "failed",
+      "runtime": "blender",
+      "status": "failed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 1,
+      "evidence": [],
+      "probe_sha256": "9cb1094cb18dcace0026a44e65b0fd6303d1b63b6a5c034f19d738e2dce3e836",
+      "error": "TypeError: unable to sort non-numeric values"
+    },
+    {
+      "id": "P006",
+      "rev": "cfc9aac24426f54ae9e4425515093983da05849f",
+      "probe": "probes/nodeforge.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 3 2"
+      ],
+      "probe_sha256": "0eb20d5f74c345af709884b6a6e57ccbeae2728affd67fa6630cd3358f0ad925"
+    },
+    {
+      "id": "P007",
+      "rev": "8515dd0558f9838f225481a60e910bd18d5d2b75",
+      "probe": "probes/nodetopython.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 2"
+      ],
+      "probe_sha256": "2529cacb0dd6ded504c8eb0e3b144340c3f94e26e5f4acdb9ad3453d5cb8a9e1"
+    },
+    {
+      "id": "P008",
+      "rev": "a7b077ccebb07743e7c78197b34f9921652f74bc",
+      "probe": "probes/gntoolkit.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 4399"
+      ],
+      "probe_sha256": "104b9d9261f6b74ce439a95697d33a204cc6a9a12711994231122e9bf14f0cdf"
+    },
+    {
+      "id": "P009",
+      "rev": "17d09938fa20d07aa68f730d2254a49621b00bb5",
+      "probe": "probes/blender_node_runner.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 2 1"
+      ],
+      "probe_sha256": "a30f4b72cae76e5c22c5d8f22309d4571572d9715eeff75c738842d22ce5e3f8"
+    },
+    {
+      "id": "P010",
+      "rev": "bfeca3ff77d1468f3f9c6a801342cb6286e3f6b1",
+      "probe": "probes/video_to_blender.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 12 6"
+      ],
+      "probe_sha256": "23cd2c4cb567aaeef827ea55d718f5e65916f3cec90f58229c9a511bd1f5f5ca"
+    },
+    {
+      "id": "P011",
+      "rev": "be285dcc29b57ec7d1b90dfc7dca7117a8e622ca",
+      "probe": "probes/sverchok.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 3.0 ['Vers', 'Edgs', 'Pols']"
+      ],
+      "probe_sha256": "c6768779da01babb4fb9738d9b6c6cbf957a2efe0f79ce4459713d792329594e"
+    },
+    {
+      "id": "P012",
+      "rev": "8f199ebf79f5e72b4a885fb3bd38ae137e1f0a28",
+      "probe": "probes/geoblender.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK (0.0, 2.0) 9"
+      ],
+      "probe_sha256": "00b581268ee9a5dc2a6b8733a3d11a258830a99d84ea1a84571cb092e1598c91"
+    },
+    {
+      "id": "P013",
+      "rev": "878ed70ae4a311f82f94db0a29b8611fabd619da",
+      "probe": "probes/easybpy.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 36"
+      ],
+      "probe_sha256": "ce10e90961ce3553236332b47a5c0257d7ff43b385aaa74e0644520c4547cfeb"
+    },
+    {
+      "id": "P014",
+      "rev": "97d5988ceb54d6d29fce919bb1e3b199cd93c7f8",
+      "probe": "probes/skills.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK ['BX_Key', 'BX_Fill', 'BX_Rim']"
+      ],
+      "probe_sha256": "4d931f8ee3ed220f1429f810aff6263af09e765c8c2f84cb9785950643306098"
+    },
+    {
+      "id": "P015",
+      "rev": "2075bdaec0cf5e788dc2be07b5f1d6c1b8e054be",
+      "probe": "probes/blender_ai_plugin.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 12"
+      ],
+      "probe_sha256": "2b091df9f3442ad6491c3e63e2e317a916deda1c705c5ac9e78617cb1fcdffd3"
+    },
+    {
+      "id": "P016",
+      "rev": "9ddb4f1a02b716378a8c15439420818fd1fe2df1",
+      "probe": "probes/blender_cli.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK ['ok', 'blender_bin', 'version', 'platform', 'headless_ok', 'support', 'tested_versions', 'bpy_version', 'build', 'python', 'formats', 'io', 'video_ffmpeg', 'engines', 'cycles_denoiser', 'gpu_devices', 'api', 'addons_enabled', 'factory_startup', 'limitations']"
+      ],
+      "probe_sha256": "552e9d2145950104eb062b1a73e7f777255bb937fec9b7880893c35b672887ee"
+    },
+    {
+      "id": "P017",
+      "rev": "fb9fa90efe511871ede1a94a1fea0b246df53174",
+      "probe": "probes/blender_developer_tools.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK Cube_Collider"
+      ],
+      "probe_sha256": "f3c28567612d86ff32b418e7b38605e95da7fcfdf3d42e097ecb1599dc02cb5d"
+    },
+    {
+      "id": "P018",
+      "rev": "3f4fc0a26825806beee455b7831ca56b3b70f045",
+      "probe": "probes/blender_agent_studio.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK {'vertices': 8, 'edges': 12, 'polygons': 6, 'degenerate_faces': 0, 'zero_length_edges': 1}"
+      ],
+      "probe_sha256": "48b981fcc13c1022119870dae484d42f484aa78f3a630ded2f2762ac46e4cbeb"
+    },
+    {
+      "id": "P019",
+      "rev": "c0d6cd777192dd999ca43295030acce71e768e39",
+      "probe": "probes/blender_tools.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 36"
+      ],
+      "probe_sha256": "dcde400013656ef7e2d5dd2762fcff668fd7b23d52e340f1e60ea24d505ccbfe"
+    },
+    {
+      "id": "P020",
+      "rev": "f5a1a73aad4a75911185df76dcafd60b1a506c6d",
+      "probe": "probes/blender_game_skills.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 12 ['negative scale']"
+      ],
+      "probe_sha256": "414779a04d0c4ebae6927b8fc3040a2fffa81388bb896efd4f14992876672e99"
+    },
+    {
+      "id": "P021",
+      "rev": "60e5a4088b4f5650349c1157a2245053a408ab8b",
+      "probe": "probes/motion_shelf.py",
+      "reference_level": "partial",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.12.14"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 328 32"
+      ],
+      "probe_sha256": "87689a6c4d9b5942c7a33689026335ac7f6e52ca732ab39091f419c6a3cd8305"
+    },
+    {
+      "id": "P022",
+      "rev": "d35e84ab193258e802c690c42dc39d90324a1e52",
+      "probe": "probes/gpt_3d_skill.py",
+      "reference_level": "partial",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.12.14"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 12"
+      ],
+      "probe_sha256": "18e4395d5e4694cd49ba0690a9588a036c733fc50d2a8c922a03b6b86acc2d08"
+    },
+    {
+      "id": "P023",
+      "rev": "4a754bc2872506d5f39a148b8437d1773f29fde7",
+      "probe": "probes/molecularnodes.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 8 3.9506173133850098"
+      ],
+      "probe_sha256": "7e7d221c838739f2e0fde0d4a8e4087d9d53387182c50f3c930c7ccc6de1f482"
+    },
+    {
+      "id": "P024",
+      "rev": "0d9c11bafc4483420de3e0eab77ec0143980e748",
+      "probe": "probes/blender_perspective_match.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 1200.0 67.38013505195957"
+      ],
+      "probe_sha256": "308f101adf2a244321c30c0208c3d01421e5e8c0fdba6867e1944773bf565758"
+    },
+    {
+      "id": "P025",
+      "rev": "1c26056acbde8e1ec55fc73911844817de09f1cc",
+      "probe": "probes/blendify.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK (48, 64, 4) (48, 64) (48, 64, 4) 5.0"
+      ],
+      "probe_sha256": "18b1e50aad3dac92a87eef29d47994dd4bd9ef505de03172ff262a01e50622a0"
+    },
+    {
+      "id": "P026",
+      "rev": "7eb69db71844481908aabd554b8394ac4c25f80f",
+      "probe": "probes/blendertoolbox.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 0.9999998807907104"
+      ],
+      "probe_sha256": "ac8819a1cb28a93a199f7dfbe6c6dbdeb4c8094b1916b6ec2539af87189f6181"
+    },
+    {
+      "id": "P027",
+      "rev": "76bd8b82ee19489843578ff045298642197bf883",
+      "probe": "probes/blenderproc.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK [ 1  3 -2] 32"
+      ],
+      "probe_sha256": "26cd1d32e85ed5040de65d3ce0cd8a05727b1867a2b72f0375b9bffab5007af1"
+    },
+    {
+      "id": "P028",
+      "rev": "02a8c7b92ff3332639db6b8a6e3df742d9e76b00",
+      "probe": "probes/blendersynth.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 320.0 240.0"
+      ],
+      "probe_sha256": "d1d270b4cd66fa7310dba44bcd7828fe1ef0a7dd7e7a887a53297c6aff68c8bb"
+    },
+    {
+      "id": "P029",
+      "rev": "3ebb94dde9c63fb52aaa2e5f8b1ad3b03060b14c",
+      "probe": "probes/bpy_renderer.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 12"
+      ],
+      "probe_sha256": "5df1eca43f0bca78543ddb030ebd63336085f783e099ef82f461f4bdb2edf429"
+    },
+    {
+      "id": "P030",
+      "rev": "6a08e7942e70848431fb38f6704ca3a64028facd",
+      "probe": "probes/open_painter.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 2"
+      ],
+      "probe_sha256": "f4be951ab0f7ca336851929ddc1fe3c6ab0849f46be83a2decb979d669e04b7a"
+    },
+    {
+      "id": "P031",
+      "rev": "551d2238f181b3f0cb51d047b7f7781b82921432",
+      "probe": "probes/fieldwork.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 54 3 9404"
+      ],
+      "probe_sha256": "c9def0ea572cbc00ee3feeac376ca8b13468a6f1f1cd22479c7353a8a1ff927a"
+    },
+    {
+      "id": "P032",
+      "rev": "ee84ce7b0304873024e2178a78704884e0861659",
+      "probe": "probes/shaderagent.py",
+      "reference_level": "partial",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.13.5"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 2 1"
+      ],
+      "probe_sha256": "07e70ef5019be2928e147d5d6683c4f20c4f5ca50266bb488e266690ef1c95cb"
+    },
+    {
+      "id": "P033",
+      "rev": "9e4af9d1a02465c242692a3527d7639604691848",
+      "probe": "probes/blender_addon_npr_shader.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 1 18"
+      ],
+      "probe_sha256": "e58951b01071f392c6e43535bff02df2b6e1c91bd443dcb5c28f70bd01d5507e"
+    },
+    {
+      "id": "P034",
+      "rev": "236cd4aaf488849316b2c557a61772262fb91b94",
+      "probe": "probes/ghibligenerator.py",
+      "reference_level": "failed",
+      "runtime": "blender",
+      "status": "failed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 1,
+      "evidence": [],
+      "probe_sha256": "e497feac9363a4c8dd06498f7a98066427caccda1eb4e776da760da80fa19311",
+      "error": "AttributeError: 'Material' object has no attribute 'shadow_method'"
+    },
+    {
+      "id": "P035",
+      "rev": "b7a959eddcac4f6a8440ac79f667d1e269f24beb",
+      "probe": "probes/noisemaker_for_blender.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 2"
+      ],
+      "probe_sha256": "6547e9caca34cf718cda607bcbd2dfd665ae45c8e017c5cf3de77a1b106aafbb"
+    },
+    {
+      "id": "P036",
+      "rev": "86d7cff79f9f0c6bd46fe6567c81c9b715cc3b2e",
+      "probe": "probes/umodel_tools_next.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK diffuse"
+      ],
+      "probe_sha256": "350b8fac5822a862b31b69d6dabc07fa4c8330751ee1cfde9cd24c78aa6fed1f"
+    },
+    {
+      "id": "P037",
+      "rev": "8e4b528cb202a763ddf4c70e60615c7300b7884d",
+      "probe": "probes/anyanything_envs.py",
+      "reference_level": "partial",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.13.5"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 13 (26079, 3)"
+      ],
+      "probe_sha256": "465de7f0f7a6141a3895abd8fe87b16c7cab0a21b5226e7ec91840045e76be95"
+    },
+    {
+      "id": "P038",
+      "rev": "3a33ea7191a9cece395eb572ee6136643b3c2a80",
+      "probe": "probes/infinigen.py",
+      "reference_level": "partial",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.13.5"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 24.0 694 619 4"
+      ],
+      "probe_sha256": "ed30fb9feb420c393ece3785872d6ef856f3a2f488d3f59523129af00261e411"
+    },
+    {
+      "id": "P039",
+      "rev": "b635b17eac65bf4dab7e69711ded04d111ab506a",
+      "probe": "probes/fi_shipkit.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 6036 4336"
+      ],
+      "probe_sha256": "480838c820b3dc63be95b5e71efeb23497149b55e4e0b28fcd90e79e03499291"
+    },
+    {
+      "id": "P040",
+      "rev": "0fe0149c9d033ac53829c3ace8dddef97209f53c",
+      "probe": "probes/spaceshipgenerator.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 88 86"
+      ],
+      "probe_sha256": "8afdda4229c0aa94c585894087fc228737644a456f9c8a80b63ebfdcc2ad13ce"
+    },
+    {
+      "id": "P041",
+      "rev": "b6e5d9b40b9f1d2c12775d8fd5e6a370897cb907",
+      "probe": "probes/openhouse_3d.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 18"
+      ],
+      "probe_sha256": "923b1f2f8f0d36dcc10ee7acc57610b68633462382dde1387ee155b5500b8c92"
+    },
+    {
+      "id": "P042",
+      "rev": "0216534645b15b3f8aac0bd1d7e6674e2972b9b3",
+      "probe": "probes/building_tools.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 9.600000381469727 49"
+      ],
+      "probe_sha256": "c447b5284e934b9559ba775f54fab72a7a0aa609cc5e0b0368a8d201623ee7c9"
+    },
+    {
+      "id": "P043",
+      "rev": "faf77c1538ce8af3d70aed036b8a540058521347",
+      "probe": "probes/modular_tree.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK [8, 82740, 471]"
+      ],
+      "probe_sha256": "403c08fd63806c0c21768ec4725b0669652710d3b5af62712f332b80207eadbb"
+    },
+    {
+      "id": "P044",
+      "rev": "ec1532c199ab3b2fde51ab3903c1bb344c26eda3",
+      "probe": "probes/terraforge_procedural_terrain_generation.py",
+      "reference_level": "failed",
+      "runtime": "blender",
+      "status": "failed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 1,
+      "evidence": [],
+      "probe_sha256": "26399760939f83f97de5c415f8b9857dadae78ee46113a87a9a2f7b6ed0b70ae",
+      "error": "The add-on registered, but terrain generation failed in nodegroup_001_node_group at Principled input 5. A boolean socket rejected the tuple supplied by the script."
+    },
+    {
+      "id": "P045",
+      "rev": "2752004e182a6dde1a22bc945f3336c44ed7159b",
+      "probe": "probes/hardflow.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK Hardflow_Cube 6.999999999999997"
+      ],
+      "probe_sha256": "63042db82a6c0c182edc0d85be03bcdd00242a13b864ba3a760bf04b5b93d231"
+    },
+    {
+      "id": "P046",
+      "rev": "152cdd27128672ed4a6f45a32f25cf7122cc98df",
+      "probe": "probes/blosm.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 1 [14.310957908630371, 11.131949424743652, 12.0]"
+      ],
+      "probe_sha256": "dabdfdc6100cad4e09039fe611c8ed1a23ffcc86895a29f1d2e77926fac87923"
+    },
+    {
+      "id": "P047",
+      "rev": "c6a6349c0968870a7a864f8ba44d2182cafad60e",
+      "probe": "probes/falcon9_blender.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 101 8 24"
+      ],
+      "probe_sha256": "9c5b1af427a03715e4728473f124f99b8bebaefed767a101f1c292a152c40176"
+    },
+    {
+      "id": "P048",
+      "rev": "99ef3863e92b7c167e43e65f3026e2dd4aac3374",
+      "probe": "probes/cad_khana.py",
+      "reference_level": "functional",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.13.5"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK AssertionResult(name='clear', passed=False, detail='interference volume 4.0000mm^3', value=None, measured=None, witness_mm=None, waived=None, skipped=None, poses=None, worst_at=None)"
+      ],
+      "probe_sha256": "eaa817d62998516c9fd5291f11979b4e2c63ed09a500d78745b297a31841eaf7"
+    },
+    {
+      "id": "P049",
+      "rev": "e1b0360d879760612f0242e261568d0b9128285f",
+      "probe": "probes/blender_fable_5_2.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 1280"
+      ],
+      "probe_sha256": "03e8f12cf80a57e01d1f07c0627ec4d3002b158bc966dbae8d438aae38571b05"
+    },
+    {
+      "id": "P050",
+      "rev": "3fa1acddcbd1c5f5e48455db9f1005889124308a",
+      "probe": "probes/data_orbs.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK ['zz_sphere_lines', 'zz_data_orb'] 5"
+      ],
+      "probe_sha256": "80e43811efa1e50cdafc0d0a9d710d3710da8397b6de85abbb9541893ba3c769"
+    },
+    {
+      "id": "P051",
+      "rev": "af7749fe03c6c595f67c991628a5892a200eb8ee",
+      "probe": "probes/meridian.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 866"
+      ],
+      "probe_sha256": "0baeecc5c07df902fb8bb8747952066c6c4ea6b3cfef26149a7c4385ed757192"
+    },
+    {
+      "id": "P052",
+      "rev": "2f5241611d8ac9c47ea049581821300dcd576c54",
+      "probe": "probes/stylized_tree.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 13.5 149 171"
+      ],
+      "probe_sha256": "c2d002d0c95987507799925c335cb313d46380d603e03e9fee6d6291eeab1e70"
+    },
+    {
+      "id": "P053",
+      "rev": "13dfead28a5a09d1d5c80091ece1d0862deee2b7",
+      "probe": "probes/anymachine.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 8"
+      ],
+      "probe_sha256": "bd4867056b2436712bcef3cb9a241a03df5366db10479054bc68bfe49386cf3d"
+    },
+    {
+      "id": "P054",
+      "rev": "9c6f0d9de9ebdc1d81b7afb42c56a48dec216895",
+      "probe": "probes/aigamekit.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 1104 11448 ['Breath']"
+      ],
+      "probe_sha256": "985d00ea5eea25e65f05469a15877f58d8905b5fed39da6ee6a568fb315ff3b5"
+    },
+    {
+      "id": "P055",
+      "rev": "f0e5c7f080f5a31cf28bc87b682e80262a5aa33d",
+      "probe": "probes/gramanimaphenias.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK BLENDER_EEVEE 4"
+      ],
+      "probe_sha256": "f4d658f0927915983497c417291db6feaa373852cc06bfd71a407121da936dc1"
+    },
+    {
+      "id": "P056",
+      "rev": "30aaff1bfa7e7b4407919c391665664f6f43b143",
+      "probe": "probes/glaze3d.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK SpinAction 3.1415927410125732"
+      ],
+      "probe_sha256": "126acb80555196a962bc79635b3b83ed2f3de44038c6f65cdcd20da0b457903d"
+    },
+    {
+      "id": "P057",
+      "rev": "89462fdd3e33ed304bf5b780308b7305fb966090",
+      "probe": "probes/smart_bones.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 236 52 236"
+      ],
+      "probe_sha256": "2cc8c6bb6e5e14ce553c5bbf5aac0bad3cad5c9972601142ef73c9d8d03ecd8f"
+    },
+    {
+      "id": "P058",
+      "rev": "de9efd385d486141004beace309f70230aa91cd1",
+      "probe": "probes/koi_pond_keycap.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 83 0.10499999672174454 0.3149999976158142"
+      ],
+      "probe_sha256": "63ab6f7064ded01abf0c35596119e56c69a1efee4a4b003d53ab7d3998352b9e"
+    },
+    {
+      "id": "P059",
+      "rev": "a84ab2b07461c6a7a26a31a76ffce3740b25b0b7",
+      "probe": "probes/hyper_juice_mach10.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 32 32"
+      ],
+      "probe_sha256": "df6e2b88c657633b22ccfe62c9e1bf2b4255f7775206f6a56eea1b8d4637714b"
+    },
+    {
+      "id": "P060",
+      "rev": "ee37b997f4f2a1495894040a12b82ae8b6e1215e",
+      "probe": "probes/blender_audio_viz.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK (25, 8) 4 120.00000000000085 13"
+      ],
+      "probe_sha256": "0efb12a4819ac958622ce7cfe2c51c24ae5a68e18a4fd1695647f774a3fe8249"
+    },
+    {
+      "id": "P061",
+      "rev": "6d6de54a1d7143cf5487462d147bbef039de4837",
+      "probe": "probes/blender_pre_vis_pipeline_screenplay_to_animatic.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK [(1, 'Wide'), (25, 'Detail')]"
+      ],
+      "probe_sha256": "e6151601acfb0116f20e92db89eb405e83ec19d39a3c8893d232fc4e233e801f"
+    },
+    {
+      "id": "P062",
+      "rev": "1f3a315b7bc883e189304105bf1bf85a2adc55e6",
+      "probe": "probes/blender_flip_fluids.py",
+      "reference_level": "functional",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.12.14"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 64 3 0.572812482714653"
+      ],
+      "probe_sha256": "880a834c024914bae594d40d6fb2ca507a1e11f4bf6421bb01a8dd4dcbda973d"
+    },
+    {
+      "id": "P063",
+      "rev": "dff3e371b362eff94a0329ec77e188d8f3b230eb",
+      "probe": "probes/st_flip_blender.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 96 0.6467306 0.6120145"
+      ],
+      "probe_sha256": "f0aad79554c9cec6be7a86e3ebaab33d7780f1047d047c6fa5bdd8dfb418a24e"
+    },
+    {
+      "id": "P064",
+      "rev": "c648496678dfe31a899391957c62ed9878de729f",
+      "probe": "probes/splashsurf.py",
+      "reference_level": "functional",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.12.14"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 343 5382 10760"
+      ],
+      "probe_sha256": "fc6ff770617f05cbee16329c9b0b7095edd7676c745c1d5ebfe50ca6959af6a0"
+    },
+    {
+      "id": "P065",
+      "rev": "043c373094728d599f4b3999a043fe6520bae662",
+      "probe": "probes/splishsplash.py",
+      "reference_level": "partial",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.12.14"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 1.000000357564167 0.0"
+      ],
+      "probe_sha256": "ee097f0104c4ee2b3e01bb7eb30f3955e6e4f41386635ecb91e2cd5684109e07"
+    },
+    {
+      "id": "P066",
+      "rev": "fb2e780d9fa5c166e60e66b44a6c347745167c52",
+      "probe": "probes/molecular_plus.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 200 2.98016193985939 2.290396254658699 48"
+      ],
+      "probe_sha256": "0a68b3b68264455593f041feb2c9d532921a906b4bf5d2bbaacfa7c1752a0c3e"
+    },
+    {
+      "id": "P067",
+      "rev": "d26a1324ab74b5e1b952b1f7d5e776231d3aae8e",
+      "probe": "probes/blender_skills.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 1.040062665939331"
+      ],
+      "probe_sha256": "4099f2124e4f3573cabd6746a403886a335291728b1210ca6699abff1d105589"
+    },
+    {
+      "id": "P068",
+      "rev": "d19678869a28b09a32ef415b162e35dc929b792d",
+      "probe": "probes/taichi_elements.py",
+      "reference_level": "functional",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.12.14"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 104 0.7355452 0.73262876"
+      ],
+      "probe_sha256": "aed6f500f648e28b9e589322fd77cc91380eb607246cc38eea894fc6099139f7"
+    },
+    {
+      "id": "P069",
+      "rev": "907fdbee6027375324c9605ffc14db16e590f992",
+      "probe": "probes/taichi_blend.py",
+      "reference_level": "failed",
+      "runtime": "blender",
+      "status": "failed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 1,
+      "evidence": [],
+      "probe_sha256": "bd099a947243b333dc422b989325911ceac3158c7df4b9b995fb12e54b8be39c",
+      "error": "ModuleNotFoundError: The Taichi Blend selector requires ptina"
+    },
+    {
+      "id": "P070",
+      "rev": "37f1feab55217d16acead50c21551ce6fc910d32",
+      "probe": "probes/bullet_constraints_builder.py",
+      "reference_level": "failed",
+      "runtime": "blender",
+      "status": "failed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 1,
+      "evidence": [],
+      "probe_sha256": "e1bf66367710593c931f1acdb85d2df9517b59eeb0eb786411de1ddc815a4d97",
+      "error": "RuntimeError: The legacy constraint builder requires bpy.data.groups"
+    },
+    {
+      "id": "P071",
+      "rev": "969fca718a4c477c65b5fe334a65e48b273b6bc2",
+      "probe": "probes/blender_fracture.py",
+      "reference_level": "partial",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.12.14"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 1.0"
+      ],
+      "probe_sha256": "8d9da6a63889891ba280651a04c21479c19ed5648e6e532f0cfe3bbfe0595344"
+    },
+    {
+      "id": "P072",
+      "rev": "bd16ab4404ad39ed50a01c2db9614cbdf3f9ce28",
+      "probe": "probes/stylized_rock_blender.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK ['SUBSURF', 'DISPLACE', 'DISPLACE', 'DECIMATE', 'DECIMATE', 'SMOOTH', 'BEVEL', 'WEIGHTED_NORMAL', 'TRIANGULATE', 'DECIMATE'] 2641"
+      ],
+      "probe_sha256": "bd6d409a81b1c91fdebb665bcce679a3d8c7645b40cea0936157d4d613e117e7"
+    },
+    {
+      "id": "P073",
+      "rev": "b7144306e07ec360538bd14110a8f93c10614a47",
+      "probe": "probes/snow_generator.py",
+      "reference_level": "failed",
+      "runtime": "blender",
+      "status": "failed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 1,
+      "evidence": [],
+      "probe_sha256": "323d8062be711f835651037524390029c7b5a9ef2e4f3bfcec39b339d51e2610",
+      "error": "RuntimeError: The snow operator requires CyclesObjectSettings.use_adaptive_subdivision"
+    },
+    {
+      "id": "P074",
+      "rev": "01192a03d614769924ad423a4031fc6e2d7ba32c",
+      "probe": "probes/blender_omi_physics.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK (4.0, 6.0, 2.0)"
+      ],
+      "probe_sha256": "0914c73ab0e4a6a067fdd88b3d87b6e7d5480b3294e6d01addf0ea6d9b16bfe1"
+    },
+    {
+      "id": "P075",
+      "rev": "ee10cc4976f87f7ea10e86fa633d293f3bb6f78a",
+      "probe": "probes/source_engine_collision_tools.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK [('cube', 6), ('cube_phys', 72)]"
+      ],
+      "probe_sha256": "5080763b1ff4256d77f2d71cc1fea264d05ba59f64ef9c1120d69257ecbb59a5"
+    },
+    {
+      "id": "P076",
+      "rev": "30af6b23b6ae3146d65445f7ce4ac8b70b9d9b33",
+      "probe": "probes/quincaillerie.py",
+      "reference_level": "functional",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.12.14"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK scene.usda 250"
+      ],
+      "probe_sha256": "eeb409f7c5979a0f7c23543f16c993a869573d04e548554ebeef83f4f2e7ecf3"
+    },
+    {
+      "id": "P077",
+      "rev": "02c4f0f1175cff5a6798229e0a5383dfe00f1221",
+      "probe": "probes/blender_wiggle_2.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK [0.0, -0.06814, -0.154916, -0.015693, 0.153259, 0.135594, 0.05124, -0.0127, -0.031824, -0.021613, -0.005086, 0.004619]"
+      ],
+      "probe_sha256": "db3b7e40d403d40d23f8a4cb2a13c37e1483e9ad7a455b8f00307a0020c7ef9b"
+    },
+    {
+      "id": "P078",
+      "rev": "1d28d7c6927fada17c48cef9f67dc1678e98298c",
+      "probe": "probes/blender_jiggle_physics.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK [0.0, -0.106221, -0.287823, -0.351326, -0.276067, -0.183965, -0.114503, -0.068713, -0.040667, -0.024202, -0.014933, -0.009952]"
+      ],
+      "probe_sha256": "258ad6edb6c5e00fc4e64fe46de1537250c0dd76342d5477ab9d82c636703029"
+    },
+    {
+      "id": "P079",
+      "rev": "c5c7499ed91fb41123d6414afdc6cc32433cb3a4",
+      "probe": "probes/genesis_world.py",
+      "reference_level": "partial",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.12.14"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 26"
+      ],
+      "probe_sha256": "f990855311377cb410bcf8e8e8305d439bdbb6665548c4b76003d53a44c584ec"
+    },
+    {
+      "id": "P080",
+      "rev": "0d4623d40a81927def3ce216cff45e8160acab07",
+      "probe": "probes/3d_resources.py",
+      "reference_level": "functional",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.12.14"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 398 3"
+      ],
+      "probe_sha256": "12ece4a71407c1c2c8c19fc646b039b40acd5ee1b5b51df18e9eb9d3cb8d428b"
+    },
+    {
+      "id": "P081",
+      "rev": "47f47670fcaae3e809db0f01fa8ee2d661d0665f",
+      "probe": "probes/three_pinata.py",
+      "reference_level": "functional",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.12.14"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 4"
+      ],
+      "probe_sha256": "8946ddb042ccd829710574318283668c07b6a8253182025b0c1845de522deb17"
+    },
+    {
+      "id": "P082",
+      "rev": "b4b723bbe1f26c3c24ac14802c31eabddc50b0d9",
+      "probe": "probes/mcp_for_blender.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 3 4"
+      ],
+      "probe_sha256": "3f34f33017eeff79889f8d7513f4effdbcdec7bcece98c80632d2973c81e95a2"
+    },
+    {
+      "id": "P083",
+      "rev": "04b10e5bd66809d1bf46148eeef345447522e0d8",
+      "probe": "probes/blenderwright.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK [4.0, 6.0, 1.0]"
+      ],
+      "probe_sha256": "1d5a52286628fc11d966f8d3fb1f4d675776f8cbcbda1cd78199fa182dc7870f"
+    },
+    {
+      "id": "P084",
+      "rev": "6ed0d508882bfc6458dfb8163ea4da7205dfd625",
+      "probe": "probes/blender_mcp.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 4"
+      ],
+      "probe_sha256": "3390104f977a84863beb5b9d774d5043b5cd059d683832e8ff98fd407e097304"
+    },
+    {
+      "id": "P085",
+      "rev": "e2d41423437e7ed9142ab2991a8b68d15ea85515",
+      "probe": "probes/codex_and_blender.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 12 1963361"
+      ],
+      "probe_sha256": "59364607b800f9655f19f4e06772f6e9d4ee8153e5be9a1916ae6802fe5cba81"
+    },
+    {
+      "id": "P086",
+      "rev": "a2634b588e80265e796aa53f8ab178d75105c2af",
+      "probe": "probes/cc_blender_skill.py",
+      "reference_level": "functional",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.12.14"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 4 4"
+      ],
+      "probe_sha256": "2fafe60c5b06894e4cc27108cef0c072213b4f5b6ea101e179b1ac6c2cbb97f0"
+    },
+    {
+      "id": "P087",
+      "rev": "78e9151fdc9e01ce37f1d16a9b677c3047411885",
+      "probe": "probes/blender_claude_plugin.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK LIQUID 32"
+      ],
+      "probe_sha256": "132679b99d94f2d5c543e21696c6f12cd7b1dd7e31dbd71ad16fb1ba6544fe00"
+    },
+    {
+      "id": "P088",
+      "rev": "ca345c1aea977d9103df0ceca6fcff9fe3865951",
+      "probe": "probes/blender_copilot.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 3 4"
+      ],
+      "probe_sha256": "aa73a289f7b929dbc5c14aa046981f4ddfd2e9f855f7a786d13f171342cdf575"
+    },
+    {
+      "id": "P089",
+      "rev": "1be131ecab067b8ee0a8c5c57b98c5e9866737c1",
+      "probe": "probes/claude_blender.py",
+      "reference_level": "functional",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK {'added': ['Cone'], 'removed': [], 'changed': {'Cube': {'location': [[0.0, 0.0, 0.0], [0.0, 5.0, 0.0]]}}, 'scene': {'resolution': [[1920, 1080], [1920, 600]]}}"
+      ],
+      "probe_sha256": "9714e336d50f9d908d04f6bf318b742d3f0dae31dd9d5e82c5118fc137f27cc2"
+    },
+    {
+      "id": "P090",
+      "rev": "83d02ebb4fb99af9435ca35605744fc85c37e614",
+      "probe": "probes/vipermesh_blender.py",
+      "reference_level": "partial",
+      "runtime": "blender",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 3 4"
+      ],
+      "probe_sha256": "2b4b378d3f4cd044bfea374a1eaa749321a45ea3345d5b7e86581ee8852992ac"
+    },
+    {
+      "id": "P091",
+      "rev": "76313cc6efa8a68442dced8f96e810c6d848c848",
+      "probe": "probes/awesome_blender.py",
+      "reference_level": "functional",
+      "runtime": "python",
+      "status": "passed",
+      "host": [
+        "STUDIO_HOST Python 3.12.14"
+      ],
+      "exit_code": 0,
+      "evidence": [
+        "STUDIO_OK 51 6"
+      ],
+      "probe_sha256": "aee7ace5ad05b71583bcc1d08aa4740f258595a917a80919008c8c35a9f7a950"
+    }
+  ]
+}

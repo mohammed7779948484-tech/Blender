@@ -1,0 +1,4 @@
+interface:
+  display_name: "Studio Projects"
+  short_description: "Choose and verify specialized Blender projects"
+  default_prompt: "Use $studio-projects to identify the appropriate upstream project, inspect its exact revision and prove the requested operation on a disposable example."
