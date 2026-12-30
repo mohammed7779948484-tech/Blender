@@ -63,20 +63,50 @@ class Native(unittest.TestCase):
         )
         self.assertEqual(skills, set(manifest["skills"]))
         self.assertEqual(len(skills), 43)
-        self.assertNotIn("studio-workflow", skills)
+        self.assertEqual(
+            {name for name in skills if name.startswith("studio-")},
+            {"studio-setup", "studio-toolkit", "studio-mcp"},
+        )
         self.record("shot")
         self.command(SETUP, self.job)
         after = json.loads(self.file.read_text(encoding="utf-8"))
         for k, v in self.data.items():
             self.assertEqual(after[k], v)
-        for path in [
-            ".blskill",
-            "execution_draft.json",
-            "model_spec.json",
-            "src/architecture_model",
-            "output",
-        ]:
-            self.assertFalse((self.job / path).exists())
+        self.assertEqual(
+            {entry.name for entry in self.job.iterdir()},
+            {
+                "AGENTS.md",
+                "CLAUDE.md",
+                "studio.json",
+                "src",
+                "briefs",
+                "references",
+                "assets",
+                "scene",
+                "shots",
+                "cache",
+                "previews",
+                "renders",
+                "reports",
+                "delivery",
+            },
+        )
+        self.assertEqual(
+            {entry.name for entry in (self.job / "src").iterdir() if entry.is_dir()},
+            {
+                "architecture",
+                "props",
+                "vehicles",
+                "vegetation",
+                "shading",
+                "lighting",
+                "traffic",
+                "rigging",
+                "camera",
+                "compositing",
+                "validation",
+            },
+        )
 
     def test_targeted_review(self):
         path = self.job / "src/props/fixture.py"

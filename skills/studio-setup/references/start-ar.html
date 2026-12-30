@@ -7,7 +7,7 @@ li{margin:12px 0}pre{direction:ltr;overflow:auto;text-align:left;background:#133
 a{color:#00685b}nav{display:flex;flex-wrap:wrap;gap:8px}nav a{font-size:15px;text-decoration:none;padding:6px 16px;border-radius:24px;background:#d9ede5}
 img{width:100%;border-radius:16px;margin-top:16px}small{color:#597573}strong{color:#a0390c}p,li{overflow-wrap:anywhere}
 </style><main><nav><a href="../../studio-toolkit/references/catalogue-ar.html">دليل الأدوات</a><a href="../../studio-toolkit/examples/Orbit.blend" download>ملف المترو</a><a href="../../studio-toolkit/examples/metro.json">وصفة المشهد</a></nav>
-<img src="../../studio-toolkit/examples/Orbit.png" alt="قطار Orbit في الكادر الأخير"><small>Orbit • لقطة من مثال الاستوديو، الإطار 72</small><h1>دليل البدء على Windows | Blender AI Studio 5.1</h1>
+<img src="../../studio-toolkit/examples/Orbit.png" alt="قطار Orbit في الكادر الأخير"><small>Orbit • لقطة من مثال الاستوديو، الإطار 72</small><h1>دليل البدء على Windows | Blender AI Studio 5.1.1</h1>
 <p>تحتوي الحزمة على 43 مهارة، ومثال مترو قابل للتعديل، وفهرس أدوات. يمكنك استخدام Codex أو Claude Code أو كليهما على الجهاز نفسه. الحزمة محلية. يلزم الإنترنت لإعداد MifBlender أو جلب إضافة اختيارية عند الطلب. لا تتضمن ملف تثبيت Blender أو ملفات إضافات الطرف الثالث.</p>
 <p><strong>صلاحية مهمة</strong> — الإعداد الافتراضي لـMifBlender يتيح للوكيل تشغيل Python داخل Blender. يمكن حصره بالأوامر المتخصصة بإلغاء Allow run_python من تفضيلات الإضافة. لتثبيت المهارات دون خادم استعمل -SkipMcp عند التثبيت والتحقق.</p>
 <h2>إذا كنت تستخدم إصدارًا سابقًا</h2>
@@ -16,8 +16,7 @@ img{width:100%;border-radius:16px;margin-top:16px}small{color:#597573}strong{col
 .\skills\studio-setup\scripts\Update.ps1 -Agent Both -SkipMcp
 .\skills\studio-setup\scripts\Verify.ps1 -Agent Both -SkipMcp
 </code></pre>
-<p>أعد تشغيل العميل. للرجوع إلى V4 طبّق الأوامر نفسها من مجلد V4 المحفوظ. لا تحذف المجلد الذي تشير إليه الروابط. بقي اسم سجل الروابط studio-v4.json متوافقًا مع التحديث. عند التحديث من 5.0 تُفصل وصلة studio-workflow التي أدارها المثبت. يظل مجلد 5.0 محفوظًا في مكانه.</p>
-<p>إذا بدأت مشروعًا في 5.0 بخطط .blskill، تابع تشغيله من نسخته الأصلية حتى تنتهي منه أو افتح نسخة من آخر مشهد معتمد ضمن مسار الاستوديو المعتاد. لا يستورد الإصدار 5.1 تلك الخطط. تعليمات AGENTS.md وCLAUDE.md الموجودة في المشاريع القديمة تبقى كما هي، فراجع إشاراتها إلى المشغّل السابق عند الانتقال.</p>
+<p>أعد تشغيل العميل بعد التحقق من ربط 43 مهارة لكل عميل اخترته. للرجوع إلى V4 طبّق الأوامر نفسها من مجلد V4 المحفوظ. احتفظ بالمجلد الذي تشير إليه الروابط. يستخدم المثبّت ملف studio-v4.json لتتبّع الروابط القديمة وتحديثها دون تغيير ملفات المشاريع.</p>
 <h2>الإعداد الأول</h2>
 <ol>
 <li>فك ضغط الملف بالكامل في مكان ثابت مثل C:\Studio. افتح <strong>PowerShell</strong> في مجلد Blender-AI-Studio الذي يحتوي على skills. لا تشغّل الملفات من داخل ZIP. اتركه في مكانه بعد الربط.</li>
