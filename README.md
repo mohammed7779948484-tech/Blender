@@ -122,7 +122,10 @@ git switch -c feature/camera-review origin/main
 py -3 -B skills/studio-setup/tests/test_bundle.py
 py -3 -B skills/studio-setup/tests/test_native.py
 py -3 -B skills/studio-projects/tests/test_projects.py
+py -3 -B skills/blender-core/tests/test_tools.py
 git diff --check
 ~~~
+
+The last test needs `BLENDER_EXE`. [GitHub Actions](.github/workflows/checks.yml) runs the same tests on Linux and Windows for every pull request. It also rebuilds Orbit in Blender 5.2.6 and 5.3.1 and exercises the installer with MCP setup skipped.
 
 Compare [V4](https://github.com/mohammed7779948484-tech/Blender/tree/v4.0.0) with `git diff --stat v4.0.0 HEAD -- skills`. To inspect it separately, use `git worktree add --detach ../Studio-V4 v4.0.0` with an unused path.

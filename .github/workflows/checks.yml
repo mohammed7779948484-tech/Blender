@@ -1,0 +1,128 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  studio:
+    name: Studio tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Bundle
+        run: python -B skills/studio-setup/tests/test_bundle.py
+      - name: Workspace and API lookup
+        if: ${{ !cancelled() }}
+        run: python -B skills/studio-setup/tests/test_native.py
+      - name: Upstream projects
+        if: ${{ !cancelled() }}
+        run: python -B skills/studio-projects/tests/test_projects.py
+
+  blender:
+    name: Blender ${{ matrix.version }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            version: 5.2.6
+            build: linux-x64
+            archive: tar.xz
+            sha256: cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e
+          - os: ubuntu-latest
+            version: 5.3.1
+            build: linux-x64
+            archive: tar.xz
+            sha256: 32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe
+          - os: windows-latest
+            version: 5.2.6
+            build: windows-x64
+            archive: zip
+            sha256: 005457c5228eb777adadc3587a8d8eef864cac730b92001f6cffd1918c1f033e
+    defaults:
+      run:
+        shell: bash
+    env:
+      ARCHIVE: blender-${{ matrix.version }}-${{ matrix.build }}.${{ matrix.archive }}
+      FOLDER: blender-${{ matrix.version }}-${{ matrix.build }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Cache the official Blender archive
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.ARCHIVE }}
+          key: ${{ env.ARCHIVE }}-${{ matrix.sha256 }}
+      - name: Download and verify Blender
+        run: |
+          series="${{ matrix.version }}"
+          [ -f "$ARCHIVE" ] || curl -fsSL --retry 3 -O \
+            "https://download.blender.org/release/Blender${series%.*}/$ARCHIVE"
+          echo "${{ matrix.sha256 }}  $ARCHIVE" | sha256sum -c -
+      - name: Extract Blender
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            7z x -y -bso0 -bsp0 -o"$RUNNER_TEMP" "$ARCHIVE"
+            exe="$RUNNER_TEMP\\$FOLDER\\blender.exe"
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq libegl1 libgl1 libsm6 libxi6 libxkbcommon0 libxxf86vm1 libxfixes3
+            tar -xf "$ARCHIVE" -C "$RUNNER_TEMP"
+            exe="$RUNNER_TEMP/$FOLDER/blender"
+          fi
+          echo "BLENDER_EXE=$exe" >> "$GITHUB_ENV"
+      - name: Orbit scene and source protection
+        run: python -B skills/studio-setup/tests/test_bundle.py Bundle.test_protect_source
+      - name: Rebuild Orbit from its recipe
+        if: ${{ !cancelled() }}
+        run: >
+          python -B skills/studio-toolkit/scripts/execute.py
+          skills/studio-toolkit/examples/metro.json
+          --out "$RUNNER_TEMP/orbit.blend"
+      - name: Load every headless tool
+        if: ${{ !cancelled() }}
+        run: python -B skills/blender-core/tests/test_tools.py
+      - name: Install, verify and remove skill links
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          $setup = "skills/studio-setup/scripts"
+          & "$setup/Install.ps1" -Agent Both -SkipMcp
+          & "$setup/Verify.ps1" -Agent Both -SkipMcp
+          $links = "$HOME/.claude/skills", "$HOME/.agents/skills"
+          foreach ($folder in $links) {
+            $count = @(Get-ChildItem $folder -Directory).Count
+            if ($count -ne 44) { throw "Expected 44 links in $folder, found $count" }
+          }
+          & "$setup/Uninstall.ps1" -Agent Both -SkipMcp
+          foreach ($folder in $links) {
+            if (@(Get-ChildItem $folder).Count) { throw "Links remain in $folder" }
+          }
+          if (-not (Test-Path skills/blender-core/SKILL.md)) { throw "Source removed" }
