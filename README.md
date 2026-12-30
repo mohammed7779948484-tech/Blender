@@ -2,7 +2,7 @@
 
 **44 skills for directing, building and reviewing Blender projects with Codex or Claude Code.** Describe the result you want, from a product still to a character performance or an architectural walkthrough. The [Production Director](skills/staged-production-director/SKILL.md) starts each creative task, selects specialists and checks the result before commissioning the next change.
 
-[Release v6.0.0](https://github.com/mohammed7779948484-tech/Blender/releases/tag/v6.0.0) · [Windows setup](skills/studio-setup/references/start.md) · [Codex rules](AGENTS.md) · [Claude Code rules](CLAUDE.md) · [Sources and licenses](skills/studio-setup/references/sources.md)
+[Release v6.1.0](https://github.com/mohammed7779948484-tech/Blender/releases/tag/v6.1.0) · [Windows setup](skills/studio-setup/references/start.md) · [Codex rules](AGENTS.md) · [Claude Code rules](CLAUDE.md) · [Sources and licenses](skills/studio-setup/references/sources.md)
 
 ![Orbit train arriving at a station](skills/studio-toolkit/examples/Orbit.png)
 

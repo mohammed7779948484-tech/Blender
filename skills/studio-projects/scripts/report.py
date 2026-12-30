@@ -115,7 +115,7 @@ dl{display:grid;grid-template-columns:165px 1fr;gap:12px 20px}dt{font-weight:620
 pre{padding:15px;overflow:auto;background:#143438;color:#f5fcf8;border-radius:4px;font-size:14px}h3{margin:22px 0 0}
 @media(max-width:750px){summary{grid-template-columns:1fr 86px 10px;padding:15px;gap:6px 12px}.repo,.use{grid-column:1/-1}.status{grid-column:2;grid-row:1}.plus{grid-column:3;grid-row:1}dl{display:block}dt{margin:12px 0 2px}section{padding:10px 4% 18px}button{width:100%}}
 </style>
-<header><div><strong>Blender AI Studio / 6.0</strong><h1>Project browser</h1>
+<header><div><strong>Blender AI Studio / 6.1</strong><h1>Project browser</h1>
 <p>Only the listed no-charge operations are in scope. Expand a project for measurements, setup, license notes and a fallback. Reference tests ran on Linux and CPU. Verify Windows and GPU behavior on the target machine.</p></div></header>
 <main><form id="filters">
 <label>Search projects<input type="search" id="query" placeholder="Building, fluid, shader, P063…" autocomplete="off"></label>

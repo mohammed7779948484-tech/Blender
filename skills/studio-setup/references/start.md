@@ -1,4 +1,4 @@
-# Blender AI Studio 6.0.0 on Windows
+# Blender AI Studio 6.1.0 on Windows
 
 Use Codex, Claude Code or both on the same computer as Blender. The local bundle includes 44 skills, a tool catalogue and an editable metro example. Install Blender separately. MifBlender setup and optional downloads require network access.
 
