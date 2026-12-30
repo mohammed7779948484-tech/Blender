@@ -11,6 +11,7 @@ STATE = Path(
         Path(os.environ.get("LOCALAPPDATA", HOME / ".local/share")) / "BlenderAIStudio",
     )
 )
+# Retain the v4 ownership ledger so an Update can migrate existing links.
 REG = STATE / "studio-v4.json"
 MCP = (
     STATE
@@ -139,8 +140,13 @@ def main():
         else data.get("blender")
     )
     skills = {f.parent.name: f.parent for f in sorted(SKILLS.glob("*/SKILL.md"))}
-    if len(skills) != 43 and not remove:
-        p.error("Incomplete distribution, expected 43 skills")
+    if not remove:
+        manifest = SKILLS / "studio-setup/references/distribution.json"
+        expected = set(json.loads(manifest.read_text("utf-8"))["skills"])
+        if expected != set(skills):
+            p.error(
+                f"Distribution mismatch. Missing {sorted(expected - set(skills))}, unexpected {sorted(set(skills) - expected)}"
+            )
     changes = []
     for agent in agents:
         root = ROOTS[agent]

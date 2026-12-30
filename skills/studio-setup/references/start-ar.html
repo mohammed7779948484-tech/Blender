@@ -7,9 +7,17 @@ li{margin:12px 0}pre{direction:ltr;overflow:auto;text-align:left;background:#133
 a{color:#00685b}nav{display:flex;flex-wrap:wrap;gap:8px}nav a{font-size:15px;text-decoration:none;padding:6px 16px;border-radius:24px;background:#d9ede5}
 img{width:100%;border-radius:16px;margin-top:16px}small{color:#597573}strong{color:#a0390c}p,li{overflow-wrap:anywhere}
 </style><main><nav><a href="../../studio-toolkit/references/catalogue-ar.html">دليل الأدوات</a><a href="../../studio-toolkit/examples/Orbit.blend" download>ملف المترو</a><a href="../../studio-toolkit/examples/metro.json">وصفة المشهد</a></nav>
-<img src="../../studio-toolkit/examples/Orbit.png" alt="قطار Orbit في الكادر الأخير"><small>Orbit • لقطة من مثال الاستوديو، الإطار 72</small><h1>دليل البدء على Windows | Blender AI Studio 4</h1>
-<p>تحتوي الحزمة على 43 مهارة، ومثال مترو قابل للتعديل، وفهرس أدوات. يمكنك استخدام Codex أو Claude Code أو كليهما على الجهاز نفسه. الحزمة محلية. يلزم الإنترنت لإعداد MifBlender أو جلب إضافة اختيارية عند الطلب. لا تتضمن ملف تثبيت Blender أو ملفات إضافات الطرف الثالث.</p>
+<img src="../../studio-toolkit/examples/Orbit.png" alt="قطار Orbit في الكادر الأخير"><small>Orbit • لقطة من مثال الاستوديو، الإطار 72</small><h1>دليل البدء على Windows | Blender AI Studio 5</h1>
+<p>تحتوي الحزمة على 44 مهارة، ومثال مترو قابل للتعديل، وفهرس أدوات. يمكنك استخدام Codex أو Claude Code أو كليهما على الجهاز نفسه. الحزمة محلية. يلزم الإنترنت لإعداد MifBlender أو جلب إضافة اختيارية عند الطلب. لا تتضمن ملف تثبيت Blender أو ملفات إضافات الطرف الثالث.</p>
 <p><strong>صلاحية مهمة</strong> — الإعداد الافتراضي لـMifBlender يتيح للوكيل تشغيل Python داخل Blender. يمكن حصره بالأوامر المتخصصة بإلغاء Allow run_python من تفضيلات الإضافة. لتثبيت المهارات دون خادم استعمل -SkipMcp عند التثبيت والتحقق.</p>
+<h2>الترقية من V4</h2>
+<p>إذا كانت V4 مثبّتة، فك الحزمة الجديدة في مجلد مستقل ودائم واحتفظ بالقديمة. افتح PowerShell في المجلد الذي يحتوي على skills. اختر نفس العملاء المثبّتين مسبقًا. هذه الأوامر تحدّث المهارات فقط وتترك إعداد الخادم كما هو.</p>
+<pre><code class="language-powershell">$setup = &quot;.\skills\studio-setup\scripts&quot;
+&amp; &quot;$setup\Update.ps1&quot; -Agent Both -SkipMcp -DryRun
+&amp; &quot;$setup\Update.ps1&quot; -Agent Both -SkipMcp
+&amp; &quot;$setup\Verify.ps1&quot; -Agent Both -SkipMcp
+</code></pre>
+<p>يفترض أن يظهر 44 مسارًا لكل عميل. أعد تشغيل العميل. يظل اسم سجل إدارة الروابط studio-v4.json لضمان الترقية. لا تحتاج إلى إعادة إنشاء المشاريع. اقرأ <a href="../../studio-workflow/references/operations-ar.md">ربط مشروع موجود أو استيراد وصفة</a>. إن كانت هذه أول نسخة لديك فاتبع الإعداد الأول مباشرة.</p>
 <h2>الإعداد الأول</h2>
 <ol>
 <li>فك ضغط الملف بالكامل في مكان ثابت مثل C:\Studio. افتح <strong>PowerShell</strong> في مجلد Blender-AI-Studio الذي يحتوي على skills. لا تشغّل الملفات من داخل ZIP. اتركه في مكانه بعد الربط.</li>
@@ -31,7 +39,11 @@ py -3 skills/studio-setup/scripts/manage.py Verify --agent Both
 </code></pre>
 <p>يستخدم التثبيت روابط Junction في ‎%USERPROFILE%.agents\skills و‎%USERPROFILE%.claude\skills وفق العميل المختار، ويحترم CLAUDE_CONFIG_DIR للمهارات. يُحفظ سجل الربط والبيئة والمشاريع في ‎%LOCALAPPDATA%\BlenderAIStudio. يمكن تخصيص جذر محلي ثابت عبر STUDIO_HOME قبل أول تشغيل وفي جميع العمليات اللاحقة. الأوامر أدناه تفترض الجذر الافتراضي. قد تتطلب الروابط مجلدًا محليًا يدعم NTFS. إذا وجدت نسخة أقدم من المدير تحمل الاسم نفسه، احتفظ بها خارج مجلدات اكتشاف المهارات ثم أعد تشغيل التثبيت.</p>
 <p>يتصل المثبّت بأداة setup الأصلية في MifBlender لتسجيل العميل وتفعيل الإضافة. يثبّت mifblender-mcp 1.5.8 وmcp 2.4.1 في بيئة خاصة. إذا وجد uvx قد يسجّل المُعدّ الأصلي الأمر uvx بإصدار خادم محدد بدل مسار مفسّر البيئة. في هذه الحالة قد يحتاج أول اتصال إلى الشبكة. مسار المشاريع المحلي هو مجلد العمل الإضافي الممنوح للخادم. لا تضع فيه أسرارًا. افحص رسائل التهيئة وأي طلب ثقة يعرضه العميل. استخدم -SkipMcp أو --skip-mcp لربط المهارات فقط، خصوصًا عند وجود إعداد MCP مستقل تريد الاحتفاظ به.</p>
-<h2>أول تجربة</h2>
+<h2>تجربة سير العمل الجديد</h2>
+<p>اطلب من الوكيل «استخدم staged-production-director وstudio-workflow لإنشاء مشروع من مثال halo. نفّذ كل مهمة وراجع صورتها قبل التالية، ثم أعطني الملف النهائي وتقرير الفحص». يحتاج الوكيل إلى وصول محلي للملفات وBlender. قدّم وصف منتجك أو مشهدك بدل المثال في العمل الحقيقي.</p>
+<p><a href="../../studio-workflow/references/review-ar.html">تقرير V5 المصوّر</a> · <a href="../../studio-workflow/references/operations-ar.md">دليل الأوامر</a> · <a href="../../studio-workflow/references/validation.md">الاختبارات وحدودها</a></p>
+<p><img src="../../studio-workflow/references/images/halo.png" alt="معاينة مصباح Halo" /></p>
+<h2>تجربة المترو</h2>
 <p>أعد فتح العميل بعد التثبيت. افتح Blender على مشهد اختبار، وتأكد من تفعيل MifBlender. من جذر الحزمة افحص الاتصال ومجموعة أساسية من قدرات Blender. عند استخدام الوضع المحلي فقط تجاوز السطرين الأولين.</p>
 <pre><code class="language-powershell">$bridge = &quot;$env:LOCALAPPDATA\BlenderAIStudio\mif-1.5.8\Scripts\python.exe&quot;
 &amp; $bridge skills/studio-mcp/scripts/bridge.py --check

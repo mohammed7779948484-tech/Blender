@@ -20,3 +20,5 @@ py -3 scripts/project.py Orbit --agent-notes
 ~~~
 
 يستخدم التثبيت روابط مجلدات لكل مستخدم إلى هذه النسخة. تراجع عن الروابط فقط باستعمال Uninstall.ps1 مع SkipMcp. راجع [الضمانات والحدود](references/start-ar.md) قبل إزالة خادم مسجّل أو تحديثه. راجع [مصادر الإصدار](references/sources.md) عند تحديث التخصصات.
+
+لإنشاء مشروع متعدد المراحل نفّذ `py -3 scripts/project.py Halo --workflow scene` أو اختر `architecture_interior`. ينشئ المسار تعليمات العميلين. للمشاريع القائمة راجع [التحديث وربط المشروع](../studio-workflow/references/operations-ar.md).

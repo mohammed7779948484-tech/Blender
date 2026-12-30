@@ -45,7 +45,7 @@ def create(root, agent_notes=False):
         if asset.is_file() and not dest.exists():
             dest.write_bytes(asset.read_bytes())
     for name, payload in [
-        ("studio.json", dict(version=4, units="m", fps=24, seed=42, source=None)),
+        ("studio.json", dict(version=5, units="m", fps=24, seed=42, source=None)),
         (
             "briefs/continuity.json",
             dict(approved=[], locked=[], next_task=None, proof=[]),
@@ -77,7 +77,34 @@ if __name__ == "__main__":
         action="store_true",
         help="Add AGENTS.md and CLAUDE.md if missing",
     )
+    p.add_argument(
+        "--workflow",
+        choices=["scene", "architecture_interior"],
+        help="Create a staged V5 project with both agent notes",
+    )
     a = p.parse_args()
     if not a.project.is_absolute() and (".." in a.project.parts or not a.project.name):
         p.error("Use an absolute path or a project name")
-    create(STATE / "projects" / a.project, a.agent_notes)
+    root = STATE / "projects" / a.project
+    if a.workflow:
+        import subprocess, sys
+
+        cli = SKILLS / "studio-workflow/scripts/blskill_cli.py"
+        sys.exit(
+            subprocess.call(
+                [
+                    sys.executable,
+                    "-B",
+                    str(cli),
+                    "project",
+                    "init",
+                    "--name",
+                    root.name,
+                    "--workspace",
+                    str(root.parent),
+                    "--workflow",
+                    a.workflow,
+                ]
+            )
+        )
+    create(root, a.agent_notes)
