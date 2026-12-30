@@ -64,5 +64,5 @@ Use [render and delivery checks](references/blender-output.md) and, when needed,
 
 ## Examples on demand
 
-- Study [Orbit](references/metro.md), the [illustrated street review](references/shot-study.md), [city workflow](references/street.md), [motion briefs](references/motion-briefs.md) or [other domains](references/transfer.md). Derive new paths, durations and assumptions from the current brief.
+- Study [Orbit](references/metro.md), the [Verdant product shot](references/product-shot.md), the [illustrated street review](references/shot-study.md), [city workflow](references/street.md), [motion briefs](references/motion-briefs.md) or [other domains](references/transfer.md). Derive new paths, durations and assumptions from the current brief.
 - Original recipe examples cover [documentary](references/recipes-documentary.md), [investigation](references/recipes-case-file-series.md), [character and card](references/recipes-astronaut-and-puppet.md) and [interfaces](references/recipes-ui-widgets.md). Untested proposals cover [maps and data](references/recipes-maps-and-data.md), [products](references/recipes-product-and-brand.md), [archives](references/recipes-archive-and-history.md) and [worlds](references/recipes-worlds-and-metaphors.md). Use these for composition ideas and failure cases. Follow current studio guidance for tools.

@@ -106,7 +106,14 @@ jobs:
           python -B skills/studio-toolkit/scripts/execute.py
           skills/studio-toolkit/examples/metro.json
           --out "$RUNNER_TEMP/orbit.blend"
-      - name: Load every headless tool
+      - name: Rebuild and check the product shot
+        if: ${{ !cancelled() }}
+        run: |
+          python -B skills/studio-toolkit/scripts/execute.py \
+            skills/studio-toolkit/examples/bottle.json --out "$RUNNER_TEMP/verdant.blend"
+          "$BLENDER_EXE" --factory-startup --disable-autoexec -b "$RUNNER_TEMP/verdant.blend" \
+            --python-exit-code 1 -P skills/studio-toolkit/tests/bottle_check.py
+      - name: Test the headless tools
         if: ${{ !cancelled() }}
         run: python -B skills/blender-core/tests/test_tools.py
       - name: Install, verify and remove skill links

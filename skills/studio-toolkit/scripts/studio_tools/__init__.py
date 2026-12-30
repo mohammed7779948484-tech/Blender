@@ -6,6 +6,7 @@ from .dressing import plant, scatter, simulate
 from .cinematography import area, daylight, camera
 from .extensions import asset, panel, car_rig, shake
 from .shading import paint
+from .product import bottle, stone, sweep
 
 from .interchange import svg_path, editorial
 
@@ -29,6 +30,9 @@ OPERATIONS = {
         car_rig,
         shake,
         paint,
+        bottle,
+        stone,
+        sweep,
         svg_path,
         editorial,
     )

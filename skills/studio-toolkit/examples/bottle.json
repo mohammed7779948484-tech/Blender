@@ -1,0 +1,6 @@
+[
+  {"op":"stone"},
+  {"op":"bottle"},
+  {"op":"sweep","args":{"frames":144}},
+  {"op":"camera","args":{"name":"Product","location":[0.12,-0.93,0.13],"target":[0,0,0.072],"end":[0.03,-0.84,0.112],"end_target":[0,0,0.073],"lens":90,"fstop":16,"frames":144}}
+]
