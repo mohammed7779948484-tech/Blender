@@ -209,22 +209,6 @@
       "probe_sha256": "ce10e90961ce3553236332b47a5c0257d7ff43b385aaa74e0644520c4547cfeb"
     },
     {
-      "id": "P014",
-      "rev": "97d5988ceb54d6d29fce919bb1e3b199cd93c7f8",
-      "probe": "probes/skills.py",
-      "reference_level": "functional",
-      "runtime": "blender",
-      "status": "passed",
-      "host": [
-        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
-      ],
-      "exit_code": 0,
-      "evidence": [
-        "STUDIO_OK ['BX_Key', 'BX_Fill', 'BX_Rim']"
-      ],
-      "probe_sha256": "4d931f8ee3ed220f1429f810aff6263af09e765c8c2f84cb9785950643306098"
-    },
-    {
       "id": "P015",
       "rev": "2075bdaec0cf5e788dc2be07b5f1d6c1b8e054be",
       "probe": "probes/blender_ai_plugin.py",
@@ -332,9 +316,9 @@
       ],
       "exit_code": 0,
       "evidence": [
-        "STUDIO_OK 328 32"
+        "STUDIO_OK 3 reviewed local references"
       ],
-      "probe_sha256": "87689a6c4d9b5942c7a33689026335ac7f6e52ca732ab39091f419c6a3cd8305"
+      "probe_sha256": "c4f072437a5ff2affbd1c8798d9b923d9821e59c1e3f201a8f586e89a5e8d11b"
     },
     {
       "id": "P022",
@@ -495,22 +479,6 @@
         "STUDIO_OK 54 3 9404"
       ],
       "probe_sha256": "c9def0ea572cbc00ee3feeac376ca8b13468a6f1f1cd22479c7353a8a1ff927a"
-    },
-    {
-      "id": "P032",
-      "rev": "ee84ce7b0304873024e2178a78704884e0861659",
-      "probe": "probes/shaderagent.py",
-      "reference_level": "partial",
-      "runtime": "python",
-      "status": "passed",
-      "host": [
-        "STUDIO_HOST Python 3.13.5"
-      ],
-      "exit_code": 0,
-      "evidence": [
-        "STUDIO_OK 2 1"
-      ],
-      "probe_sha256": "07e70ef5019be2928e147d5d6683c4f20c4f5ca50266bb488e266690ef1c95cb"
     },
     {
       "id": "P033",
@@ -959,38 +927,6 @@
       "probe_sha256": "0efb12a4819ac958622ce7cfe2c51c24ae5a68e18a4fd1695647f774a3fe8249"
     },
     {
-      "id": "P061",
-      "rev": "6d6de54a1d7143cf5487462d147bbef039de4837",
-      "probe": "probes/blender_pre_vis_pipeline_screenplay_to_animatic.py",
-      "reference_level": "partial",
-      "runtime": "blender",
-      "status": "passed",
-      "host": [
-        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
-      ],
-      "exit_code": 0,
-      "evidence": [
-        "STUDIO_OK [(1, 'Wide'), (25, 'Detail')]"
-      ],
-      "probe_sha256": "e6151601acfb0116f20e92db89eb405e83ec19d39a3c8893d232fc4e233e801f"
-    },
-    {
-      "id": "P062",
-      "rev": "1f3a315b7bc883e189304105bf1bf85a2adc55e6",
-      "probe": "probes/blender_flip_fluids.py",
-      "reference_level": "functional",
-      "runtime": "python",
-      "status": "passed",
-      "host": [
-        "STUDIO_HOST Python 3.12.14"
-      ],
-      "exit_code": 0,
-      "evidence": [
-        "STUDIO_OK 64 3 0.572812482714653"
-      ],
-      "probe_sha256": "880a834c024914bae594d40d6fb2ca507a1e11f4bf6421bb01a8dd4dcbda973d"
-    },
-    {
       "id": "P063",
       "rev": "dff3e371b362eff94a0329ec77e188d8f3b230eb",
       "probe": "probes/st_flip_blender.py",
@@ -1271,9 +1207,9 @@
       ],
       "exit_code": 0,
       "evidence": [
-        "STUDIO_OK 398 3"
+        "STUDIO_OK 1 OpenVDB sample collection"
       ],
-      "probe_sha256": "12ece4a71407c1c2c8c19fc646b039b40acd5ee1b5b51df18e9eb9d3cb8d428b"
+      "probe_sha256": "4a6b6d80741a299d029b8c88b249e034192c3d13dc6836f646195d5833151e24"
     },
     {
       "id": "P081",
@@ -1292,22 +1228,6 @@
       "probe_sha256": "8946ddb042ccd829710574318283668c07b6a8253182025b0c1845de522deb17"
     },
     {
-      "id": "P082",
-      "rev": "b4b723bbe1f26c3c24ac14802c31eabddc50b0d9",
-      "probe": "probes/mcp_for_blender.py",
-      "reference_level": "partial",
-      "runtime": "blender",
-      "status": "passed",
-      "host": [
-        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
-      ],
-      "exit_code": 0,
-      "evidence": [
-        "STUDIO_OK 3 4"
-      ],
-      "probe_sha256": "3f34f33017eeff79889f8d7513f4effdbcdec7bcece98c80632d2973c81e95a2"
-    },
-    {
       "id": "P083",
       "rev": "04b10e5bd66809d1bf46148eeef345447522e0d8",
       "probe": "probes/blenderwright.py",
@@ -1324,22 +1244,6 @@
       "probe_sha256": "1d5a52286628fc11d966f8d3fb1f4d675776f8cbcbda1cd78199fa182dc7870f"
     },
     {
-      "id": "P084",
-      "rev": "6ed0d508882bfc6458dfb8163ea4da7205dfd625",
-      "probe": "probes/blender_mcp.py",
-      "reference_level": "partial",
-      "runtime": "blender",
-      "status": "passed",
-      "host": [
-        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
-      ],
-      "exit_code": 0,
-      "evidence": [
-        "STUDIO_OK 4"
-      ],
-      "probe_sha256": "3390104f977a84863beb5b9d774d5043b5cd059d683832e8ff98fd407e097304"
-    },
-    {
       "id": "P085",
       "rev": "e2d41423437e7ed9142ab2991a8b68d15ea85515",
       "probe": "probes/codex_and_blender.py",
@@ -1351,7 +1255,7 @@
       ],
       "exit_code": 0,
       "evidence": [
-        "STUDIO_OK 12 1963361"
+        "STUDIO_OK 12 1963382"
       ],
       "probe_sha256": "59364607b800f9655f19f4e06772f6e9d4ee8153e5be9a1916ae6802fe5cba81"
     },
@@ -1386,22 +1290,6 @@
         "STUDIO_OK LIQUID 32"
       ],
       "probe_sha256": "132679b99d94f2d5c543e21696c6f12cd7b1dd7e31dbd71ad16fb1ba6544fe00"
-    },
-    {
-      "id": "P088",
-      "rev": "ca345c1aea977d9103df0ceca6fcff9fe3865951",
-      "probe": "probes/blender_copilot.py",
-      "reference_level": "partial",
-      "runtime": "blender",
-      "status": "passed",
-      "host": [
-        "STUDIO_HOST Blender 5.2.6 LTS Python 3.13.13"
-      ],
-      "exit_code": 0,
-      "evidence": [
-        "STUDIO_OK 3 4"
-      ],
-      "probe_sha256": "aa73a289f7b929dbc5c14aa046981f4ddfd2e9f855f7a786d13f171342cdf575"
     },
     {
       "id": "P089",
@@ -1447,9 +1335,9 @@
       ],
       "exit_code": 0,
       "evidence": [
-        "STUDIO_OK 51 6"
+        "STUDIO_OK cell-fracture molecular"
       ],
-      "probe_sha256": "aee7ace5ad05b71583bcc1d08aa4740f258595a917a80919008c8c35a9f7a950"
+      "probe_sha256": "573b4f1864d248c7a86ce9a8ad1c8d1922219de705148894ea0a79873429dfca"
     }
   ]
 }

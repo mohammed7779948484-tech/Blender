@@ -4,6 +4,8 @@
 
 Find skills under `~/.agents/skills/` for Codex, `~/.claude/skills/` for Claude Code, the client's configured location or the studio's `skills/` directory. Read only the specialist instructions needed now. If the task is to develop the studio, work in the Blender AI Studio repository and follow its root instructions.
 
+Choose only tools and workflows that run without payment, trials, usage credits or metered APIs. For mixed projects, keep to the documented local operation. If access or pricing is unclear, use a verified free fallback. Check licenses and asset rights separately.
+
 ## Establish the baseline
 
 - Read `studio.json`, `briefs/continuity.json`, `briefs/shot.md` and `briefs/review-log.md`. Confirm the accepted scene version, frame, units and constraints. Work on a copy. Match a reference frame before editing an existing scene.

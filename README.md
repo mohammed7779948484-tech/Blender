@@ -60,8 +60,8 @@ For a live session, follow [MifBlender setup](skills/studio-mcp/SKILL.md) and th
 | Production direction | [staged-production-director](skills/staged-production-director/SKILL.md) | [Production language](skills/staged-production-director/references/production-language.md), [realism terminology](skills/staged-production-director/references/terms.md) and [continuity](skills/staged-production-director/references/continuity.md) |
 | Setup | [studio-setup](skills/studio-setup/SKILL.md) | Windows installation, project templates and [distribution manifest](skills/studio-setup/references/distribution.json) |
 | Live control | [studio-mcp](skills/studio-mcp/SKILL.md) | Connection, permissions and verification |
-| Tools | [studio-toolkit](skills/studio-toolkit/SKILL.md) | 171 catalogue records and [5,804 searchable API records](skills/studio-toolkit/references/api.md) |
-| Upstream projects | [studio-projects](skills/studio-projects/SKILL.md) | [Offline project browser](skills/studio-projects/references/projects.html), [91 project evaluations](skills/studio-projects/references/evidence.md), pinned downloads, scoped guide discovery and local tests |
+| Tools | [studio-toolkit](skills/studio-toolkit/SKILL.md) | 164 catalogue records and [5,804 searchable API records](skills/studio-toolkit/references/api.md) |
+| Upstream projects | [studio-projects](skills/studio-projects/SKILL.md) | [Offline project browser](skills/studio-projects/references/projects.html), [84 project evaluations](skills/studio-projects/references/evidence.md), pinned downloads, scoped guide discovery and local tests |
 | 28 implementation skills | [blender-core](skills/blender-core/SKILL.md) and the other `blender-` skills | Python, modeling, shading, rigging, simulation, rendering and export |
 | 11 artistic specialists | Includes [cinematography](skills/camera-cinematography/SKILL.md), [lighting](skills/lighting/SKILL.md) and [scene assembly](skills/scene-assembly/SKILL.md) | Visual decisions, shot-specific examples and acceptance checks |
 
@@ -75,6 +75,8 @@ py -3 -B skills/studio-toolkit/scripts/api.py --symbol bpy.ops.mesh.primitive_cu
 
 ## Use a specialized project on demand
 
+Choose only tools and workflows that run without payment, trials, usage credits or metered APIs. For mixed projects, keep to the documented local operation. If access or pricing is unclear, use a verified free fallback. Check licenses and asset rights separately. The CLI lists only reviewed `no-charge` entries. Project and toolkit IDs are stable, with gaps for removed routes. Source archives remain upstream and may include other functionality. The scope of each approved operation is described in the registry.
+
 The director can choose a project for one specific effect. Examples include editable buildings, shader graphs, character motion and liquid simulation. Use the [task map](skills/studio-projects/references/routing.md) to compare approaches. P numbers belong to a separate namespace from toolkit rows. The [Windows guide](skills/studio-projects/references/windows.md) explains release packages, isolated dependency folders, hardware checks and recovery.
 
 ~~~powershell
@@ -84,7 +86,7 @@ py -3 -B $projects show P042
 py -3 -B $projects test P042
 ~~~
 
-After reviewing the plan, `test P042 --apply` checks the cached snapshot or retrieves it and builds a three-storey test in a disposable process. The [worked examples](skills/studio-projects/references/examples.md) take an editable building and a liquid surface through file reopening. Third-party projects are fetched individually. The 44-skill installer does not install all 91 projects or change the default MCP server.
+After reviewing the plan, `test P042 --apply` checks the cached snapshot or retrieves it and builds a three-storey test in a disposable process. The [worked examples](skills/studio-projects/references/examples.md) take an editable building and a liquid surface through file reopening. Third-party projects are fetched individually. The installer links 44 skills. Project downloads are separate and the default bridge remains MifBlender.
 
 ## Production files
 

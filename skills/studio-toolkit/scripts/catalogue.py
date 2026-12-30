@@ -22,6 +22,7 @@ def rows():
             entry
             for path in sorted((ROOT / "catalog").glob("*.json"))
             for entry in json.loads(path.read_text(encoding="utf-8"))
+            if entry.get("access") == "no-charge"
         ],
         key=lambda t: t["row"],
     )

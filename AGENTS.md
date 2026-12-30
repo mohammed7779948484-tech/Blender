@@ -2,6 +2,8 @@
 
 For every creative Blender request, **start with [staged-production-director](skills/staged-production-director/SKILL.md)**. The Production Director owns art direction, the order of work and acceptance. Use its [routing guide](skills/staged-production-director/references/routing.md) to select only the specialists needed for the current decision. A small edit can take a single review cycle. If asked only to explain or plan, stay in that mode.
 
+Choose only tools and workflows that run without payment, trials, usage credits or metered APIs. For mixed projects, keep to the documented local operation. If access or pricing is unclear, use a verified free fallback. Check licenses and asset rights separately.
+
 ## Choose the workspace
 
 Read the [repository overview](README.md). Work on the studio in this checkout, using the local `SKILL.md` files even if another version is installed. Work on a shot in its own project outside this repository. Leave bundled examples intact.

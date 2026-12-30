@@ -7,6 +7,8 @@ description: "Start here for every creative Blender request, including a single 
 
 **Choose the next assignment from evidence in the current result.** Own the artistic intent, constraints, sequence of decisions and final review. Art direction defines what the audience should see and feel. Production direction carries that intent through implementation and delivery. Keep one director, including when a specialist executes the work.
 
+Choose only tools and workflows that run without payment, trials, usage credits or metered APIs. For mixed projects, keep to the documented local operation. If access or pricing is unclear, use a verified free fallback. Check licenses and asset rights separately.
+
 ## Start here
 
 1. Identify the requested outcome and how it will be used. Distinguish a still, an animated sequence and an interactive experience. For teaching, carry one example through delivery. At each step, explain what is complete, what remains unresolved, what the English term means, why it belongs there, what breaks if used too early and how to verify it. For planning or prompts alone, give the requested decisions, dependencies, acceptance criteria and assumptions. Distinguish predictions from observations and stop before building. For production, continue through delivery unless the user asks for an approval point or an unresolved decision blocks progress.

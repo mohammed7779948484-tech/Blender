@@ -1,6 +1,6 @@
 # MifBlender session guide
 
-This distribution targets [MifBlender](https://github.com/mifsopo1/MifBlender) 1.5.8 with SDK 2.4.1. Lean mode exposes `find_tools`, `mif_call` and `run_python` and discovers other operations on demand. Query the MCP server for tool names and arguments after each upgrade. The advertised tool count varies by version and installed package. Look up a tree generator or a camera occlusion test when needed instead of loading the entire tool inventory. [mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) is a separate integration with its own protocol and commands. Avoid competing writers on the same scene.
+This distribution targets [MifBlender](https://github.com/mifsopo1/MifBlender) 1.5.8 with SDK 2.4.1. Lean mode exposes `find_tools`, `mif_call` and `run_python` and discovers other operations on demand. Query the MCP server for tool names and arguments after each upgrade. The advertised tool count varies by version and installed package. Look up a tree generator or a camera occlusion test when needed instead of loading the entire tool inventory. Exclude any discovered operation that requires purchased assets, service credits or an external generation account. Avoid competing writers on the same scene.
 
 ## Isolated connection check
 

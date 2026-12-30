@@ -913,12 +913,6 @@
       "reason": "hold"
     },
     {
-      "name": "DCC MCP Blender",
-      "row": 88,
-      "status": "skipped",
-      "reason": "reference"
-    },
-    {
       "name": "MifBlender MCP",
       "row": 89,
       "status": "skipped",
@@ -943,34 +937,10 @@
       "reason": "reference"
     },
     {
-      "name": "MCP for Blender",
-      "row": 93,
-      "status": "skipped",
-      "reason": "reference"
-    },
-    {
-      "name": "Gemini",
-      "row": 94,
-      "status": "skipped",
-      "reason": "hold"
-    },
-    {
-      "name": "Groq",
-      "row": 95,
-      "status": "skipped",
-      "reason": "hold"
-    },
-    {
       "name": "Ollama",
       "row": 96,
       "status": "skipped",
       "reason": "hold"
-    },
-    {
-      "name": "Meshwire",
-      "row": 97,
-      "status": "skipped",
-      "reason": "reference"
     },
     {
       "blender": "5.2.6 LTS",
@@ -1531,12 +1501,6 @@
       "reason": "hold"
     },
     {
-      "name": "Blender Studio MCP",
-      "row": 158,
-      "status": "skipped",
-      "reason": "reference"
-    },
-    {
       "name": "blender-ai-mcp",
       "row": 159,
       "status": "skipped",
@@ -1551,12 +1515,6 @@
     {
       "name": "Blender MCP (harveyxiacn)",
       "row": 161,
-      "status": "skipped",
-      "reason": "reference"
-    },
-    {
-      "name": "blendmcp",
-      "row": 162,
       "status": "skipped",
       "reason": "reference"
     },

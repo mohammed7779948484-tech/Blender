@@ -30,8 +30,8 @@ Read `engine`, `device` for Cycles, `res`, `view`, `files` and `sec_per_image`. 
 A Cycles GPU request falls back to CPU when the probe finds no supported backend. Read `device` on a proof before a long job.
 
 - Render one representative frame at final settings and multiply `sec_per_image` by the frame count. Report the estimate before starting a long CPU render.
-- Before sending work to another machine, farm or cloud service, show the user the expected time and cost and get their approval.
-- There, test about 10 consecutive frames first and estimate the full range again from them.
+- Use local hardware. If another user-controlled machine is available at no charge, estimate render time and obtain authorization before transferring any files.
+- On the selected machine, test about 10 consecutive frames first and estimate the full range again from them.
 - Send a packed copy saved under a new name (`bpy.ops.file.pack_all()`), never the original `.blend`. Check that linked libraries and caches travel with it. Keep API keys out of the scene, scripts and logs.
 
 ## Inspect a detail at delivery scale

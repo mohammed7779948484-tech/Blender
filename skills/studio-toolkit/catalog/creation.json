@@ -16,7 +16,8 @@
     "link": "https://docs.blender.org/manual/en/latest/",
     "evidence": "scatter GN: density 20 -> 10569 verts, density 60 -> 31689 verts",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 60,
@@ -37,7 +38,8 @@
     "link": "https://nortikin.github.io/sverchok/",
     "evidence": "SverchCustomTreeType built in code: box -> mesh viewer -> Alpha verts=8",
     "recorded_status": "PASS",
-    "module": "sverchok"
+    "module": "sverchok",
+    "access": "no-charge"
   },
   {
     "row": 86,
@@ -60,7 +62,8 @@
     "link": "https://extensions.blender.org/add-ons/node-arrange/",
     "evidence": "arrange {'FINISHED'}: nodes spread over 7 columns",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.node_arrange"
+    "module": "bl_ext.blender_org.node_arrange",
+    "access": "no-charge"
   },
   {
     "row": 127,
@@ -80,7 +83,8 @@
     "link": "https://docs.blender.org/manual/en/latest/",
     "evidence": "nw_align_nodes {'FINISHED'}, nw_add_reroutes {'FINISHED'}: nodes 8->15",
     "recorded_status": "PASS",
-    "module": "node_wrangler"
+    "module": "node_wrangler",
+    "access": "no-charge"
   },
   {
     "row": 128,
@@ -103,7 +107,8 @@
     "link": "https://extensions.blender.org/add-ons/node-to-python/",
     "evidence": "export {'FINISHED'}: node tree -> 1 files, 257 lines of Python (scatter_addon.zip)",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.node_to_python"
+    "module": "bl_ext.blender_org.node_to_python",
+    "access": "no-charge"
   },
   {
     "row": 139,
@@ -126,7 +131,8 @@
     "link": "https://extensions.blender.org/add-ons/tissue/",
     "evidence": "tessellate {'FINISHED'} -> Tessellation verts=168",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.tissue"
+    "module": "bl_ext.blender_org.tissue",
+    "access": "no-charge"
   },
   {
     "row": 31,
@@ -147,7 +153,8 @@
     "link": "https://pypi.org/project/cadquery-ocp",
     "evidence": "box+hole+fillet (subprocess) -> STL -> Blender: 516 verts, volume=11.137",
     "recorded_status": "PASS",
-    "module": "cadquery"
+    "module": "cadquery",
+    "access": "no-charge"
   },
   {
     "row": 32,
@@ -168,7 +175,8 @@
     "link": "https://build123d.readthedocs.io/",
     "evidence": "build123d part -> Blender: 516 verts, volume=11.137",
     "recorded_status": "PASS",
-    "module": "build123d"
+    "module": "build123d",
+    "access": "no-charge"
   },
   {
     "row": 55,
@@ -191,7 +199,8 @@
     "link": "https://hlorus.github.io/CAD_Sketcher/",
     "evidence": "sketch with 4 points + 4 lines, solver=OKAY (constraints: add_distance/horizontal/... on scene.sketcher.constraints)",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.CAD_Sketcher"
+    "module": "bl_ext.blender_org.CAD_Sketcher",
+    "access": "no-charge"
   },
   {
     "row": 87,
@@ -214,7 +223,8 @@
     "link": "https://extensions.blender.org/add-ons/grid-dimensions/",
     "evidence": "grid_dimension_start {'FINISHED'} stop {'FINISHED'} (viewport overlay only — no geometry, use for previews)",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.Grid_Dimensions"
+    "module": "bl_ext.blender_org.Grid_Dimensions",
+    "access": "no-charge"
   },
   {
     "row": 129,
@@ -237,7 +247,8 @@
     "link": "https://extensions.blender.org/add-ons/surfacepsycho/",
     "evidence": "nurbs patch {'FINISHED'} + bezier patch {'FINISHED'}: Nurbs Patch evaluated verts=289 (exact CAD surfaces, STEP export)",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.surfacepsycho"
+    "module": "bl_ext.blender_org.surfacepsycho",
+    "access": "no-charge"
   },
   {
     "row": 135,
@@ -260,7 +271,8 @@
     "link": "https://extensions.blender.org/add-ons/precision-drawing-tools-pdt/",
     "evidence": "pdt.absolute {'FINISHED'}: vertex moved to exactly (3.0, 0.0, 0.0)",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.precision_drawing_tools_pdt"
+    "module": "bl_ext.blender_org.precision_drawing_tools_pdt",
+    "access": "no-charge"
   },
   {
     "row": 137,
@@ -283,7 +295,8 @@
     "link": "https://extensions.blender.org/add-ons/boltfactory/",
     "evidence": "hex bolt: 2736 verts, dims=(0.01, 0.01, 0.01)",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.boltfactory"
+    "module": "bl_ext.blender_org.boltfactory",
+    "access": "no-charge"
   },
   {
     "row": 138,
@@ -306,7 +319,8 @@
     "link": "https://extensions.blender.org/add-ons/measureit/",
     "evidence": "addsegment {'FINISHED'}: dimension between verts 0-1 stored on object (drawn in viewport/render)",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.measureit"
+    "module": "bl_ext.blender_org.measureit",
+    "access": "no-charge"
   },
   {
     "row": 155,
@@ -327,7 +341,8 @@
     "link": "https://pypi.org/project/cadquery-ocp/",
     "evidence": "raw OpenCascade BREP boolean: volume=7.0952",
     "recorded_status": "PASS",
-    "module": "OCP"
+    "module": "OCP",
+    "access": "no-charge"
   },
   {
     "row": 17,
@@ -346,7 +361,8 @@
     "link": "https://docs.blender.org/manual/en/latest/",
     "evidence": "4-bone chain + auto weights: vertex groups=4, deform verts=8706",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 21,
@@ -366,7 +382,8 @@
     "link": "https://docs.blender.org/manual/en/latest/addons/rigging/rigify.html",
     "evidence": "human metarig (159 bones) -> rigify_generate {'FINISHED'} -> rig: 706 bones",
     "recorded_status": "PASS",
-    "module": "rigify"
+    "module": "rigify",
+    "access": "no-charge"
   },
   {
     "row": 68,
@@ -389,7 +406,8 @@
     "link": "https://extensions.blender.org/add-ons/mpfb/",
     "evidence": "human 19158 verts, rig 'game_engine' 53 bones, height=2.00",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.mpfb"
+    "module": "bl_ext.blender_org.mpfb",
+    "access": "no-charge"
   },
   {
     "row": 69,
@@ -412,7 +430,8 @@
     "link": "https://extensions.blender.org/add-ons/cloudrig/",
     "evidence": "metarig {'FINISHED'} (67 bones) -> generate {'FINISHED'} -> RIG-Cloud_Human: 474 bones",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.cloudrig"
+    "module": "bl_ext.blender_org.cloudrig",
+    "access": "no-charge"
   },
   {
     "row": 37,
@@ -433,7 +452,8 @@
     "link": "https://pypi.org/project/mediapipe/",
     "evidence": "mediapipe 1.2.3 Tasks API PoseLandmarker loaded & ran (blank frame -> 0 poses)",
     "recorded_status": "PASS",
-    "module": "mediapipe"
+    "module": "mediapipe",
+    "access": "no-charge"
   },
   {
     "row": 61,
@@ -454,7 +474,8 @@
     "link": "https://animation-nodes.com/",
     "evidence": "AN tree: Cylinder Mesh -> Mesh Object Output -> 48 verts",
     "recorded_status": "PASS",
-    "module": "animation_nodes"
+    "module": "animation_nodes",
+    "access": "no-charge"
   },
   {
     "row": 70,
@@ -477,7 +498,8 @@
     "link": "https://extensions.blender.org/add-ons/democap-tools/",
     "evidence": "addcorrectionbones {'FINISHED'}; 7 ops (live capture needs the DEMoCap VR app over network)",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.democap_tools"
+    "module": "bl_ext.blender_org.democap_tools",
+    "access": "no-charge"
   },
   {
     "row": 118,
@@ -496,7 +518,8 @@
     "link": "https://docs.blender.org/manual/en/latest/",
     "evidence": "driver 'x*2': Driver.x=1.5 -> Driven.rotZ=3.00",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 119,
@@ -515,7 +538,8 @@
     "link": "https://docs.blender.org/manual/en/latest/",
     "evidence": "TRACK_TO + LIMIT_LOCATION: x clamped to 0.50",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 122,
@@ -534,7 +558,8 @@
     "link": "https://docs.blender.org/manual/en/latest/",
     "evidence": "slot 'OBCube', 1 fcurve(s) in channelbag, z@12=3.0",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 71,
@@ -557,7 +582,8 @@
     "link": "https://extensions.blender.org/add-ons/generate-tree-plugin/",
     "evidence": "treegen.generate {'FINISHED'}: 10 objects, 2518 verts",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.generate_tree_plugin"
+    "module": "bl_ext.blender_org.generate_tree_plugin",
+    "access": "no-charge"
   },
   {
     "row": 72,
@@ -580,7 +606,8 @@
     "link": "https://extensions.blender.org/add-ons/sapling-tree-gen/",
     "evidence": "tree_add: 3 objects (MESH, MESH, CURVES), 16158 evaluated verts",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.sapling_tree_gen"
+    "module": "bl_ext.blender_org.sapling_tree_gen",
+    "access": "no-charge"
   },
   {
     "row": 98,
@@ -603,7 +630,8 @@
     "link": "https://extensions.blender.org/add-ons/modular-tree/",
     "evidence": "quick_generate(OAK) {'FINISHED'}: 2 objects, 4194914 verts, modifiers=['NODES']",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.modular_tree"
+    "module": "bl_ext.blender_org.modular_tree",
+    "access": "no-charge"
   },
   {
     "row": 29,
@@ -624,7 +652,8 @@
     "link": "https://pypi.org/project/networkx/",
     "evidence": "shortest path around a wall: 19 nodes -> curve object",
     "recorded_status": "PASS",
-    "module": "networkx"
+    "module": "networkx",
+    "access": "no-charge"
   },
   {
     "row": 33,
@@ -645,7 +674,8 @@
     "link": "https://pypi.org/project/geopandas/",
     "evidence": "GeoDataFrame union area=175, reprojected bounds=[0.0, 0.0, 0.000135, 0.000135]",
     "recorded_status": "PASS",
-    "module": "geopandas"
+    "module": "geopandas",
+    "access": "no-charge"
   },
   {
     "row": 34,
@@ -666,7 +696,8 @@
     "link": "https://pypi.org/project/osmnx/",
     "evidence": "street graph: 594 nodes, 1678 edges (ox.graph_from_xml; ready to turn into curves)",
     "recorded_status": "PASS",
-    "module": "osmnx"
+    "module": "osmnx",
+    "access": "no-charge"
   },
   {
     "row": 63,
@@ -689,7 +720,8 @@
     "link": "https://extensions.blender.org/add-ons/archimesh/",
     "evidence": "6/6 generators ran: {'archimesh_room': 'FINISHED', 'archimesh_door': 'FINISHED', 'archimesh_window': 'FINISHED', 'archimesh_stairs': 'FINISHED', 'archimesh_shelves': 'FINISHED', 'archimesh_column': 'FINISHED'}; 22 objects",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.archimesh"
+    "module": "bl_ext.blender_org.archimesh",
+    "access": "no-charge"
   },
   {
     "row": 64,
@@ -712,7 +744,8 @@
     "link": "https://extensions.blender.org/add-ons/gorani/",
     "evidence": "panel server answered 603052 bytes at 127.0.0.1 — site picking/building happens in that web page (no documented Python API for headless use)",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.gorani"
+    "module": "bl_ext.blender_org.gorani",
+    "access": "no-charge"
   },
   {
     "row": 65,
@@ -733,7 +766,8 @@
     "link": "https://github.com/domlysz/BlenderGIS",
     "evidence": "Overpass -> .osm -> importgis.osm_file {'FINISHED'}: 1 mesh objects, 586 verts",
     "recorded_status": "PASS",
-    "module": "BlenderGIS"
+    "module": "BlenderGIS",
+    "access": "no-charge"
   },
   {
     "row": 66,
@@ -756,7 +790,8 @@
     "link": "https://extensions.blender.org/add-ons/bonsai/",
     "evidence": "ifcopenshell 0.9.0.post1: IFC with wall written -> bim.load_project {'FINISHED'} -> 5 objects, walls=1",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.bonsai"
+    "module": "bl_ext.blender_org.bonsai",
+    "access": "no-charge"
   },
   {
     "row": 11,
@@ -775,7 +810,8 @@
     "link": "https://docs.blender.org/manual/en/latest/",
     "evidence": "noise->ramp->BSDF + bump material, Cycles render -> shader_test.png (5453 B)",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 35,
@@ -796,7 +832,8 @@
     "link": "https://pypi.org/project/pillow/",
     "evidence": "PIL stripes texture -> bpy image (256, 256)",
     "recorded_status": "PASS",
-    "module": "PIL"
+    "module": "PIL",
+    "access": "no-charge"
   },
   {
     "row": 36,
@@ -817,7 +854,8 @@
     "link": "https://pypi.org/project/opencv-python-headless/",
     "evidence": "cv2 5.1.0: edge pixels=664, 2 contours -> curve object",
     "recorded_status": "PASS",
-    "module": "cv2"
+    "module": "cv2",
+    "access": "no-charge"
   },
   {
     "row": 73,
@@ -840,7 +878,8 @@
     "link": "https://github.com/ucupumar/ucupaint",
     "evidence": "ypaint node {'FINISHED'}, layers {'FINISHED'}{'FINISHED'}: ['Paint', 'Rust'] in material Layered",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.ucupaint"
+    "module": "bl_ext.blender_org.ucupaint",
+    "access": "no-charge"
   },
   {
     "row": 74,
@@ -863,7 +902,8 @@
     "link": "https://extensions.blender.org/add-ons/mio3-uv/",
     "evidence": "checker_map {'FINISHED'}, mio3_unwrap(MINIMUM_STRETCH) {'FINISHED'}: UV bounds [-0.  0.]..[1. 1.]",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.mio3_uv"
+    "module": "bl_ext.blender_org.mio3_uv",
+    "access": "no-charge"
   },
   {
     "row": 75,
@@ -886,7 +926,8 @@
     "link": "https://extensions.blender.org/add-ons/uvgami/",
     "evidence": "uvgami.start {'FINISHED'}: Torus_unwrapped got UV layer UVMap, 3456 loops, bounds [0. 0.]..[1.   0.96]",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.uvgami"
+    "module": "bl_ext.blender_org.uvgami",
+    "access": "no-charge"
   },
   {
     "row": 76,
@@ -907,7 +948,8 @@
     "link": "https://github.com/SavMartin/TexTools-Blender",
     "evidence": "textools_unwrap_faces_iron {'FINISHED'}, island_align_world {'FINISHED'}",
     "recorded_status": "PASS",
-    "module": "textools"
+    "module": "textools",
+    "access": "no-charge"
   },
   {
     "row": 77,
@@ -930,7 +972,8 @@
     "link": "https://extensions.blender.org/add-ons/texture-pipeline-studio/",
     "evidence": "tps.run {'FINISHED'}: material 'Brick' got 4 texture nodes ['Brick_BaseColor', 'Brick_Metallic', 'Brick_Roughness', 'Brick_Normal']",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.texture_pipeline_studio"
+    "module": "bl_ext.blender_org.texture_pipeline_studio",
+    "access": "no-charge"
   },
   {
     "row": 78,
@@ -953,7 +996,8 @@
     "link": "https://extensions.blender.org/add-ons/mat-baker/",
     "evidence": "export_pack {'RUNNING_MODAL'}: 7 PBR maps written (Rock_AO.png, Rock_BaseColor.png, Rock_Height.png, Rock_Metallic.png, Rock_Normal.png, Rock_Roughness.png)",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.mat_baker"
+    "module": "bl_ext.blender_org.mat_baker",
+    "access": "no-charge"
   },
   {
     "row": 152,
@@ -974,6 +1018,7 @@
     "link": "https://pypi.org/project/scikit-image/",
     "evidence": "marching cubes iso-surface: 3816 verts, 7628 tris; otsu=0.938",
     "recorded_status": "PASS",
-    "module": "skimage"
+    "module": "skimage",
+    "access": "no-charge"
   }
 ]

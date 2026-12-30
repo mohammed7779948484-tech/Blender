@@ -26,7 +26,8 @@
     "level": "functional",
     "guidance": "Read skills/nodebpy/SKILL.md for typed sockets and rebuild semantics. Inspect the evaluated mesh after linking. Use lookup for ambiguous node classes.",
     "runtime": "blender",
-    "probe": "probes/nodebpy.py"
+    "probe": "probes/nodebpy.py",
+    "access": "no-charge"
   },
   {
     "repo": "BradyAJohnston/databpy",
@@ -54,7 +55,8 @@
     "license": "GPL-3.0",
     "level": "functional",
     "runtime": "blender",
-    "probe": "probes/databpy.py"
+    "probe": "probes/databpy.py",
+    "access": "no-charge"
   },
   {
     "repo": "carson-katri/geometry-script",
@@ -83,7 +85,8 @@
     "level": "functional",
     "guidance": "The geometry-script skill explains annotations for exposed sockets. Rebuilding by name can replace a live graph. Use a unique test name.",
     "runtime": "blender",
-    "probe": "probes/geometry_script.py"
+    "probe": "probes/geometry_script.py",
+    "access": "no-charge"
   },
   {
     "repo": "al1brn/geonodes",
@@ -113,7 +116,8 @@
     "guidance": "Separate builder declaration from construction. Check dependencies before a full rebuild and verify the active Blender core.",
     "runtime": "blender",
     "probe": "probes/geonodes.py",
-    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material."
+    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material.",
+    "access": "no-charge"
   },
   {
     "repo": "iplai/pynodes",
@@ -141,7 +145,8 @@
     "license": "Apache-2.0",
     "level": "failed",
     "runtime": "blender",
-    "probe": "probes/pynodes.py"
+    "probe": "probes/pynodes.py",
+    "access": "no-charge"
   },
   {
     "repo": "denikryt/NodeForge",
@@ -181,7 +186,8 @@
     "license": "GPL-3.0-or-later",
     "level": "functional",
     "runtime": "blender",
-    "probe": "probes/nodeforge.py"
+    "probe": "probes/nodeforge.py",
+    "access": "no-charge"
   },
   {
     "repo": "BrendanParmer/NodeToPython",
@@ -222,7 +228,8 @@
     "license": "GPL-3.0-or-later",
     "level": "functional",
     "runtime": "blender",
-    "probe": "probes/nodetopython.py"
+    "probe": "probes/nodetopython.py",
+    "access": "no-charge"
   },
   {
     "repo": "oobma/GNToolkit",
@@ -262,7 +269,9 @@
     "license": "GPL-3.0-or-later",
     "level": "functional",
     "runtime": "blender",
-    "probe": "probes/gntoolkit.py"
+    "probe": "probes/gntoolkit.py",
+    "local_scope": "Use local graph import and export with synchronization disabled.",
+    "access": "no-charge"
   },
   {
     "repo": "tonis2/blender-node-runner",
@@ -302,7 +311,8 @@
     "license": "GPL-3.0-or-later",
     "level": "functional",
     "runtime": "blender",
-    "probe": "probes/blender_node_runner.py"
+    "probe": "probes/blender_node_runner.py",
+    "access": "no-charge"
   },
   {
     "repo": "gokayfem/video-to-blender",
@@ -318,7 +328,7 @@
     "export_omissions": 0,
     "python_parsed": 85,
     "syntax_exceptions": 0,
-    "guide_count": 3,
+    "guide_count": 2,
     "tags": "geometry nodes graph inspection skills",
     "use": "Build named-socket Geometry Nodes graphs with consistent layout and group documentation.",
     "entry": "skills/procedural-blender-nodes/nodekit/graph.py, Graph.node, output and finish.",
@@ -331,7 +341,9 @@
     "level": "functional",
     "guidance": "Read the nodekit guide for named sockets, frames and parameter ranges. Inspect the finished graph and sweep the parameters before accepting a reusable group.",
     "runtime": "blender",
-    "probe": "probes/video_to_blender.py"
+    "probe": "probes/video_to_blender.py",
+    "local_scope": "Use the procedural node library locally. Skip remote evaluation.",
+    "access": "no-charge"
   },
   {
     "repo": "nortikin/sverchok",
@@ -360,7 +372,8 @@
     "license": "GPL-3.0",
     "level": "functional",
     "runtime": "blender",
-    "probe": "probes/sverchok.py"
+    "probe": "probes/sverchok.py",
+    "access": "no-charge"
   },
   {
     "repo": "MartinPuli/geoblender",
@@ -376,11 +389,11 @@
     "export_omissions": 0,
     "python_parsed": 33,
     "syntax_exceptions": 0,
-    "guide_count": 11,
+    "guide_count": 8,
     "tags": "city map osm building roads camera geography architecture",
     "use": "Build editable building massing and roads from local map geometry and recover a blocked camera position.",
     "entry": "scripts/blocks_build.py, build_from_scene(scene_path, outdir, slug), and scripts/citycamera.py, safe_street_point.",
-    "setup": "Add scripts to the Blender module search path. Pass normalized scene JSON with metric coordinates. Review requirements.txt and map attribution separately for online ingestion.",
+    "setup": "Add scripts to the Blender module search path. Pass normalized scene JSON with metric coordinates. Preserve map attribution for local inputs.",
     "check": "Validate the candidate against the footprints and road elevation. Check held-out camera views after building the meshes.",
     "result": "The builder saved a .blend file with one road. Reopening it confirmed nine objects in the building collection. The camera helper moved from inside the building to (0, 2), then kept that safe location.",
     "limits": "The builder clears the scene by default. Use a disposable file and a new output directory. With no valid road sample the helper can return the original blocked point. No online map data was requested.",
@@ -389,7 +402,9 @@
     "level": "functional",
     "guidance": "Keep normalized geometry separate from style. Preserve source identifiers and compare facade structure from a camera excluded from tuning.",
     "runtime": "blender",
-    "probe": "probes/geoblender.py"
+    "probe": "probes/geoblender.py",
+    "local_scope": "Supply a local scene description. Keep external mapping and imagery services disabled.",
+    "access": "no-charge"
   },
   {
     "repo": "curtisjamesholt/EasyBPY",
@@ -417,36 +432,8 @@
     "license": "GPL-3.0-or-later",
     "level": "functional",
     "runtime": "blender",
-    "probe": "probes/easybpy.py"
-  },
-  {
-    "repo": "scenario-labs/skills",
-    "rev": "97d5988ceb54d6d29fce919bb1e3b199cd93c7f8",
-    "archived": false,
-    "id": "P014",
-    "sha256": "5bbb5badeb3924f35c821fa5f36161a29a390a4819180c376bca367df76778db",
-    "size": 97655601,
-    "files": 2880,
-    "links": 8,
-    "submodules": 0,
-    "lfs": 0,
-    "export_omissions": 0,
-    "python_parsed": 547,
-    "syntax_exceptions": 0,
-    "guide_count": 271,
-    "tags": "skills lighting camera product frame contact sheet",
-    "use": "Build a subject-relative key, fill and rim rig for a repeatable lighting study.",
-    "entry": "skills/dcc/blender/scenario-blender-lighting-rendering/scripts/bx_light.py, three_point and light_report.",
-    "setup": "Add only the lighting script folder to a private Blender 5.2 module path. The local rig uses no Scenario account.",
-    "check": "Confirm that all three lights have positive power and inspect the report and matched camera previews for clipping, shadow separation and unwanted spill.",
-    "result": "Built BX_Key, BX_Fill and BX_Rim around the factory cube and camera. Each had positive energy and light_report returned data.",
-    "limits": "This check covers the local lighting helper. Other skills may require remote services.",
-    "fallback": "Use studio lighting skills with native area lights and a locked camera.",
-    "license": "MIT",
-    "level": "functional",
-    "guidance": "Select a single Blender specialist. For lighting, preserve the subject and camera transforms while changing one light parameter between reviews.",
-    "runtime": "blender",
-    "probe": "probes/skills.py"
+    "probe": "probes/easybpy.py",
+    "access": "no-charge"
   },
   {
     "repo": "proyecto26/blender-ai-plugin",
@@ -462,7 +449,7 @@
     "export_omissions": 0,
     "python_parsed": 96,
     "syntax_exceptions": 0,
-    "guide_count": 324,
+    "guide_count": 322,
     "tags": "skills asset qa lighting camera audit",
     "use": "Enforce a triangle budget on an asset using evaluated geometry.",
     "entry": "skills/blender-mcp-workflow/scripts/validate_asset.py with ARGS containing objects and tri_budget.",
@@ -475,7 +462,9 @@
     "level": "functional",
     "guidance": "Use the script entry in the workflow skill. Keep its orchestration and connector configuration separate from Studio routing.",
     "runtime": "blender",
-    "probe": "probes/blender_ai_plugin.py"
+    "probe": "probes/blender_ai_plugin.py",
+    "local_scope": "Run geometry checks and local Blender scripts only. Exclude external video generation.",
+    "access": "no-charge"
   },
   {
     "repo": "renezander030/blender-cli",
@@ -503,7 +492,9 @@
     "license": "MIT",
     "level": "functional",
     "runtime": "blender",
-    "probe": "probes/blender_cli.py"
+    "probe": "probes/blender_cli.py",
+    "local_scope": "Use only the local doctor command. Do not run generation or provider commands.",
+    "access": "no-charge"
   },
   {
     "repo": "TMHSDigital/Blender-Developer-Tools",
@@ -532,7 +523,9 @@
     "level": "functional",
     "guidance": "Separate code examples from the documentation license. Test the chosen snippet against the exact Blender version and check the result after evaluation.",
     "runtime": "blender",
-    "probe": "probes/blender_developer_tools.py"
+    "probe": "probes/blender_developer_tools.py",
+    "local_scope": "Use the licensed local collider snippet. Skip assistant and credential setup.",
+    "access": "no-charge"
   },
   {
     "repo": "ifBars/blender-agent-studio",
@@ -548,7 +541,7 @@
     "export_omissions": 0,
     "python_parsed": 43,
     "syntax_exceptions": 0,
-    "guide_count": 15,
+    "guide_count": 13,
     "tags": "skills asset qa topology mcp",
     "use": "Localize collapsed edges in the evaluated mesh before close-up rendering or export.",
     "entry": "plugins/blender-agent-studio/skills/blender-asset-validation/scripts/diagnose_topology.py, inspect_mesh.",
@@ -561,7 +554,9 @@
     "level": "functional",
     "guidance": "Read the asset-validation specialist for defect localization. Preserve reference camera alignment and compare the same crop before and after repair.",
     "runtime": "blender",
-    "probe": "probes/blender_agent_studio.py"
+    "probe": "probes/blender_agent_studio.py",
+    "local_scope": "Run local validation scripts only. Keep other connectors disabled.",
+    "access": "no-charge"
   },
   {
     "repo": "tristanmuzzu/blender-tools",
@@ -593,7 +588,7 @@
     },
     "use": "Estimate the actual triangle cost of arrayed or procedurally modified geometry.",
     "entry": "addons/bt_mesh_stats.py, _stats(obj, evaluated=True).",
-    "setup": "Add the addons folder to the Blender module path. The statistics helper works without registering the entire toolkit.",
+    "setup": "Expose addons/bt_mesh_stats.py on a private Blender module path. Call the statistics helper without registering the bundle.",
     "check": "Compare base and evaluated triangle counts before applying modifiers. Confirm the export matches the evaluated count.",
     "result": "A three-copy Array changed the measured triangle count from 12 to 36 while preserving the original mesh.",
     "limits": "_stats is an internal helper. Inspect its signature after each upstream revision.",
@@ -601,7 +596,9 @@
     "license": "MIT OR GPL-3.0-or-later",
     "level": "functional",
     "runtime": "blender",
-    "probe": "probes/blender_tools.py"
+    "probe": "probes/blender_tools.py",
+    "local_scope": "Use the free mesh statistics helper from the source export only.",
+    "access": "no-charge"
   },
   {
     "repo": "majidmanzarpour/blender-game-skills",
@@ -630,7 +627,8 @@
     "level": "functional",
     "guidance": "Read the image-to-3D skill for the silhouette and clean reimport checks. Verify proportions at the intended screen size before authoring detail.",
     "runtime": "blender",
-    "probe": "probes/blender_game_skills.py"
+    "probe": "probes/blender_game_skills.py",
+    "access": "no-charge"
   },
   {
     "repo": "framevoid1312/motion-shelf",
@@ -646,21 +644,22 @@
     "export_omissions": 0,
     "python_parsed": 67,
     "syntax_exceptions": 0,
-    "guide_count": 1,
+    "guide_count": 0,
     "tags": "skills motion animation reference gallery",
-    "use": "Find candidate Blender motion references in an offline catalogue.",
-    "entry": "Read skills.json and filter kind for Blender.",
+    "use": "Cross-check local Blender references against the approved Studio sources.",
+    "entry": "Read skills.json and match exact GitHub URLs for the three references listed in the probe.",
     "setup": "Use Python and the local JSON file. No web server or linked plugin installation is needed.",
-    "check": "Verify each candidate name, link target, current project status and usage rights independently.",
-    "result": "Parsed 328 records and found 32 Blender-labelled entries with names and links.",
+    "check": "Require all three approved URLs and nonempty names. Reject unrelated links even if a title matches.",
+    "result": "Matched three reviewed repository links in the local index without visiting external sites.",
     "limits": "A directory entry does not grant rights to the linked material. External links were not followed.",
     "fallback": "Search the Studio catalogue by production need.",
     "license": "No license identified",
     "level": "partial",
     "runtime": "python",
     "probe": "probes/motion_shelf.py",
-    "guidance": "The motion-clone guide separates cut detection, per-shot layer timing and comparison sheets. Use timings and shot structure only for material the user is authorized to adapt.",
-    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material."
+    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material.",
+    "local_scope": "Check local metadata against the exact repository list in the probe. Do not install linked tools.",
+    "access": "no-charge"
   },
   {
     "repo": "grapeot/gpt_3d_skill",
@@ -676,10 +675,10 @@
     "export_omissions": 0,
     "python_parsed": 6,
     "syntax_exceptions": 0,
-    "guide_count": 1,
+    "guide_count": 0,
     "tags": "skills architecture animation lookdev design",
     "use": "Review architectural disassembly, compositing plate or offline walkthrough guidance.",
-    "entry": "skills/skill_gpt_3d.md and tests/test_skills.py.",
+    "entry": "Read skills/blender_animation.md, skills/blender_compositing_plate.md or skills/web_walkthrough.md. Use tests/test_skills.py for document integrity only.",
     "setup": "Read the relevant Markdown file locally. Run the document checks with Python unittest. No global installation is needed.",
     "check": "Validate document links and parser tests separately from a real camera, timing, compositing or viewer test.",
     "result": "All 12 upstream offline document tests passed, including example syntax and local links.",
@@ -687,10 +686,11 @@
     "fallback": "Use the Production Director and the installed camera, animation and compositing specialists.",
     "license": "No license identified",
     "level": "partial",
-    "guidance": "Use a focused reference for the current decision. A walkthrough needs baked assets and a viewer check. A plate needs a locked camera and exact frame range.",
     "runtime": "python",
     "probe": "probes/gpt_3d_skill.py",
-    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material."
+    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material.",
+    "local_scope": "Read local modeling, animation, plate and walkthrough references only. Skip hybrid video generation.",
+    "access": "no-charge"
   },
   {
     "repo": "BradyAJohnston/MolecularNodes",
@@ -747,7 +747,8 @@
       "scipy==1.18.1"
     ],
     "probe": "probes/molecularnodes.py",
-    "wheel_python": "3.13"
+    "wheel_python": "3.13",
+    "access": "no-charge"
   },
   {
     "repo": "soswow/blender-perspective-match",
@@ -793,7 +794,8 @@
     "level": "functional",
     "guidance": "Keep the core numerical test separate from overlay and synchronization tests. Record line groups, image dimensions and held-out projection residuals.",
     "runtime": "blender",
-    "probe": "probes/blender_perspective_match.py"
+    "probe": "probes/blender_perspective_match.py",
+    "access": "no-charge"
   },
   {
     "repo": "ptrvilya/blendify",
@@ -826,7 +828,8 @@
       "scipy==1.18.1"
     ],
     "probe": "probes/blendify.py",
-    "wheel_python": "3.13"
+    "wheel_python": "3.13",
+    "access": "no-charge"
   },
   {
     "repo": "HTDerekLiu/BlenderToolbox",
@@ -854,7 +857,8 @@
     "license": "Apache-2.0",
     "level": "partial",
     "runtime": "blender",
-    "probe": "probes/blendertoolbox.py"
+    "probe": "probes/blendertoolbox.py",
+    "access": "no-charge"
   },
   {
     "repo": "DLR-RM/BlenderProc",
@@ -883,7 +887,8 @@
     "license": "GPL-3.0",
     "level": "partial",
     "runtime": "blender",
-    "probe": "probes/blenderproc.py"
+    "probe": "probes/blenderproc.py",
+    "access": "no-charge"
   },
   {
     "repo": "OllieBoyne/BlenderSynth",
@@ -911,7 +916,8 @@
     "license": "MIT",
     "level": "partial",
     "runtime": "blender",
-    "probe": "probes/blendersynth.py"
+    "probe": "probes/blendersynth.py",
+    "access": "no-charge"
   },
   {
     "repo": "huanngzh/bpy-renderer",
@@ -940,7 +946,8 @@
     "level": "partial",
     "runtime": "blender",
     "probe": "probes/bpy_renderer.py",
-    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material."
+    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material.",
+    "access": "no-charge"
   },
   {
     "repo": "caspianmoon/open_painter",
@@ -978,13 +985,15 @@
     "setup": "Use Blender 5.2+ and expose src to an isolated Blender process. Register open_painter and select CPU preview. Leave pairing and optional AI connections disabled.",
     "check": "Check that the requested layer exists and evaluates. Reject an unknown recipe field without changing the layer count. Verify exported channels separately.",
     "result": "Applied a pigment recipe to a 512-pixel texture set on a cube. CPU evaluation completed and invalid input left the two stack entries intact.",
-    "limits": "This check covers local material authoring only. GPU preview, native acceleration, baking, export and external integrations require separate validation.",
+    "limits": "This check covers local material authoring only. GPU preview, native acceleration, baking and export require separate validation.",
     "fallback": "Build a layered Principled BSDF material with masks in native Shader Nodes.",
     "license": "GPL-3.0-or-later",
     "level": "functional",
     "guidance": "Use small CPU fixtures before large stacks. Compare native and Python outputs on the same recipe before changing execution backends.",
     "runtime": "blender",
-    "probe": "probes/open_painter.py"
+    "probe": "probes/open_painter.py",
+    "local_scope": "Use offline painting and local texture evaluation only. Keep pairing and online assistants disabled.",
+    "access": "no-charge"
   },
   {
     "repo": "purzbeats/fieldwork",
@@ -1024,41 +1033,8 @@
     "fallback": "Use a native Noise Texture, Color Ramp and Mapping node.",
     "license": "GPL-3.0 code, CC0-1.0 assets",
     "runtime": "blender",
-    "probe": "probes/fieldwork.py"
-  },
-  {
-    "repo": "VAST-AI-Research/ShaderAgent",
-    "rev": "ee84ce7b0304873024e2178a78704884e0861659",
-    "archived": false,
-    "id": "P032",
-    "sha256": "f4cc12154d80f53d2d5cc568f40fc49d3a40c80ea674f9d34abf1d6f76779ed4",
-    "size": 13083142,
-    "files": 42,
-    "links": 0,
-    "submodules": 0,
-    "lfs": 0,
-    "export_omissions": 0,
-    "python_parsed": 27,
-    "syntax_exceptions": 0,
-    "guide_count": 1,
-    "tags": "ai shader material graph dsl",
-    "gpu": "Separate provider and render budgets. Validate the DSL offline before requesting any model or GPU task.",
-    "use": "Check generated material descriptions locally before considering a GPU-assisted search.",
-    "entry": "src/shader_agent/dsl/graph.py → ShaderGraph.from_dsl(), graph.errors and graph.to_dsl()",
-    "setup": "Use isolated Python 3.13 with Pillow for parsing. For full search use a separate environment, reviewed requirements, compatible Blender and NVIDIA CUDA or OptiX.",
-    "check": "Round-trip the description and reject unknown node links. Before production verify actual socket types and inspect the same material under two light rigs.",
-    "result": "Parsed two shader nodes and one link, round-tripped the graph and detected an invalid link. No model, payment, remote endpoint or render was used.",
-    "level": "partial",
-    "limits": "Syntax checks cannot validate Blender sockets. Full generation can incur API fees and send inputs off device. Check NOTICE, including MatScorer and scene restrictions, before using weights or assets. For commercial work use an authorized preview scene of your own.",
-    "fallback": "Use Fieldwork or nodebpy and local material tests.",
-    "license": "MIT code, CC BY-NC-SA 3.0 preview scenes, separate model terms",
-    "runtime": "python",
-    "guidance": "AGENTS.md separates DSL validation, Cycles rendering and model tuning. Keep provider keys external and inspect VRAM before concurrent searches.",
-    "wheels": [
-      "pillow==13.0.0"
-    ],
-    "probe": "probes/shaderagent.py",
-    "wheel_python": "3.13"
+    "probe": "probes/fieldwork.py",
+    "access": "no-charge"
   },
   {
     "repo": "InkDemon911/blender-addon-npr-shader",
@@ -1087,7 +1063,8 @@
     "license": "GPL-3.0-or-later",
     "runtime": "blender",
     "probe": "probes/blender_addon_npr_shader.py",
-    "gpu": "Preview on the target graphics device. A headless data check does not validate viewport appearance or delivery speed."
+    "gpu": "Preview on the target graphics device. A headless data check does not validate viewport appearance or delivery speed.",
+    "access": "no-charge"
   },
   {
     "repo": "SpectralVectors/GhibliGenerator",
@@ -1115,7 +1092,8 @@
     "fallback": "Use native Geometry Nodes for scattering and an EEVEE color ramp for stylized shading.",
     "license": "GPL-3.0",
     "runtime": "blender",
-    "probe": "probes/ghibligenerator.py"
+    "probe": "probes/ghibligenerator.py",
+    "access": "no-charge"
   },
   {
     "repo": "noisefactorllc/noisemaker-for-blender",
@@ -1144,7 +1122,8 @@
     "fallback": "Build native procedural textures or consume a verified baked image sequence.",
     "license": "MIT",
     "runtime": "blender",
-    "probe": "probes/noisemaker_for_blender.py"
+    "probe": "probes/noisemaker_for_blender.py",
+    "access": "no-charge"
   },
   {
     "repo": "dotm5/UModel_Tools_Next",
@@ -1185,7 +1164,8 @@
     "license": "GPL-3.0 in root LICENSE, GPL-2.0-or-later in add-on header, third-party notices apply",
     "runtime": "blender",
     "probe": "probes/umodel_tools_next.py",
-    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material."
+    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material.",
+    "access": "no-charge"
   },
   {
     "repo": "castacks/anyanything_envs",
@@ -1219,7 +1199,8 @@
     ],
     "probe": "probes/anyanything_envs.py",
     "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material.",
-    "wheel_python": "3.13"
+    "wheel_python": "3.13",
+    "access": "no-charge"
   },
   {
     "repo": "princeton-vl/infinigen",
@@ -1255,7 +1236,8 @@
       "scipy==1.18.1"
     ],
     "probe": "probes/infinigen.py",
-    "wheel_python": "3.13"
+    "wheel_python": "3.13",
+    "access": "no-charge"
   },
   {
     "repo": "savannah-i-g/fi-shipkit",
@@ -1283,7 +1265,8 @@
     "fallback": "Create a custom modular hull with native Geometry Nodes and linked details.",
     "license": "GPL-3.0-or-later code, CC BY 4.0 kit assets, CC0 textures as credited",
     "runtime": "blender",
-    "probe": "probes/fi_shipkit.py"
+    "probe": "probes/fi_shipkit.py",
+    "access": "no-charge"
   },
   {
     "repo": "a1studmuffin/SpaceshipGenerator",
@@ -1311,7 +1294,8 @@
     "fallback": "Use FI_FrameShip for a working complete hull, or direct bmesh extrusions for a custom part.",
     "license": "MIT code, CC BY 3.0 generated content",
     "runtime": "blender",
-    "probe": "probes/spaceshipgenerator.py"
+    "probe": "probes/spaceshipgenerator.py",
+    "access": "no-charge"
   },
   {
     "repo": "yunfanye/openhouse-3d",
@@ -1340,7 +1324,8 @@
     "license": "MIT code, check ASSET_LICENSES.md for media",
     "runtime": "blender",
     "guidance": "AGENTS.md keeps shared helpers independent of individual houses. Preserve accepted outputs, mark inferred geometry and review every reference before regenerating frames.",
-    "probe": "probes/openhouse_3d.py"
+    "probe": "probes/openhouse_3d.py",
+    "access": "no-charge"
   },
   {
     "repo": "ranjian0/building_tools",
@@ -1369,7 +1354,8 @@
     "fallback": "Use openhouse-3d for walls with measured openings or instance an explicit floor module.",
     "license": "MIT",
     "runtime": "blender",
-    "probe": "probes/building_tools.py"
+    "probe": "probes/building_tools.py",
+    "access": "no-charge"
   },
   {
     "repo": "GoodPie/modular_tree",
@@ -1415,7 +1401,8 @@
     "fallback": "Scatter a locally licensed low-poly tree or generate a curve-based trunk with instanced leaf cards.",
     "license": "GPL-3.0-or-later extension, MIT native library",
     "runtime": "blender",
-    "probe": "probes/modular_tree.py"
+    "probe": "probes/modular_tree.py",
+    "access": "no-charge"
   },
   {
     "repo": "ameliesgit/TerraForge---Procedural-Terrain-Generation",
@@ -1443,7 +1430,8 @@
     "fallback": "Use a subdivided grid with Noise Texture displacement and masks. Try Infinigen terrain only on a compatible system.",
     "license": "GPL-3.0",
     "runtime": "blender",
-    "probe": "probes/terraforge_procedural_terrain_generation.py"
+    "probe": "probes/terraforge_procedural_terrain_generation.py",
+    "access": "no-charge"
   },
   {
     "repo": "ugulay/hardflow",
@@ -1486,7 +1474,8 @@
     "license": "GPL-3.0-or-later",
     "runtime": "blender",
     "guidance": "CLAUDE.md separates core geometry from UI operators. Keep changes in the corresponding modules and test headless geometry independently from viewport interactions.",
-    "probe": "probes/hardflow.py"
+    "probe": "probes/hardflow.py",
+    "access": "no-charge"
   },
   {
     "repo": "vvoovv/blosm",
@@ -1510,11 +1499,13 @@
     "check": "Check origin, projected footprint, layer filters and at least one known height. Preserve geodata attribution and confirm the source permits the intended use.",
     "result": "The release branch imported a synthetic offline OSM rectangle into a single building measuring 14.31 × 11.13 × 12.00 m. No account or network request was needed.",
     "level": "functional",
-    "limits": "The probe covers local building geometry only. Remote imagery, tiles, premium assets and third-party keys are separate decisions. Respect ODbL attribution for real OpenStreetMap data.",
+    "limits": "The probe covers local building geometry only. Respect ODbL attribution for real OpenStreetMap data.",
     "fallback": "Use approved local footprints, extrude known heights and record the geographic origin.",
     "license": "GPL-3.0-or-later code, separate geodata and imagery terms",
     "runtime": "blender",
-    "probe": "probes/blosm.py"
+    "probe": "probes/blosm.py",
+    "local_scope": "Use file-based OSM import only. Disable missing-member downloads, imagery and tile providers.",
+    "access": "no-charge"
   },
   {
     "repo": "noahsabaj/falcon9-blender",
@@ -1542,7 +1533,8 @@
     "fallback": "Model an original mechanism with custom properties and constrained joints.",
     "license": "MIT scripts, model and media CC BY-NC 4.0",
     "runtime": "blender",
-    "probe": "probes/falcon9_blender.py"
+    "probe": "probes/falcon9_blender.py",
+    "access": "no-charge"
   },
   {
     "repo": "cyberchitta/cad-khana",
@@ -1584,7 +1576,8 @@
       "typer==0.25.1"
     ],
     "probe": "probes/cad_khana.py",
-    "wheel_python": "3.13"
+    "wheel_python": "3.13",
+    "access": "no-charge"
   },
   {
     "repo": "realcodebear/blender-fable-5.2",
@@ -1612,7 +1605,8 @@
     "fallback": "Use native glTF export with manually baked materials and preserve an editable source file.",
     "license": "MIT tools, CC BY 4.0 scenes, separate vendor terms",
     "runtime": "blender",
-    "probe": "probes/blender_fable_5_2.py"
+    "probe": "probes/blender_fable_5_2.py",
+    "access": "no-charge"
   },
   {
     "repo": "Neoneue/Data-orbs",
@@ -1641,7 +1635,8 @@
     "fallback": "Use native Geometry Nodes to distribute emissive points along sphere curves.",
     "license": "CC0-1.0",
     "runtime": "blender",
-    "probe": "probes/data_orbs.py"
+    "probe": "probes/data_orbs.py",
+    "access": "no-charge"
   },
   {
     "repo": "Naxela/Meridian",
@@ -1669,7 +1664,8 @@
     "fallback": "Export a GLB and configure lights manually in a duplicate Godot project.",
     "license": "GPL-3.0-or-later per add-on header",
     "runtime": "blender",
-    "probe": "probes/meridian.py"
+    "probe": "probes/meridian.py",
+    "access": "no-charge"
   },
   {
     "repo": "riverfjs/stylized-tree",
@@ -1699,7 +1695,8 @@
     "runtime": "blender",
     "guidance": "AGENTS.md and SKILL.md define each species through brief.md, species.json and shape.py. Regenerate outputs and inspect the GPU comparison sheet before accepting the silhouette.",
     "probe": "probes/stylized_tree.py",
-    "gpu": "Preview on the target graphics device. A headless data check does not validate viewport appearance or delivery speed."
+    "gpu": "Preview on the target graphics device. A headless data check does not validate viewport appearance or delivery speed.",
+    "access": "no-charge"
   },
   {
     "repo": "apekshik/anymachine",
@@ -1723,12 +1720,14 @@
     "check": "Check triangle budget, seam attributes, sliver count and boolean volume. Repeat overlapping dents to catch accidental growth.",
     "result": "All eight functions in hardsurface/tests/test_hs_ops.py passed, including a collection difference measuring 7.7500 and pruning of a missed cutter.",
     "level": "functional",
-    "limits": "The tests cover geometry utilities. No complete machine, image service or remote baking was tested. Keep photo sources and rendering costs separate.",
+    "limits": "These checks establish geometry utilities only. Validate joints and proportions independently on the assembled local model.",
     "fallback": "Use native bmesh subdivision restricted to affected faces and weight-limited bevels.",
     "license": "MIT",
     "runtime": "blender",
     "guidance": "PIPELINE.md marks structural seams before local subdivision, caps triangle counts, bevels only tagged edges and checks mesh health before export.",
-    "probe": "probes/anymachine.py"
+    "probe": "probes/anymachine.py",
+    "local_scope": "Use only hardsurface geometry helpers on local meshes. Exclude generation, image processing services and remote baking.",
+    "access": "no-charge"
   },
   {
     "repo": "maikramer/AiGameKit",
@@ -1744,20 +1743,22 @@
     "export_omissions": 0,
     "python_parsed": 953,
     "syntax_exceptions": 0,
-    "guide_count": 24,
+    "guide_count": 1,
     "tags": "animation rig pose game",
     "use": "Generate a procedural idle clip on an existing armature and export it as a named glTF action.",
     "entry": "Animator3D/src/animator3d/bpy_ops.py → breathe_idle_keyframes(), export_glb()",
-    "setup": "Expose Animator3D/src inside Blender 5.2 with Python 3.13. Use a separate environment for the full CLI. The local motion test needs no model download.",
+    "setup": "Expose only Animator3D/src inside Blender 5.2 with Python 3.13. The local motion test needs no model download.",
     "check": "Check bone-chain classification, frame range, foot contact and loop closure. Reimport the GLB and verify the named action.",
     "result": "Generated 1,104 keys over frames 1–48 on a five-bone test rig. The 11,448-byte GLB restored the Breath action in a clean scene.",
     "level": "functional",
-    "limits": "The fixture is a simple unskinned rig. No walk cycle, retargeting or hosted generation was tested. Review separate licenses for third-party clip libraries.",
+    "limits": "The fixture is a simple unskinned rig. No walk cycle or retargeting was tested. Review separate licenses for third-party clip libraries.",
     "fallback": "Keyframe a native pose action, push it to the NLA and round-trip the exported clip.",
     "license": "MIT for Animator3D only, check other components individually",
     "runtime": "blender",
-    "guidance": "The repository AGENTS.md connects rigging, animation, validation and handoff. Keep the licensed Animator3D unit separate from unrelated generation pipelines and model installers.",
-    "probe": "probes/aigamekit.py"
+    "guidance": "Use the Animator3D guide to inspect clip names, rig compatibility and export options. Keep the procedural animation module separate from model installers.",
+    "probe": "probes/aigamekit.py",
+    "local_scope": "Use only the procedural Animator3D module on a local rig. Skip the full installer and model services.",
+    "access": "no-charge"
   },
   {
     "repo": "GRAMAPHENIA/gramanimaphenias",
@@ -1786,7 +1787,8 @@
     "license": "MIT scripts, CC BY 4.0 content",
     "runtime": "blender",
     "probe": "probes/gramanimaphenias.py",
-    "gpu": "Preview on the target graphics device. A headless data check does not validate viewport appearance or delivery speed."
+    "gpu": "Preview on the target graphics device. A headless data check does not validate viewport appearance or delivery speed.",
+    "access": "no-charge"
   },
   {
     "repo": "jasoncobra3/Glaze3D",
@@ -1815,7 +1817,8 @@
     "license": "No project code license identified",
     "runtime": "blender",
     "probe": "probes/glaze3d.py",
-    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material."
+    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material.",
+    "access": "no-charge"
   },
   {
     "repo": "sketchy-squirrel/smart-bones",
@@ -1843,7 +1846,8 @@
     "fallback": "Create native Action constraints on the intended pose bones and explicitly assign the matching action slots.",
     "license": "GPL-3.0, confirm sample asset terms separately",
     "runtime": "blender",
-    "probe": "probes/smart_bones.py"
+    "probe": "probes/smart_bones.py",
+    "access": "no-charge"
   },
   {
     "repo": "Leonxlnx/koi-pond-keycap",
@@ -1872,7 +1876,8 @@
     "license": "No project code license identified",
     "runtime": "blender",
     "probe": "probes/koi_pond_keycap.py",
-    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material."
+    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material.",
+    "access": "no-charge"
   },
   {
     "repo": "fokrulanthro16-eng/hyper-juice-mach10",
@@ -1900,7 +1905,8 @@
     "fallback": "Use a circular mesh profile and Bridge Edge Loops with a controlled twist.",
     "license": "MIT code, check bundled media separately",
     "runtime": "blender",
-    "probe": "probes/hyper_juice_mach10.py"
+    "probe": "probes/hyper_juice_mach10.py",
+    "access": "no-charge"
   },
   {
     "repo": "GonzFX/blender-audio-viz",
@@ -1940,82 +1946,8 @@
     "fallback": "Drive native transforms from a locally measured amplitude envelope and bake keyframes before handoff.",
     "license": "GPL-3.0-or-later",
     "runtime": "blender",
-    "probe": "probes/blender_audio_viz.py"
-  },
-  {
-    "repo": "nishit47/Blender-Pre-vis-Pipeline---Screenplay-to-Animatic",
-    "rev": "6d6de54a1d7143cf5487462d147bbef039de4837",
-    "archived": false,
-    "id": "P061",
-    "sha256": "d7b5945c6bb7368d79fd9768fdc98079e4e4233e66abf070de4df486d57edfd4",
-    "size": 215402788,
-    "files": 696,
-    "links": 0,
-    "submodules": 0,
-    "lfs": 0,
-    "export_omissions": 0,
-    "python_parsed": 12,
-    "syntax_exceptions": 0,
-    "guide_count": 0,
-    "tags": "screenplay previs camera animation",
-    "use": "Prototype shot sequencing from a reviewed local shot list before animating a full cast.",
-    "entry": "camera_setup.py → CameraSetup._generate_blender_camera_script() for a fixed fixture, or --cameras-json with reviewed inputs",
-    "setup": "Use an isolated Blender 5.2 scene and a hand-authored shot list. The probe exercises the camera generator only. Full screenplay interpretation uses a separate provider client.",
-    "check": "Verify marker frames, camera binding and framing at both sides of each cut. Preserve a new file because the generator clears old markers.",
-    "result": "Two fixed local shots created Wide and Detail cameras at frames 1 and 25 and saved a 48-frame scene. No API key, external screenplay or hosted model was used.",
-    "level": "partial",
-    "limits": "The generator interpolates values into executable Python. Never execute scripts derived from untrusted shot names or LLM output. Provider calls can send material off device and incur fees.",
-    "fallback": "Create cameras with bpy.data.cameras.new and bind reviewed markers directly through scene.timeline_markers.",
-    "license": "No project code license identified, check each bundled asset separately",
-    "runtime": "blender",
-    "probe": "probes/blender_pre_vis_pipeline_screenplay_to_animatic.py",
-    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material."
-  },
-  {
-    "repo": "rlguy/Blender-FLIP-Fluids",
-    "rev": "1f3a315b7bc883e189304105bf1bf85a2adc55e6",
-    "archived": false,
-    "id": "P062",
-    "sha256": "c1b35849a8bb0b7db6b2654c54f0d77772399d687010792c2ea120a23d67f8f0",
-    "size": 152657346,
-    "files": 703,
-    "links": 0,
-    "submodules": 0,
-    "lfs": 0,
-    "export_omissions": 0,
-    "python_parsed": 141,
-    "syntax_exceptions": 0,
-    "guide_count": 0,
-    "tags": "fluid water simulation flip splash",
-    "package": {
-      "tag": "v1.8.9",
-      "url": "https://github.com/rlguy/Blender-FLIP-Fluids/releases/download/v1.8.9/FLIP_Fluids_addon_1.8.9_demo_release_.2026-11-10.zip",
-      "sha256": "3dfa3020b098405d53cfa781e33ff217feb719b4cc9d595fb20648461ed6bfa4",
-      "size": 38237629,
-      "extension": "flip_fluids_addon",
-      "version": "1.8.9",
-      "minimum": "4.5.0",
-      "platforms": [
-        "windows-x64",
-        "macos-x64",
-        "macos-arm64",
-        "linux-x64"
-      ],
-      "installable": false,
-      "note": "Demo only. Review demo terms and functionality before use.",
-      "linux_install_test": "not tested"
-    },
-    "use": "Run a high-control liquid solve with the public FLIP Fluids CPU engine, or use a compatible installed Blender add-on for domain and cache management.",
-    "entry": "ffengine.fluidsimulation.FluidSimulation, load_marker_particle_data, initialize, update and get_marker_particle_positions.",
-    "setup": "Build a disposable source copy using x64 MinGW-w64 and CMake 3.x. Run cmake -S . -B build -G \"MinGW Makefiles\" -DWITH_ALEMBIC=OFF then cmake --build build. Copy only build/bl_flip_fluids/flip_fluids_addon/ffengine into an isolated library directory and pass its parent as --library. Keep compiler runtime DLLs discoverable.",
-    "check": "Verify marker count and vertical displacement under gravity. Before production, run a small domain with a fresh cache, inspect silhouettes, foam and obstacle penetration, then reopen the cache.",
-    "result": "Compiled libffengine.so from the pinned source with Alembic disabled. Loaded 64 markers into a 16³ grid, advanced three frames and measured mean z falling from 0.675 to 0.573.",
-    "level": "functional",
-    "limits": "The standalone engine was tested on Linux. Blender add-on UI, Windows binaries, Alembic and paid content were not exercised. Putting the entire add-on directory on PYTHONPATH shadows Python's types module.",
-    "fallback": "Use ST-FLIP for a Python solver or Mantaflow for a native bake.",
-    "license": "MIT engine, GPL-3.0 add-on. Paid content has separate terms",
-    "runtime": "python",
-    "probe": "probes/blender_flip_fluids.py"
+    "probe": "probes/blender_audio_viz.py",
+    "access": "no-charge"
   },
   {
     "repo": "eric-rolph/st-flip-blender",
@@ -2056,7 +1988,8 @@
     "fallback": "Use Mantaflow Liquid or pass a calibrated particle sample to pysplashsurf.",
     "license": "MIT",
     "runtime": "blender",
-    "probe": "probes/st_flip_blender.py"
+    "probe": "probes/st_flip_blender.py",
+    "access": "no-charge"
   },
   {
     "repo": "InteractiveComputerGraphics/splashsurf",
@@ -2089,7 +2022,8 @@
       "pysplashsurf==0.15.0.0"
     ],
     "probe": "probes/splashsurf.py",
-    "wheel_python": "3.12"
+    "wheel_python": "3.12",
+    "access": "no-charge"
   },
   {
     "repo": "InteractiveComputerGraphics/SPlisHSPlasH",
@@ -2118,7 +2052,8 @@
     "fallback": "Use ST-FLIP or Mantaflow and reconstruct exported points with pysplashsurf.",
     "license": "MIT",
     "runtime": "python",
-    "probe": "probes/splishsplash.py"
+    "probe": "probes/splishsplash.py",
+    "access": "no-charge"
   },
   {
     "repo": "u3dreal/molecular-plus",
@@ -2162,7 +2097,8 @@
     "fallback": "Use instanced rigid bodies for a small shot or Taichi MPM for dense grains.",
     "license": "GPL-3.0-or-later",
     "runtime": "blender",
-    "probe": "probes/molecular_plus.py"
+    "probe": "probes/molecular_plus.py",
+    "access": "no-charge"
   },
   {
     "repo": "EL4CTEO/blender-skills",
@@ -2191,7 +2127,8 @@
     "license": "MIT",
     "guidance": "After director routing, inspect Blender with blender-core, open the relevant specialist and verify geometry and exports independently. Keep the studio's existing runner until an update passes regression tests.",
     "runtime": "blender",
-    "probe": "probes/blender_skills.py"
+    "probe": "probes/blender_skills.py",
+    "access": "no-charge"
   },
   {
     "repo": "taichi-dev/taichi_elements",
@@ -2225,7 +2162,8 @@
       "taichi==1.7.4"
     ],
     "probe": "probes/taichi_elements.py",
-    "wheel_python": "3.12"
+    "wheel_python": "3.12",
+    "access": "no-charge"
   },
   {
     "repo": "taichi-dev/taichi_blend",
@@ -2255,7 +2193,8 @@
     "runtime": "blender",
     "diagnostic": "The bundled retest checks the failing prerequisite only. Repeat the full operator test separately after a fix.",
     "probe": "probes/taichi_blend.py",
-    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material."
+    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material.",
+    "access": "no-charge"
   },
   {
     "repo": "KaiKostack/bullet-constraints-builder",
@@ -2296,7 +2235,8 @@
     "license": "GPL-2.0-or-later",
     "runtime": "blender",
     "diagnostic": "The bundled retest checks the failing prerequisite only. Repeat the full operator test separately after a fix.",
-    "probe": "probes/bullet_constraints_builder.py"
+    "probe": "probes/bullet_constraints_builder.py",
+    "access": "no-charge"
   },
   {
     "repo": "scorpion81/blender-fracture",
@@ -2324,7 +2264,8 @@
     "fallback": "Use Cell Fracture where installed, then animate the shards as rigid bodies.",
     "license": "Blender GPL. Bundled Voro++ has separate UC/LBNL terms",
     "runtime": "python",
-    "probe": "probes/blender_fracture.py"
+    "probe": "probes/blender_fracture.py",
+    "access": "no-charge"
   },
   {
     "repo": "mertnizamoglu/Stylized-Rock-Blender",
@@ -2352,7 +2293,8 @@
     "fallback": "Use Subdivision Surface, Displace and Decimate on an editable copy.",
     "license": "GPL-3.0",
     "runtime": "blender",
-    "probe": "probes/stylized_rock_blender.py"
+    "probe": "probes/stylized_rock_blender.py",
+    "access": "no-charge"
   },
   {
     "repo": "james-gambino/snow-generator",
@@ -2382,7 +2324,8 @@
     "runtime": "blender",
     "diagnostic": "The bundled retest checks the failing prerequisite only. Repeat the full operator test separately after a fix.",
     "probe": "probes/snow_generator.py",
-    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material."
+    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material.",
+    "access": "no-charge"
   },
   {
     "repo": "ZycaR/blender_omi_physics",
@@ -2411,7 +2354,8 @@
     "license": "MIT in repository, GPL-3.0-or-later in extension manifest",
     "runtime": "blender",
     "probe": "probes/blender_omi_physics.py",
-    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material."
+    "rights_review": "Check the license or obtain permission for the intended use before incorporating or redistributing this material.",
+    "access": "no-charge"
   },
   {
     "repo": "theanine3D/source_engine_collision_tools",
@@ -2439,7 +2383,8 @@
     "fallback": "Build low-poly convex hulls in Blender and follow the target engine's naming convention.",
     "license": "GPL-3.0-or-later. Review bundled PyVMF terms separately",
     "runtime": "blender",
-    "probe": "probes/source_engine_collision_tools.py"
+    "probe": "probes/source_engine_collision_tools.py",
+    "access": "no-charge"
   },
   {
     "repo": "drscaon/quincaillerie",
@@ -2475,7 +2420,8 @@
       "primvaria-contract==0.7.0b1"
     ],
     "probe": "probes/quincaillerie.py",
-    "wheel_python": "3.12"
+    "wheel_python": "3.12",
+    "access": "no-charge"
   },
   {
     "repo": "shteeve3d/blender-wiggle-2",
@@ -2503,7 +2449,8 @@
     "fallback": "Use Jiggle Physics or author offset keyframes manually.",
     "license": "GPL-3.0",
     "runtime": "blender",
-    "probe": "probes/blender_wiggle_2.py"
+    "probe": "probes/blender_wiggle_2.py",
+    "access": "no-charge"
   },
   {
     "repo": "naelstrof/blender-jiggle-physics",
@@ -2543,7 +2490,8 @@
     "fallback": "Use Wiggle 2 for a legacy rig or animate the offset directly.",
     "license": "GPL-3.0-or-later",
     "runtime": "blender",
-    "probe": "probes/blender_jiggle_physics.py"
+    "probe": "probes/blender_jiggle_physics.py",
+    "access": "no-charge"
   },
   {
     "repo": "Genesis-Embodied-AI/genesis-world",
@@ -2578,7 +2526,9 @@
     ],
     "probe": "probes/genesis_world.py",
     "guidance": "Follow the failure-reproduction convention in the development guides. Retain the scene, checkpoint, seed, backend and frame interval so that a failing step can be replayed.",
-    "wheel_python": "3.12"
+    "wheel_python": "3.12",
+    "local_scope": "Use a local simulator and locally available assets. Disable cloud logging and provider integrations.",
+    "access": "no-charge"
   },
   {
     "repo": "devanshutak25/3d-resources",
@@ -2594,24 +2544,25 @@
     "export_omissions": 0,
     "python_parsed": 0,
     "syntax_exceptions": 0,
-    "guide_count": 2,
+    "guide_count": 0,
     "tags": "asset resource vdb catalog",
-    "use": "Find candidate volume caches or asset libraries for effects work when the studio has no matching resource.",
-    "entry": "Read data/01-assets/**/*.yml entries and filter name, description, license, URL and workflow tags. Check catalog/01-assets-libraries.md for context.",
+    "use": "Locate the OpenVDB sample collection for a local effects test.",
+    "entry": "Search data/01-assets/**/*.yml for the exact OpenVDB sample URL with explicit free pricing and license fields.",
     "setup": "Use a read-only checkout with PyYAML in a host environment. No website build or Blender add-on is needed.",
     "check": "Verify the publisher, file format, usage terms and access requirements for each selected asset. Import one authorized sample and check scale and density before committing.",
-    "result": "Parsed 398 asset catalogue records and found three VDB-related entries containing URLs. No third-party assets were downloaded.",
+    "result": "Matched one explicitly free OpenVDB sample collection in the local index. No third-party assets were downloaded.",
     "level": "functional",
-    "limits": "CC0 applies to the catalogue. Linked assets may require payment, registration or attribution, and availability can change.",
-    "fallback": "Search Awesome Blender or use a procedural volume.",
+    "limits": "CC0 covers the directory. Recheck the license and availability of each sample before use.",
+    "fallback": "Create a procedural test volume locally.",
     "license": "CC0-1.0",
-    "guidance": "Read structured data before browsing. Keep the resource URL, current license and retrieval date with each acquired asset.",
     "runtime": "python",
     "wheels": [
       "PyYAML==6.0.5"
     ],
     "probe": "probes/3d_resources.py",
-    "wheel_python": "3.12"
+    "wheel_python": "3.12",
+    "local_scope": "Look up only the OpenVDB sample collection in the local index. Recheck terms before fetching any file.",
+    "access": "no-charge"
   },
   {
     "repo": "dgreenheck/three-pinata",
@@ -2639,37 +2590,8 @@
     "fallback": "Use Cell Fracture and rigid bodies for a Blender-delivered shot.",
     "license": "MIT",
     "runtime": "python",
-    "probe": "probes/three_pinata.py"
-  },
-  {
-    "repo": "ahujasid/mcp-for-blender",
-    "rev": "b4b723bbe1f26c3c24ac14802c31eabddc50b0d9",
-    "archived": false,
-    "id": "P082",
-    "sha256": "b4daa13242967757174b6aff51a45109997e46621127b1c784ea92657e34ee8b",
-    "size": 3688918,
-    "files": 104,
-    "links": 0,
-    "submodules": 0,
-    "lfs": 0,
-    "export_omissions": 0,
-    "python_parsed": 65,
-    "syntax_exceptions": 0,
-    "guide_count": 0,
-    "tags": "mcp live connection tools",
-    "toolkit": 93,
-    "use": "Inspect an existing mcp-for-blender integration as a fallback when a required operation is unavailable in the configured studio bridge.",
-    "entry": "addon.py exposes BlenderMCPServer.get_scene_info and get_object_info. The local test calls them without starting a listener.",
-    "setup": "Use matching add-on and host package versions. The reviewed source declares mcp-for-blender 2.7.1 and add-on 2.12. Reserve a free loopback port and isolate host Python 3.10+.",
-    "check": "Verify the intended scene name and object count through the client. Before writing, confirm a single active bridge and save a separate snapshot.",
-    "result": "In-process Blender inspection detected a new Marker cube and an object count change from three to four.",
-    "level": "partial",
-    "limits": "Transport, updater, paid services and external providers were not exercised. Port 9876 is a common default. Raw execution can modify the entire scene.",
-    "fallback": "Use the configured studio-mcp session or blender-core on a saved copy.",
-    "license": "GPL-3.0-or-later",
-    "guidance": "The Codex and Claude integration directories describe client-specific setup. Use the studio's existing client configuration and compare settings before adding any alternate bridge.",
-    "runtime": "blender",
-    "probe": "probes/mcp_for_blender.py"
+    "probe": "probes/three_pinata.py",
+    "access": "no-charge"
   },
   {
     "repo": "HoldMyBeer-gg/blenderwright",
@@ -2711,36 +2633,9 @@
     "license": "MIT",
     "guidance": "Expose only the toolsets required for the assignment. Verify evaluated dimensions after creation and keep raw Python disabled unless explicitly needed.",
     "runtime": "blender",
-    "probe": "probes/blenderwright.py"
-  },
-  {
-    "repo": "sandraschi/blender-mcp",
-    "rev": "6ed0d508882bfc6458dfb8163ea4da7205dfd625",
-    "archived": false,
-    "id": "P084",
-    "sha256": "d9970cf2bbd4ff3681f24c124317199d3f01cdd1bf1f5d56e31e981d7501f420",
-    "size": 8159726,
-    "files": 624,
-    "links": 0,
-    "submodules": 0,
-    "lfs": 0,
-    "export_omissions": 0,
-    "python_parsed": 246,
-    "syntax_exceptions": 0,
-    "guide_count": 9,
-    "tags": "mcp connection headless automation",
-    "use": "Assess an alternate batch-processing bridge for repeated validation and export tasks.",
-    "entry": "addon/blender_bridge_addon.py implements _process_pending and the get_scene_info command. The direct probe exercises the queue handler in a disposable scene.",
-    "setup": "Keep the optional host backend in its own Python 3.12+ environment. The Blender bridge uses BLENDER_BRIDGE_HOST and BLENDER_BRIDGE_PORT, defaulting to 127.0.0.1 and 11267.",
-    "check": "Compare returned counts against the actual scene. Reopen exports after any conversion. Verify session persistence before issuing dependent commands.",
-    "result": "The Blender bridge processed a local get_scene_info request after adding a cone. It returned four objects and identified the cone.",
-    "level": "partial",
-    "limits": "Only the bridge handler ran. FastMCP, remote providers, GUI clients and transport were not tested. Object details are capped at 20 in this response.",
-    "fallback": "Use the studio's native headless runner with explicit saved input and output files.",
-    "license": "MIT",
-    "guidance": "The pipeline-automation skill separates transform checks, budget-driven simplification, UV inspection, validation, export and reimport. Preserve origins and skip decimation when the asset is already within budget.",
-    "runtime": "blender",
-    "probe": "probes/blender_mcp.py"
+    "probe": "probes/blenderwright.py",
+    "local_scope": "Use local typed Blender handlers only. Leave other connections off.",
+    "access": "no-charge"
   },
   {
     "repo": "danielsobrado/Codex-and-Blender",
@@ -2762,7 +2657,7 @@
     "entry": "scripts/blender_runner.py build reads config/workflow.yaml. The probe calls blender/jobs/build_scene.py with JobContext and a temporary output directory.",
     "setup": "Use Blender 5.2+ and the local YAML configuration. Make PyYAML importable by Blender for the direct probe, or run the upstream host runner with BLENDER_BIN set. Keep generated files in a disposable workspace.",
     "check": "Compare the generated object inventory and dimensions to the brief. Reopen the blend, inspect individual GLBs and rerun protected acceptance checks after each change.",
-    "result": "Built the supplied vegetation scene from YAML, exported 12 individual GLB files and saved a 1,963,360-byte Blender scene.",
+    "result": "Built the supplied vegetation scene from YAML, exported 12 individual GLB files and saved a 1,963,382-byte Blender scene.",
     "level": "functional",
     "limits": "The build clears factory objects and replaces managed collections. Run it in a fresh scene only. Automated external review, rendering and independent GLB import were not tested.",
     "fallback": "Use studio-setup project folders, deterministic Blender scripts and a separately recorded acceptance checklist.",
@@ -2773,7 +2668,8 @@
       "PyYAML==6.0.5"
     ],
     "probe": "probes/codex_and_blender.py",
-    "wheel_python": "3.13"
+    "wheel_python": "3.13",
+    "access": "no-charge"
   },
   {
     "repo": "RobLe3/cc-blender-skill",
@@ -2789,7 +2685,7 @@
     "export_omissions": 0,
     "python_parsed": 37,
     "syntax_exceptions": 0,
-    "guide_count": 31,
+    "guide_count": 28,
     "tags": "skills wireframe modeling reference qa",
     "use": "Recover contours from an orthographic drawing before fitting a 3D profile or checking a modeled silhouette.",
     "entry": "src/wireframe_analyzer.py exposes WireframeAnalyzer.process and export_json. Consult skill/wireframe-to-3d plus the orthographic-registration and multiview-fit-loop plugin guides.",
@@ -2809,7 +2705,9 @@
       "opencv-python-headless==5.1.0.95"
     ],
     "probe": "probes/cc_blender_skill.py",
-    "wheel_python": "3.12"
+    "wheel_python": "3.12",
+    "local_scope": "Use the offline contour analyzer and multiview fitting guides. Skip asset generation services.",
+    "access": "no-charge"
   },
   {
     "repo": "ra100/blender-claude-plugin",
@@ -2825,7 +2723,7 @@
     "export_omissions": 0,
     "python_parsed": 0,
     "syntax_exceptions": 0,
-    "guide_count": 9,
+    "guide_count": 8,
     "tags": "skills migration python api reference",
     "use": "Cross-check Blender Python property names and setup patterns against a second set of API guides.",
     "entry": "skills/blender-physics-simulation/SKILL.md. Create a FLUID modifier, set fluid_type to DOMAIN, update the view layer and configure domain_settings.",
@@ -2838,36 +2736,8 @@
     "license": "MIT",
     "guidance": "Consult the relevant domain guide after studio routing. Check property availability against the running Blender build before pasting code examples.",
     "runtime": "blender",
-    "probe": "probes/blender_claude_plugin.py"
-  },
-  {
-    "repo": "dwgx/blender-copilot",
-    "rev": "ca345c1aea977d9103df0ceca6fcff9fe3865951",
-    "archived": false,
-    "id": "P088",
-    "sha256": "d0b39af278a6f478bef89073457eae3aec5647226c79b903408844787b66feb1",
-    "size": 1188332,
-    "files": 50,
-    "links": 0,
-    "submodules": 0,
-    "lfs": 0,
-    "export_omissions": 0,
-    "python_parsed": 33,
-    "syntax_exceptions": 0,
-    "guide_count": 1,
-    "tags": "mcp avatar rig vrchat tools",
-    "use": "Inspect an existing avatar-focused Blender Copilot setup before deciding whether its rigging tools are relevant.",
-    "entry": "addon/__init__.py exposes CommandExecutor.cmd_get_scene_info and cmd_get_object_info.",
-    "setup": "Keep the add-on and the optional blender-copilot 1.0.0 host package in an isolated Python 3.10+ setup. The direct handler works without a running server.",
-    "check": "Check the active avatar, mesh counts, armature hierarchy, weights and target export limits. Verify transport and named-object lookup before any live edit.",
-    "result": "Direct scene inspection in Blender recognized a Marker mesh and the count changed from three to four.",
-    "level": "partial",
-    "limits": "The scene list includes up to 50 object details. VRChat export, avatar editing, external services and MCP transport were not exercised.",
-    "fallback": "Use blender-character-rigging and blender-export-pipelines through the configured studio bridge.",
-    "license": "MIT",
-    "guidance": "Separate armature editing, mesh analysis and export checks. Inspect the active object and validate the resulting skeleton before changing another subsystem.",
-    "runtime": "blender",
-    "probe": "probes/blender_copilot.py"
+    "probe": "probes/blender_claude_plugin.py",
+    "access": "no-charge"
   },
   {
     "repo": "minihellboy/claude-blender",
@@ -2896,7 +2766,9 @@
     "license": "MIT",
     "guidance": "Keep the fingerprint and its baseline together. A diff explains scope, while render review establishes whether the edit succeeded.",
     "runtime": "blender",
-    "probe": "probes/claude_blender.py"
+    "probe": "probes/claude_blender.py",
+    "local_scope": "Compare scene fingerprints in process. Keep external services off.",
+    "access": "no-charge"
   },
   {
     "repo": "OpenRootdev/vipermesh-blender",
@@ -2925,7 +2797,9 @@
     "license": "MIT",
     "guidance": "Maintain one persistent session, request relevant tool categories and batch only independent edits. Preserve review points where one result changes the next decision.",
     "runtime": "blender",
-    "probe": "probes/vipermesh_blender.py"
+    "probe": "probes/vipermesh_blender.py",
+    "local_scope": "Use only the public local connector's in-process scene inspection. No account or model endpoint is needed.",
+    "access": "no-charge"
   },
   {
     "repo": "agmmnn/awesome-blender",
@@ -2941,23 +2815,24 @@
     "export_omissions": 0,
     "python_parsed": 8,
     "syntax_exceptions": 0,
-    "guide_count": 1,
+    "guide_count": 0,
     "tags": "skills asset catalog reference discovery",
-    "use": "Discover Blender add-ons, workflows or tutorials with explicit version, licensing and installation filters.",
-    "entry": "Read data/sections/add-ons/*.yaml and the awesome-blender skill under plugin/skills. Filter structured entries by tags, Blender version and install route.",
+    "use": "Cross-check the free distribution channels for Molecular+ and Cell Fracture.",
+    "entry": "Search data/sections/add-ons/*.yaml for the exact publisher and identifier pairs in the probe. Use P066 or the toolkit's Cell Fracture route.",
     "setup": "Use PyYAML in an isolated host environment for local search. No hosted service or Blender plug-in is required for catalogue lookup.",
-    "check": "Confirm the publisher, source revision, maintenance status, engine compatibility and license before choosing a result. Test an individual operation in a disposable workspace.",
-    "result": "Parsed 51 records in the add-ons section and identified six physics-tagged entries with URLs. This count excludes all other sections.",
+    "check": "Require both exact URL and identifier pairs, the physics tag and no marketplace link. Check the installed version on a copy.",
+    "result": "Matched two reviewed physics entries in the local directory. No linked tools were installed.",
     "level": "functional",
     "limits": "The catalogue license does not extend to linked tools. Availability and compatibility must be verified independently.",
     "fallback": "Search the studio's tested toolkit first, then inspect candidate publishers directly.",
     "license": "CC0-1.0",
-    "guidance": "Use focused English terms and hard compatibility filters. Report a weak match openly. Compare a short list using installation effort, license and version support.",
     "runtime": "python",
     "wheels": [
       "PyYAML==6.0.5"
     ],
     "probe": "probes/awesome_blender.py",
-    "wheel_python": "3.12"
+    "wheel_python": "3.12",
+    "local_scope": "Look up only the two approved physics tools in the probe. Use the Studio route for installation and testing.",
+    "access": "no-charge"
   }
 ]

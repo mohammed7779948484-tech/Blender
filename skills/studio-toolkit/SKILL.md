@@ -7,6 +7,8 @@ description: "Find, test and use Blender APIs, libraries, extensions, add-ons an
 
 [Searchable catalogue](references/catalogue.html) · [Test evidence and limitations](references/validation.md)
 
+Choose only tools and workflows that run without payment, trials, usage credits or metered APIs. For mixed projects, keep to the documented local operation. If access or pricing is unclear, use a verified free fallback. Check licenses and asset rights separately. Catalogue search and installation require a reviewed `access: no-charge` record. Apply the same rule to tools discovered from a live session.
+
 Start with the intended visible change and the required execution context. Search by name, task or row number. Selected Arabic keywords are also supported. Read requirements, acceptance criteria and fallback. Test the smallest suitable operation on a disposable example in the target environment. Consult [operations](references/operations.md) and [installation policy](references/catalogue.md) as needed.
 
 For specialized upstream projects, use [studio-projects](../studio-projects/SKILL.md). Run `py -3 scripts/search.py "fluid" --projects` to search that separate inventory, or `py -3 scripts/search.py P063 --projects --details` for one project. Compare its `toolkit` row when present. Source revisions can differ from installed add-ons.

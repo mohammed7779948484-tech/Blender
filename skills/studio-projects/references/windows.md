@@ -34,14 +34,14 @@ The source cache lives under `%LOCALAPPDATA%\BlenderAIStudio\sources` or `$env:S
 |---|---|---|
 | `test P042 --apply` | Verify an add-on operation from source | A verified cache and a disposable Blender process. No persistent activation. |
 | `test P025 --with-deps --apply` | An entry lists `wheels` | A private wheel directory under `wheels/<id>`. The installer uses binary distributions only and records a local tree digest. |
-| `test P062 --library D:\Tools\FlipModules --apply` | An external compiler or supplied library is required | Uses the existing dependency directory. For P062 supply the parent of the compiled `ffengine` package only. |
+| `test P025 --library D:\Tools\SciPy313 --apply` | The required dependency already exists locally | Uses the existing dependency directory. For P025 point to the directory containing the compatible SciPy package. |
 | `test P048 --python D:\CAD\Scripts\python.exe --with-deps --apply` | A host task needs its own Python | Uses the named interpreter. Use the record's `wheel_python` version when available. |
 | `package P063 --apply` | A reviewed release ZIP exists | Downloads or reuses the official ZIP and verifies its size and SHA-256. A local ZIP can be supplied with `--archive`. |
 | `install P063 --apply` | A compatible package has `installable: true` and interactive access is needed | Runs Blender's local extension installer without enabling the add-on or saving preferences. |
 
 The `--with-deps` resolver pins direct requirements. Transitive wheel selection depends on the platform and configured package index. Retain the dependency receipt and actual package versions for reproducible work. For a fully provisioned environment use `--python` or `--library` instead. Blender probes append the private library after bundled modules. Python probes prefer the selected library. The interpreter, OS, compiler and Blender build must match the binary ABI.
 
-For P043 and P066 the source depends on a compiled module. On Windows the test obtains the matching verified x64 ZIP if needed. `--package-path` supplies a matching Windows or Linux x64 package explicitly. P081 accepts the disposable Node project's `node_modules` directory via `--library`. Use each record's setup steps for compilers, npm or native DLLs. External servers, accounts and model weights have separate requirements.
+For P043 and P066 the source depends on a compiled module. On Windows the test obtains the matching verified x64 ZIP if needed. `--package-path` supplies a matching Windows or Linux x64 package explicitly. P081 accepts the disposable Node project's `node_modules` directory via `--library`. Use each record's setup steps for compilers, npm or native DLLs. Use only locally executable dependencies and freely available weights with appropriate terms.
 
 ## Interactive extensions
 
@@ -52,7 +52,7 @@ py -3 -B $projects install P063
 py -3 -B $projects install P063 --apply
 ~~~
 
-The install command accepts 13 selected extension packages. The other pinned ZIPs include manual distributions, a demo and a separate bridge. Read the upstream instructions before use. Never install an entire GitHub source archive as an extension by assumption. Keep MifBlender as the only active bridge unless a separate connection test is explicitly requested.
+The install command accepts 13 selected extension packages. The other pinned ZIPs include manual distributions and a separate local bridge. Read the upstream instructions before use. Never install an entire GitHub source archive as an extension by assumption. Keep MifBlender as the only active bridge unless a separate connection test is explicitly requested.
 
 ## GPU verification
 

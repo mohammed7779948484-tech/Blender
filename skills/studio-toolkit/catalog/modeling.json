@@ -16,7 +16,8 @@
     "link": "https://docs.blender.org/api/5.1/",
     "evidence": "Suzanne verts=507 mats=1",
     "recorded_status": "PASS",
-    "module": "bpy"
+    "module": "bpy",
+    "access": "no-charge"
   },
   {
     "row": 3,
@@ -35,7 +36,8 @@
     "link": null,
     "evidence": "verts=75 faces=71",
     "recorded_status": "PASS",
-    "module": "bmesh"
+    "module": "bmesh",
+    "access": "no-charge"
   },
   {
     "row": 4,
@@ -54,7 +56,8 @@
     "link": null,
     "evidence": "rotZ90(1,0,0)=(0.0, 1.0, 0.0)",
     "recorded_status": "PASS",
-    "module": "mathutils"
+    "module": "mathutils",
+    "access": "no-charge"
   },
   {
     "row": 5,
@@ -73,7 +76,8 @@
     "link": null,
     "evidence": "offscreen draw: 2016 red pixels, backend=OPENGL",
     "recorded_status": "PASS",
-    "module": "gpu"
+    "module": "gpu",
+    "access": "no-charge"
   },
   {
     "row": 6,
@@ -92,7 +96,8 @@
     "link": null,
     "evidence": "text width=84px",
     "recorded_status": "PASS",
-    "module": "blf"
+    "module": "blf",
+    "access": "no-charge"
   },
   {
     "row": 7,
@@ -111,7 +116,8 @@
     "link": null,
     "evidence": "origin in camera view = (0.5, 0.5, 5.0)",
     "recorded_status": "PASS",
-    "module": "bpy_extras"
+    "module": "bpy_extras",
+    "access": "no-charge"
   },
   {
     "row": 8,
@@ -130,7 +136,8 @@
     "link": null,
     "evidence": "clamp=1 lerp=5 smoothstep=0.5",
     "recorded_status": "PASS",
-    "module": "bl_math"
+    "module": "bl_math",
+    "access": "no-charge"
   },
   {
     "row": 99,
@@ -149,7 +156,8 @@
     "link": "https://docs.blender.org/api/5.2/mathutils.geometry.html",
     "evidence": "line∩plane=(0.0, 0.0, 0.0) quad->tris=2",
     "recorded_status": "PASS",
-    "module": "mathutils.geometry"
+    "module": "mathutils.geometry",
+    "access": "no-charge"
   },
   {
     "row": 100,
@@ -168,7 +176,8 @@
     "link": "https://docs.blender.org/api/5.2/mathutils.bvhtree.html",
     "evidence": "ray hit z=1.00 normal=(0.0, 0.0, 1.0)",
     "recorded_status": "PASS",
-    "module": "mathutils.bvhtree"
+    "module": "mathutils.bvhtree",
+    "access": "no-charge"
   },
   {
     "row": 101,
@@ -187,7 +196,8 @@
     "link": "https://docs.blender.org/api/5.2/mathutils.kdtree.html",
     "evidence": "nearest=(3.0, 4.0, 5.0) idx=543",
     "recorded_status": "PASS",
-    "module": "mathutils.kdtree"
+    "module": "mathutils.kdtree",
+    "access": "no-charge"
   },
   {
     "row": 102,
@@ -206,7 +216,8 @@
     "link": "https://docs.blender.org/api/5.2/mathutils.interpolate.html",
     "evidence": "barycentric weights=[0.5, 0.25, 0.25]",
     "recorded_status": "PASS",
-    "module": "mathutils.interpolate"
+    "module": "mathutils.interpolate",
+    "access": "no-charge"
   },
   {
     "row": 103,
@@ -225,7 +236,8 @@
     "link": "https://docs.blender.org/api/5.2/mathutils.noise.html",
     "evidence": "terrain verts=1089 sample=0.121",
     "recorded_status": "PASS",
-    "module": "mathutils.noise"
+    "module": "mathutils.noise",
+    "access": "no-charge"
   },
   {
     "row": 104,
@@ -244,7 +256,8 @@
     "link": "https://docs.blender.org/api/5.2/bpy.msgbus.html",
     "evidence": "subscribe/clear ok (notify fires on UI loop only)",
     "recorded_status": "PASS",
-    "module": "bpy.msgbus"
+    "module": "bpy.msgbus",
+    "access": "no-charge"
   },
   {
     "row": 105,
@@ -263,7 +276,8 @@
     "link": "https://docs.blender.org/api/5.2/bpy.app.handlers.html",
     "evidence": "frame_change_post fired [2, 3, 4]",
     "recorded_status": "PASS",
-    "module": "bpy.app.handlers"
+    "module": "bpy.app.handlers",
+    "access": "no-charge"
   },
   {
     "row": 106,
@@ -282,7 +296,8 @@
     "link": "https://docs.blender.org/api/5.2/bpy.app.timers.html",
     "evidence": "register/unregister ok (fires in UI loop / -P scripts with --python-exit-code)",
     "recorded_status": "PASS",
-    "module": "bpy.app.timers"
+    "module": "bpy.app.timers",
+    "access": "no-charge"
   },
   {
     "row": 107,
@@ -301,7 +316,8 @@
     "link": "https://docs.blender.org/api/5.2/bpy.props.html",
     "evidence": "custom IntProperty on Object = 42",
     "recorded_status": "PASS",
-    "module": "bpy.props"
+    "module": "bpy.props",
+    "access": "no-charge"
   },
   {
     "row": 108,
@@ -320,7 +336,8 @@
     "link": "https://docs.blender.org/api/5.2/bpy.utils.html",
     "evidence": "register_class + run custom operator -> {'FINISHED'}",
     "recorded_status": "PASS",
-    "module": "bpy.utils"
+    "module": "bpy.utils",
+    "access": "no-charge"
   },
   {
     "row": 109,
@@ -339,7 +356,8 @@
     "link": "https://docs.blender.org/api/5.2/bpy.path.html",
     "evidence": "abspath=tex.png clean=my_file__png",
     "recorded_status": "PASS",
-    "module": "bpy.path"
+    "module": "bpy.path",
+    "access": "no-charge"
   },
   {
     "row": 110,
@@ -358,7 +376,8 @@
     "link": "https://docs.blender.org/api/5.2/bmesh.utils.html",
     "evidence": "edge_split -> verts=9",
     "recorded_status": "PASS",
-    "module": "bmesh.utils"
+    "module": "bmesh.utils",
+    "access": "no-charge"
   },
   {
     "row": 111,
@@ -377,7 +396,8 @@
     "link": "https://docs.blender.org/api/5.2/bpy_extras.object_utils.html",
     "evidence": "object_data_add -> tri",
     "recorded_status": "PASS",
-    "module": "bpy_extras.object_utils"
+    "module": "bpy_extras.object_utils",
+    "access": "no-charge"
   },
   {
     "row": 112,
@@ -396,7 +416,8 @@
     "link": "https://docs.blender.org/api/5.2/bpy_extras.view3d_utils.html",
     "evidence": "module ok: location_3d_to_region_2d / region_2d_to_vector_3d (needs a 3D view region; used in sculpt_api.py)",
     "recorded_status": "PASS",
-    "module": "bpy_extras.view3d_utils"
+    "module": "bpy_extras.view3d_utils",
+    "access": "no-charge"
   },
   {
     "row": 113,
@@ -415,7 +436,8 @@
     "link": "https://docs.blender.org/api/5.2/bpy_extras.anim_utils.html",
     "evidence": "pose baked, action=Action",
     "recorded_status": "PASS",
-    "module": "bpy_extras.anim_utils"
+    "module": "bpy_extras.anim_utils",
+    "access": "no-charge"
   },
   {
     "row": 114,
@@ -434,7 +456,8 @@
     "link": "https://docs.blender.org/api/5.2/gpu_extras.batch.html",
     "evidence": "batch_for_shader / presets import ok",
     "recorded_status": "PASS",
-    "module": "gpu_extras"
+    "module": "gpu_extras",
+    "access": "no-charge"
   },
   {
     "row": 115,
@@ -453,7 +476,8 @@
     "link": "https://docs.blender.org/api/5.2/imbuf.html",
     "evidence": "loaded tk_imbuf.png resized to (32, 16)",
     "recorded_status": "PASS",
-    "module": "imbuf"
+    "module": "imbuf",
+    "access": "no-charge"
   },
   {
     "row": 117,
@@ -472,7 +496,8 @@
     "link": "https://docs.blender.org/api/5.2/idprop.types.html",
     "evidence": "idprop group -> {'hp': 10, 'tags': [1, 2, 3]}",
     "recorded_status": "PASS",
-    "module": "idprop"
+    "module": "idprop",
+    "access": "no-charge"
   },
   {
     "row": 120,
@@ -491,7 +516,8 @@
     "link": null,
     "evidence": "base verts=8 evaluated=98",
     "recorded_status": "PASS",
-    "module": "bpy"
+    "module": "bpy",
+    "access": "no-charge"
   },
   {
     "row": 156,
@@ -512,7 +538,8 @@
     "link": "https://pypi.org/project/bpy/",
     "evidence": "pip bpy outside Blender: 5.2.4 LTS 507",
     "recorded_status": "PASS",
-    "module": "bpy"
+    "module": "bpy",
+    "access": "no-charge"
   },
   {
     "row": 26,
@@ -533,7 +560,8 @@
     "link": "https://trimesh.org/",
     "evidence": "box - sphere (manifold engine): 548 verts, watertight=True, volume=0.858",
     "recorded_status": "PASS",
-    "module": "trimesh"
+    "module": "trimesh",
+    "access": "no-charge"
   },
   {
     "row": 27,
@@ -554,7 +582,8 @@
     "link": "https://www.open3d.org/",
     "evidence": "point cloud 2000 -> Poisson mesh 6388 verts (open3d 0.20.0)",
     "recorded_status": "PASS",
-    "module": "open3d"
+    "module": "open3d",
+    "access": "no-charge"
   },
   {
     "row": 28,
@@ -575,7 +604,8 @@
     "link": null,
     "evidence": "floor plan area=67.45 holes=1 outline pts=4",
     "recorded_status": "PASS",
-    "module": "shapely"
+    "module": "shapely",
+    "access": "no-charge"
   },
   {
     "row": 30,
@@ -596,7 +626,8 @@
     "link": null,
     "evidence": "NURBS surface evaluated 400 points",
     "recorded_status": "PASS",
-    "module": "geomdl"
+    "module": "geomdl",
+    "access": "no-charge"
   },
   {
     "row": 56,
@@ -620,7 +651,8 @@
     "link": "https://extensions.blender.org/add-ons/hardflow/",
     "evidence": "hardflow_add_primitive(TUBE) -> Hardflow_Tube verts=96 (cut/knife/draw tools are modal: use Boolean modifier from code)",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.hardflow"
+    "module": "bl_ext.blender_org.hardflow",
+    "access": "no-charge"
   },
   {
     "row": 58,
@@ -644,7 +676,8 @@
     "link": "https://extensions.blender.org/add-ons/bool-tool/",
     "evidence": "boolean_auto_difference {'FINISHED'}, verts=14, mods=[]",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.bool_tool"
+    "module": "bl_ext.blender_org.bool_tool",
+    "access": "no-charge"
   },
   {
     "row": 59,
@@ -668,7 +701,8 @@
     "link": "https://extensions.blender.org/add-ons/nd/",
     "evidence": "bool_vanilla {'FINISHED'} create_id_material - -> modifiers ['BOOLEAN'], cutter display=WIRE",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.nd"
+    "module": "bl_ext.blender_org.nd",
+    "access": "no-charge"
   },
   {
     "row": 83,
@@ -692,7 +726,8 @@
     "link": "https://extensions.blender.org/add-ons/edgeflow/",
     "evidence": "set_edge_flow {'FINISHED'} set_edge_linear {'FINISHED'}, moved verts=16",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.EdgeFlow"
+    "module": "bl_ext.blender_org.EdgeFlow",
+    "access": "no-charge"
   },
   {
     "row": 121,
@@ -711,7 +746,8 @@
     "link": "https://docs.blender.org/api/5.2/bpy_types_enum_items/object_modifier_type_items.html",
     "evidence": "6-modifier stack -> 3088 verts",
     "recorded_status": "PASS",
-    "module": "bpy"
+    "module": "bpy",
+    "access": "no-charge"
   },
   {
     "row": 130,
@@ -735,7 +771,8 @@
     "link": "https://extensions.blender.org/add-ons/modern-primitive/",
     "evidence": "4 parametric (GN-based, editable) primitives, 874 verts; modifiers on Capsule: ['NODES']",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.modern_primitive"
+    "module": "bl_ext.blender_org.modern_primitive",
+    "access": "no-charge"
   },
   {
     "row": 131,
@@ -759,7 +796,8 @@
     "link": "https://extensions.blender.org/add-ons/extra-mesh-objects/",
     "evidence": "gear+diamond+rock+roundcube: 4 objects, 3974 verts",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.extra_mesh_objects"
+    "module": "bl_ext.blender_org.extra_mesh_objects",
+    "access": "no-charge"
   },
   {
     "row": 132,
@@ -783,7 +821,8 @@
     "link": "https://extensions.blender.org/add-ons/extra-curve-objectes/",
     "evidence": "spiral+torus knot+galore: 2 curves, 111 evaluated verts",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.extra_curve_objectes"
+    "module": "bl_ext.blender_org.extra_curve_objectes",
+    "access": "no-charge"
   },
   {
     "row": 133,
@@ -807,7 +846,8 @@
     "link": "https://extensions.blender.org/add-ons/looptools/",
     "evidence": "relax {'FINISHED'} flatten {'FINISHED'} circle {'FINISHED'}, verts=152",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.looptools"
+    "module": "bl_ext.blender_org.looptools",
+    "access": "no-charge"
   },
   {
     "row": 134,
@@ -831,7 +871,8 @@
     "link": "https://extensions.blender.org/add-ons/curve-tools/",
     "evidence": "outline {'FINISHED'}, length op {'FINISHED'}, splines=2 length=13.666",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.curve_tools"
+    "module": "bl_ext.blender_org.curve_tools",
+    "access": "no-charge"
   },
   {
     "row": 136,
@@ -855,7 +896,8 @@
     "link": "https://extensions.blender.org/add-ons/edit-mesh-tools/",
     "evidence": "vertex_chamfer {'FINISHED'} random_vertices {'FINISHED'}, verts=10",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.edit_mesh_tools"
+    "module": "bl_ext.blender_org.edit_mesh_tools",
+    "access": "no-charge"
   },
   {
     "row": 143,
@@ -876,7 +918,8 @@
     "link": "https://pypi.org/project/pyclipper/",
     "evidence": "rounded offset polygon: 48 points",
     "recorded_status": "PASS",
-    "module": "pyclipper"
+    "module": "pyclipper",
+    "access": "no-charge"
   },
   {
     "row": 144,
@@ -897,7 +940,8 @@
     "link": "https://pypi.org/project/mapbox-earcut/",
     "evidence": "concave polygon -> 3 triangles",
     "recorded_status": "PASS",
-    "module": "mapbox_earcut"
+    "module": "mapbox_earcut",
+    "access": "no-charge"
   },
   {
     "row": 145,
@@ -918,7 +962,8 @@
     "link": "https://pypi.org/project/manifold3d/",
     "evidence": "CSG cube-sphere+cylinder: 524 verts, volume=1.708",
     "recorded_status": "PASS",
-    "module": "manifold3d"
+    "module": "manifold3d",
+    "access": "no-charge"
   },
   {
     "row": 146,
@@ -939,6 +984,7 @@
     "link": "https://pypi.org/project/libigl/",
     "evidence": "cotangent Laplacian (507, 507), gaussian curvature range [-2.83,3.65]",
     "recorded_status": "PASS",
-    "module": "igl"
+    "module": "igl",
+    "access": "no-charge"
   }
 ]

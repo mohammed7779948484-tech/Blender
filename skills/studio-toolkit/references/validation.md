@@ -7,12 +7,12 @@ These archived observations come from Linux x86_64, Blender 5.2.6 LTS, Blender P
 | Original Blender background | 104 | 74 | 29 | 1 |
 | Original external processes | 14 | 10 | 0 | 4 |
 | Windows UI | 11 | 0 | 0 | 11 |
-| On hold | 19 | 0 | 0 | 19 |
-| **Original inventory** | **148** | **84** | **29** | **35** |
+| On hold | 17 | 0 | 0 | 17 |
+| **Retained inventory** | **146** | **84** | **29** | **33** |
 | Additional candidates | 10 | 6 | 0 | 4 |
-| Connection references | 13 | 0 | 0 | 13 |
+| Connection references | 8 | 0 | 0 | 8 |
 
-In total, 90 of 158 functional entries passed a specific probe. Live MCP checks are separate. The supplied archive listed 143 PASS, one PARTIAL and four NOT_TESTED. Different environments and test definitions prevent a direct regression comparison. Some probes establish configuration only. For example, the Mantaflow check configured a gas domain without baking a long simulation.
+In total, 90 of 156 functional entries passed a specific probe. Live MCP checks are separate. The supplied archive covers a larger inventory. Compare only the same rows, environments and test definitions. Some probes establish configuration only. For example, the Mantaflow check configured a gas domain without baking a long simulation.
 
 ## Selected observations
 

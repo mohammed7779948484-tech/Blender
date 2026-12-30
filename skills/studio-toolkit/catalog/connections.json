@@ -8,24 +8,11 @@
     "recorded_status": "NOT_TESTED",
     "route": "reference",
     "call": "",
-    "requires": "See the connection guide.",
+    "requires": "Use local operations only. See the connection guide.",
     "check": "Test a live connection.",
     "fallback": "blender-core",
-    "link": null
-  },
-  {
-    "row": 88,
-    "name": "DCC MCP Blender",
-    "domain": "MCP",
-    "kind": "MCP server",
-    "description": "Integrated MCP server with over 200 modeling, UV, rigging, shading and rendering tools",
-    "recorded_status": "NOT_TESTED",
-    "route": "reference",
-    "call": "",
-    "requires": "See the connection guide.",
-    "check": "Test a live connection.",
-    "fallback": "blender-core",
-    "link": "https://github.com/dcc-mcp/dcc-mcp-blender"
+    "link": null,
+    "access": "no-charge"
   },
   {
     "row": 89,
@@ -36,10 +23,11 @@
     "recorded_status": "NOT_TESTED",
     "route": "reference",
     "call": "",
-    "requires": "See the connection guide.",
+    "requires": "Use local operations only. See the connection guide.",
     "check": "Test a live connection.",
     "fallback": "blender-core",
-    "link": "https://pypi.org/project/mifblender-mcp/"
+    "link": "https://pypi.org/project/mifblender-mcp/",
+    "access": "no-charge"
   },
   {
     "row": 90,
@@ -50,10 +38,11 @@
     "recorded_status": "NOT_TESTED",
     "route": "reference",
     "call": "",
-    "requires": "See the connection guide.",
+    "requires": "Use local operations only. See the connection guide.",
     "check": "Test a live connection.",
     "fallback": "blender-core",
-    "link": "https://github.com/shefq/blendrelay-mcp"
+    "link": "https://github.com/shefq/blendrelay-mcp",
+    "access": "no-charge"
   },
   {
     "row": 91,
@@ -64,10 +53,11 @@
     "recorded_status": "NOT_TESTED",
     "route": "reference",
     "call": "",
-    "requires": "See the connection guide.",
+    "requires": "Use local operations only. See the connection guide.",
     "check": "Test a live connection.",
     "fallback": "blender-core",
-    "link": "https://github.com/DiegoArias32/blender-production-mcp"
+    "link": "https://github.com/DiegoArias32/blender-production-mcp",
+    "access": "no-charge"
   },
   {
     "row": 92,
@@ -78,52 +68,11 @@
     "recorded_status": "NOT_TESTED",
     "route": "reference",
     "call": "",
-    "requires": "See the connection guide.",
+    "requires": "Use local operations only. See the connection guide.",
     "check": "Test a live connection.",
     "fallback": "blender-core",
-    "link": "https://www.blender.org/lab/mcp-server/"
-  },
-  {
-    "row": 93,
-    "name": "MCP for Blender",
-    "domain": "MCP",
-    "kind": "MCP server",
-    "description": "Community MCP for modeling, Sketchfab imports and Hunyuan3D",
-    "recorded_status": "NOT_TESTED",
-    "route": "reference",
-    "call": "",
-    "requires": "See the connection guide.",
-    "check": "Test a live connection.",
-    "fallback": "blender-core",
-    "link": "https://github.com/ahujasid/blender-mcp"
-  },
-  {
-    "row": 97,
-    "name": "Meshwire",
-    "domain": "MCP",
-    "kind": "MCP server",
-    "description": "225 tools for modeling, materials, sculpting, animation and AI-assisted 3D model generation",
-    "recorded_status": "NOT_TESTED",
-    "route": "reference",
-    "call": "",
-    "requires": "See the connection guide.",
-    "check": "Test a live connection.",
-    "fallback": "blender-core",
-    "link": "https://github.com/RFingAdam/mcp-blender"
-  },
-  {
-    "row": 158,
-    "name": "Blender Studio MCP",
-    "domain": "MCP",
-    "kind": "MCP server",
-    "description": "215 tools exposed through 3 endpoints. Discover commands on demand, then call the selected tool to reduce context usage.",
-    "recorded_status": "NOT_TESTED",
-    "route": "reference",
-    "call": "",
-    "requires": "See the connection guide.",
-    "check": "Test a live connection.",
-    "fallback": "blender-core",
-    "link": "https://pypi.org/project/blender-studio-pro-mcp/"
+    "link": "https://www.blender.org/lab/mcp-server/",
+    "access": "no-charge"
   },
   {
     "row": 159,
@@ -134,10 +83,11 @@
     "recorded_status": "NOT_TESTED",
     "route": "reference",
     "call": "",
-    "requires": "See the connection guide.",
+    "requires": "Use local operations only. See the connection guide.",
     "check": "Test a live connection.",
     "fallback": "blender-core",
-    "link": "https://glama.ai/mcp/servers/r387v3gmb6"
+    "link": "https://glama.ai/mcp/servers/r387v3gmb6",
+    "access": "no-charge"
   },
   {
     "row": 160,
@@ -148,10 +98,11 @@
     "recorded_status": "NOT_TESTED",
     "route": "reference",
     "call": "",
-    "requires": "See the connection guide.",
+    "requires": "Use local operations only. See the connection guide.",
     "check": "Test a live connection.",
     "fallback": "blender-core",
-    "link": "https://github.com/ceeyang/blender_mcp"
+    "link": "https://github.com/ceeyang/blender_mcp",
+    "access": "no-charge"
   },
   {
     "row": 161,
@@ -162,23 +113,10 @@
     "recorded_status": "NOT_TESTED",
     "route": "reference",
     "call": "",
-    "requires": "See the connection guide.",
+    "requires": "Use local operations only. See the connection guide.",
     "check": "Test a live connection.",
     "fallback": "blender-core",
-    "link": "https://glama.ai/mcp/servers/e2ur9nqn4n"
-  },
-  {
-    "row": 162,
-    "name": "blendmcp",
-    "domain": "MCP",
-    "kind": "MCP server",
-    "description": "MCP for Blender fork with telemetry removed",
-    "recorded_status": "NOT_TESTED",
-    "route": "reference",
-    "call": "",
-    "requires": "See the connection guide.",
-    "check": "Test a live connection.",
-    "fallback": "blender-core",
-    "link": "https://pypi.org/project/blendmcp/"
+    "link": "https://glama.ai/mcp/servers/e2ur9nqn4n",
+    "access": "no-charge"
   }
 ]

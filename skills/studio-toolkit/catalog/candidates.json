@@ -18,7 +18,8 @@
       "from": "GitHub",
       "sha256": "605fc34abaac1fe2f60e8b5026fac28852a6a824c60606cdcde8f38973820c58",
       "url": "https://codeload.github.com/webbertakken/rigacar/zip/cbca442c7685ec373ec836d7746fea4a9d421e1c"
-    }
+    },
+    "access": "no-charge"
   },
   {
     "name": "Building Tools",
@@ -39,7 +40,8 @@
       "from": "GitHub",
       "sha256": "630f6c14d448fabd38f0f76a7f0542351e8e3f3db4e496fb5f84e75e6767244f",
       "url": "https://codeload.github.com/ranjian0/building_tools/zip/0216534645b15b3f8aac0bd1d7e6674e2972b9b3"
-    }
+    },
+    "access": "no-charge"
   },
   {
     "name": "GeoNodes",
@@ -58,7 +60,8 @@
     "install": {
       "commit": "8d5ef64f7da3b0aeb12ea4e1e2d5633b5999fc94",
       "from": "GitHub"
-    }
+    },
+    "access": "no-charge"
   },
   {
     "name": "Camera Shakify",
@@ -79,7 +82,8 @@
       "from": "GitHub",
       "sha256": "8e3f1cb16f9e04bd646d6dd821a7e022d15112c70784cb5fc6668667ec89905b",
       "url": "https://codeload.github.com/DeccyBee/camera_shakify/zip/a5d06e77aa86094faac7c21d2e9f3eeebd07f029"
-    }
+    },
+    "access": "no-charge"
   },
   {
     "name": "BuildingNodes",
@@ -98,7 +102,8 @@
     "install": {
       "commit": "30d54052261de75d07b92e3381a777ce6afbe0b6",
       "from": "GitHub"
-    }
+    },
+    "access": "no-charge"
   },
   {
     "name": "Mountain Road Creator",
@@ -117,7 +122,8 @@
     "install": {
       "commit": "579094db437c8b43b0da49ced799a815c3623b9a",
       "from": "GitHub"
-    }
+    },
+    "access": "no-charge"
   },
   {
     "name": "BlenderProc",
@@ -136,7 +142,8 @@
     "install": {
       "commit": "76bd8b82ee19489843578ff045298642197bf883",
       "from": "GitHub"
-    }
+    },
+    "access": "no-charge"
   },
   {
     "name": "svgpathtools",
@@ -156,7 +163,8 @@
       "commit": "15b500ef3dc23336b114f40fb18d957483d3968f",
       "from": "PyPI",
       "package": "svgpathtools"
-    }
+    },
+    "access": "no-charge"
   },
   {
     "name": "OpenTimelineIO",
@@ -176,7 +184,8 @@
       "commit": "8d601ce3c8591942306ffb65d46acddec9c6fb7b",
       "from": "PyPI",
       "package": "opentimelineio"
-    }
+    },
+    "access": "no-charge"
   },
   {
     "name": "LeoMoon LightStudio",
@@ -198,6 +207,7 @@
       "url": "https://github.com/leomoon-studios/leomoon-lightstudio/releases/download/v3.2.1/leomoon-lightstudio-3.2.1_blender-5.1.0.zip",
       "sha256": "c90ff824c6daceb2c4d31662a575014f82a08f0a9504297395a776ad227235a3",
       "version": "3.2.1"
-    }
+    },
+    "access": "no-charge"
   }
 ]

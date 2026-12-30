@@ -21,6 +21,9 @@ import runtime
 import snapshots
 
 
+RETIRED = {14, 32, 61, 62, 82, 84, 88}
+
+
 class Projects(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -47,10 +50,11 @@ class Projects(unittest.TestCase):
 
     def test_inventory_and_evidence(self):
         self.assertEqual(
-            [r["id"] for r in self.rows], [f"P{i:03}" for i in range(1, 92)]
+            [r["id"] for r in self.rows],
+            [f"P{i:03}" for i in range(1, 92) if i not in RETIRED],
         )
-        self.assertEqual(len(set(p["repo"].lower() for p in self.rows)), 91)
-        self.assertEqual(len({p["probe"] for p in self.rows}), 91)
+        self.assertEqual(len(set(p["repo"].lower() for p in self.rows)), 84)
+        self.assertEqual(len({p["probe"] for p in self.rows}), 84)
         self.assertEqual(
             {
                 str(p.relative_to(ROOT).as_posix())
@@ -102,9 +106,28 @@ class Projects(unittest.TestCase):
                 self.assertEqual(p["guide_count"], len(projects.guides(p, "")))
         self.assertEqual(evidence.render(self.rows), evidence.TARGET.read_text("utf-8"))
 
+    def test_only_approved_records_are_available(self):
+        full = json.loads((ROOT / "catalog/projects.json").read_text("utf-8"))
+        self.assertEqual(self.rows, full)
+        indexed = json.loads((ROOT / "catalog/guides.json").read_text("utf-8"))
+        self.assertEqual(set(indexed), {r["id"] for r in self.rows if r["guide_count"]})
+        for i in RETIRED:
+            with self.assertRaises(ValueError):
+                projects.select(self.rows, str(i))
+        for operation in ("show", "guides", "test", "prepare", "package", "install"):
+            self.cli(operation, "P062", fail=True)
+        self.cli("P062", "--projects", "--details", toolkit=True, fail=True)
+        self.assertFalse(snapshots.cache().exists())
+        self.assertIn("file-based OSM", self.cli("test", "46")["local_scope"])
+        self.assertTrue(all(r["access"] == "no-charge" for r in full))
+        with patch.object(
+            Path, "read_text", return_value='[{}, {"access": "unknown"}]'
+        ):
+            self.assertEqual(projects.catalogue(), [])
+
     def test_browser_matches_catalogue(self):
         self.assertEqual(report.TARGET.read_text("utf-8"), report.render(self.rows))
-        self.assertEqual(report.render(self.rows).count("<details "), 91)
+        self.assertEqual(report.render(self.rows).count("<details "), 84)
 
     def test_routes(self):
         found = self.cli("محاكاة السوائل", "--projects", toolkit=True)

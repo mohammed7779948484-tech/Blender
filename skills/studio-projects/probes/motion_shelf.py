@@ -7,6 +7,16 @@ sys.dont_write_bytecode = True
 import json
 
 records = json.loads((root / "skills.json").read_text(encoding="utf-8"))
-matches = [entry for entry in records if "blender" in entry["kind"].casefold()]
-assert matches and all(item["name"] and item["links"] for item in matches)
-print("STUDIO_OK", len(records), len(matches))
+approved = {
+    "https://github.com/arjun988/blender-skills",
+    "https://github.com/HoldMyBeer-gg/blenderwright",
+    "https://github.com/minihellboy/claude-blender",
+}
+matches = {
+    r["links"]["On GitHub"] for r in records
+    if "blender" in r["kind"].casefold()
+    and r.get("name")
+    and r["links"].get("On GitHub") in approved
+}
+assert matches == approved
+print("STUDIO_OK", len(matches), "reviewed local references")

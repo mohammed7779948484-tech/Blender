@@ -7,7 +7,7 @@ description: "Connect Codex or Claude Code to an open Blender session through Mi
 
 Use this route for an open scene or unsaved work. For repeatable background processing use [blender-core](../blender-core/SKILL.md) on a saved copy. Review [setup](../studio-setup/SKILL.md) and the [session guide](references/session.md).
 
-The default integration can execute Python in Blender. Respect the user's **Allow run_python** preference. When disabled, restrict the session to available typed operations.
+Use only local, no-charge Blender operations. Tool discovery does not authorize an external provider. The default integration can execute Python in Blender. Respect the user's **Allow run_python** preference. When disabled, restrict the session to available typed operations.
 
 1. Select the intended session explicitly. Verify port, file, scene, frame and affected objects. Keep credentials private. Assign only one writer through verification.
 2. In lean mode call `mif_call` with `{"tool":"bl_status","args":{}}`, then inspect `bl_scene_stats` and `bl_file_info`. Use `bl_list_addons` to check this session's extensions. Background processes may load different preferences.

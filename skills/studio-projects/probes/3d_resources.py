@@ -14,7 +14,12 @@ for path in paths:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     rows.extend(data.get("entries", []))
 
-hits = [r for r in rows if "VDB" in str(r) and r.get("url")]
-
-assert hits and hits[0]["url"].startswith("http")
-print("STUDIO_OK", len(rows), len(hits))
+sample = "https://www.openvdb.org/download/"
+hits = [
+    r for r in rows
+    if r.get("url") == sample
+    and r.get("pricing") == "Free"
+    and r.get("license") == "Free"
+]
+assert len(hits) == 1
+print("STUDIO_OK", len(hits), "OpenVDB sample collection")

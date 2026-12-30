@@ -14,7 +14,16 @@ for path in paths:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     rows.extend(data.get("entries", []))
 
-hits = [r for r in rows if "physics" in r.get("tags", []) and r.get("url")]
-
-assert hits and hits[0]["url"].startswith("http")
-print("STUDIO_OK", len(rows), len(hits))
+approved = {
+    "molecular": "https://github.com/u3dreal/molecular-plus",
+    "cell-fracture": "https://extensions.blender.org/add-ons/cell-fracture/",
+}
+hits = {
+    r["id"]: r["url"] for r in rows
+    if r.get("id") in approved
+    and r.get("url") == approved[r["id"]]
+    and "physics" in r.get("tags", [])
+    and not r.get("market")
+}
+assert hits == approved
+print("STUDIO_OK", *sorted(hits))

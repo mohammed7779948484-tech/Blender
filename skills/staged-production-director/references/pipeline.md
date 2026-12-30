@@ -12,7 +12,7 @@ Answer seven questions from the brief and available assets. Ask only for missing
 6. What new information does the camera move reveal?
 7. What exact text appears, and how long can the viewer read it?
 
-Break a reference into proportions, positions and directions. Separate intended traits from incidental defects. A **style frame** sets visual language. A **hero frame** captures the decisive moment. One image can do both. Use multiple states for a page turn or a move from rooftop to street. Work with supplied material, a sketch or a precise frame description. Use available resources and avoid assuming that a paid service is part of the brief. Respect requested approval points and record who made each decision.
+Break a reference into proportions, positions and directions. Separate intended traits from incidental defects. A **style frame** sets visual language. A **hero frame** captures the decisive moment. One image can do both. Use multiple states for a page turn or a move from rooftop to street. Work with supplied material, a sketch or a precise frame description. Use local resources and freely available references with verified usage rights. Respect requested approval points and record who made each decision.
 
 > At roof height, a burgundy car occupies one quarter of the frame width on the right third. A curb crosses the lower left. Facades lead to a cool, distant junction. Low backlight from camera left outlines the roof. Tires remain legible in shadow. Dry asphalt carries a faint reflection. The bakery sign reads clearly in the upper right. Focus favors the car while preserving street depth.
 

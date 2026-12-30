@@ -16,7 +16,8 @@
     "link": null,
     "evidence": "5 boxes fell & stacked, z after 60 frames=[0.25, 0.25, 0.25, 0.25, 0.25]",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 14,
@@ -35,7 +36,8 @@
     "link": null,
     "evidence": "cloth draped over sphere: z range -0.31..0.63 (was flat at 2.0)",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 15,
@@ -54,7 +56,8 @@
     "link": null,
     "evidence": "smoke bake {'FINISHED'}: 20 cache files in /tmp/manta_9cv1wocz",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 16,
@@ -73,7 +76,8 @@
     "link": null,
     "evidence": "hair system 500 strands + emitter: 200 particles alive at frame 10",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 126,
@@ -92,7 +96,8 @@
     "link": null,
     "evidence": "simulation zone: lowest z frame1=3.90 -> frame20=3.00",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 141,
@@ -115,7 +120,8 @@
     "link": "https://extensions.blender.org/add-ons/cell-fracture/",
     "evidence": "fracture {'FINISHED'}: 8 shards (ready for rigid body)",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.cell_fracture"
+    "module": "bl_ext.blender_org.cell_fracture",
+    "access": "no-charge"
   },
   {
     "row": 12,
@@ -134,7 +140,8 @@
     "link": null,
     "evidence": "RenderLayers->Blur->Invert via scene.compositing_node_group -> /tmp/comp.png mean=0.758",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 18,
@@ -153,7 +160,8 @@
     "link": null,
     "evidence": "track_markers {'FINISHED'}: dot x over frames = [40, 40, 46, 52, 58, 64, 70, 76, 82, 88, 94, 100, 106, 106, 106]",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 19,
@@ -172,7 +180,8 @@
     "link": null,
     "evidence": "CPU render -> /tmp/cycles.png mean=0.291",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 20,
@@ -191,7 +200,8 @@
     "link": null,
     "evidence": "engine id 'BLENDER_EEVEE' (all: ['BLENDER_EEVEE']) -> /tmp/eevee.png mean=0.287",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 79,
@@ -214,7 +224,8 @@
     "link": "https://extensions.blender.org/add-ons/add-camera-rigs/",
     "evidence": "build_camera_rig {'DOLLY': 'FINISHED', 'CRANE': 'FINISHED', '2D': 'FINISHED'}: rigs=['2d_Rig', 'Crane_Rig', 'Dolly_Rig']",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.add_camera_rigs"
+    "module": "bl_ext.blender_org.add_camera_rigs",
+    "access": "no-charge"
   },
   {
     "row": 80,
@@ -237,7 +248,8 @@
     "link": "https://extensions.blender.org/add-ons/autocam/",
     "evidence": "camera_to_curve {'FINISHED'} -> AutoCam_Rig01_Path; build_camera_rig {'FINISHED'}: cameras=['AutoCam_Rig01_Camera', 'Camera']",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.autocam"
+    "module": "bl_ext.blender_org.autocam",
+    "access": "no-charge"
   },
   {
     "row": 81,
@@ -260,7 +272,8 @@
     "link": "https://extensions.blender.org/add-ons/pcam-solver/",
     "evidence": "add_pcam_solve_depth_plane {'FINISHED'}: ['PCam_Depth_Reference'] (full solve needs tracked footage in the Clip Editor)",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.pcam_solver"
+    "module": "bl_ext.blender_org.pcam_solver",
+    "access": "no-charge"
   },
   {
     "row": 116,
@@ -279,7 +292,8 @@
     "link": "https://docs.blender.org/api/5.2/freestyle.types.html",
     "evidence": "freestyle lines on -> /tmp/freestyle.png mean=0.199",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 22,
@@ -298,7 +312,8 @@
     "link": null,
     "evidence": "Suzanne -> .glb (69684 B) -> back: verts 507 -> 1966 (split by normals/UVs)",
     "recorded_status": "PASS",
-    "module": "io_scene_gltf2"
+    "module": "io_scene_gltf2",
+    "access": "no-charge"
   },
   {
     "row": 23,
@@ -317,7 +332,8 @@
     "link": null,
     "evidence": "Suzanne -> .fbx (31436 B) -> back: verts 507 -> 507",
     "recorded_status": "PASS",
-    "module": "io_scene_fbx"
+    "module": "io_scene_fbx",
+    "access": "no-charge"
   },
   {
     "row": 57,
@@ -340,7 +356,8 @@
     "link": "https://extensions.blender.org/add-ons/step-importer/",
     "evidence": "CadQuery STEP -> import_scene.step {'FINISHED'}: 1 mesh(es), 116 verts",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.step_importer"
+    "module": "bl_ext.blender_org.step_importer",
+    "access": "no-charge"
   },
   {
     "row": 67,
@@ -359,7 +376,8 @@
     "link": "https://extensions.blender.org/add-ons/ifc-mesh-importer/",
     "evidence": "RuntimeError: not testable on Linux: extensions.blender.org only publishes a windows-x64 build (v0.1.1); use Bonsai to import IFC",
     "recorded_status": "NOT_TESTED",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 82,
@@ -382,7 +400,8 @@
     "link": "https://extensions.blender.org/add-ons/3mf-import-export/",
     "evidence": "Suzanne -> .3mf (12049 B) -> back: verts 507 -> 507",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.ThreeMF_io"
+    "module": "bl_ext.blender_org.ThreeMF_io",
+    "access": "no-charge"
   },
   {
     "row": 151,
@@ -403,7 +422,8 @@
     "link": "https://pypi.org/project/ezdxf/",
     "evidence": "DXF written+read: 2 entities -> polyline as Blender curve",
     "recorded_status": "PASS",
-    "module": "ezdxf"
+    "module": "ezdxf",
+    "access": "no-charge"
   },
   {
     "row": 154,
@@ -424,7 +444,8 @@
     "link": "https://pypi.org/project/meshio/",
     "evidence": "Blender mesh -> .vtu (VTK) -> read back: 162 points, 320 tris",
     "recorded_status": "PASS",
-    "module": "meshio"
+    "module": "meshio",
+    "access": "no-charge"
   },
   {
     "row": 140,
@@ -447,7 +468,8 @@
     "link": "https://projects.blender.org/extensions/print3d_toolbox",
     "evidence": "check_solid {'FINISHED'} [\"_Item(name='Non-manifold Edges', value='4', indices=array('i', [0, 1, 2, 3]), select_mode='EDGE', bm_attribute='edges', icon='EDGESEL')\", \"_Item(name='Bad Contiguous Edges', value='0', indices=array('i'), select_mode='EDGE', bm_attribute='edges', icon='EDGESEL')\"]; clean_n",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.print3d_toolbox"
+    "module": "bl_ext.blender_org.print3d_toolbox",
+    "access": "no-charge"
   },
   {
     "row": 147,
@@ -468,7 +490,8 @@
     "link": "https://pypi.org/project/pymeshlab/",
     "evidence": "Suzanne 968 tris -> ['meshing_isotropic_explicit_remeshing', 'meshing_decimation_quadric_edge_collapse', 'generate_iso_parametrization_remeshing:ERR Failed to apply filter: generate_iso_'] -> 399 tris (312 MeshSet methods available)",
     "recorded_status": "PASS",
-    "module": "pymeshlab"
+    "module": "pymeshlab",
+    "access": "no-charge"
   },
   {
     "row": 24,
@@ -489,7 +512,8 @@
     "link": null,
     "evidence": "numpy 2.3.4 foreach_get/set on 40401 verts, z range -0.20..0.20",
     "recorded_status": "PASS",
-    "module": "numpy"
+    "module": "numpy",
+    "access": "no-charge"
   },
   {
     "row": 25,
@@ -510,7 +534,8 @@
     "link": null,
     "evidence": "convex hull 42 tris, nearest dist=0.207, smooth spline 50 pts",
     "recorded_status": "PASS",
-    "module": "scipy"
+    "module": "scipy",
+    "access": "no-charge"
   },
   {
     "row": 62,
@@ -533,7 +558,8 @@
     "link": "https://bradyajohnston.github.io/MolecularNodes/",
     "evidence": "molecularnodes ?: loaded /tmp/mini.pdb -> object mini.pdb with 4 atoms",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.molecularnodes"
+    "module": "bl_ext.blender_org.molecularnodes",
+    "access": "no-charge"
   },
   {
     "row": 142,
@@ -554,7 +580,8 @@
     "link": "https://pypi.org/project/sympy/",
     "evidence": "f'(x) = -exp(-x/4)*sin(x)/4 + exp(-x/4)*cos(x); first max at x=1.326; plotted as curve",
     "recorded_status": "PASS",
-    "module": "sympy"
+    "module": "sympy",
+    "access": "no-charge"
   },
   {
     "row": 148,
@@ -575,7 +602,8 @@
     "link": "https://pypi.org/project/pyvista/",
     "evidence": "clipped sphere 841 pts, mean curvature avg=2.126 -> Blender mesh",
     "recorded_status": "PASS",
-    "module": "pyvista"
+    "module": "pyvista",
+    "access": "no-charge"
   },
   {
     "row": 149,
@@ -596,7 +624,8 @@
     "link": "https://pypi.org/project/vtk/",
     "evidence": "vtk 9.6.2 superquadric -> 1440 pts, 2048 tris in Blender",
     "recorded_status": "PASS",
-    "module": "vtk"
+    "module": "vtk",
+    "access": "no-charge"
   },
   {
     "row": 150,
@@ -617,7 +646,8 @@
     "link": "https://pypi.org/project/tetgen/",
     "evidence": "volume mesh for FEA/soft-body: 351 nodes, 1302 tetrahedra",
     "recorded_status": "PASS",
-    "module": "tetgen"
+    "module": "tetgen",
+    "access": "no-charge"
   },
   {
     "row": 153,
@@ -638,7 +668,8 @@
     "link": "https://pypi.org/project/rtree/",
     "evidence": "spatial index of 1000 boxes, query hit 9 ids",
     "recorded_status": "PASS",
-    "module": "rtree"
+    "module": "rtree",
+    "access": "no-charge"
   },
   {
     "row": 9,
@@ -657,7 +688,8 @@
     "link": null,
     "evidence": "aud: loaded (44100, 1) samples; generated sine -> /tmp/aud_tone.wav (45270 B)",
     "recorded_status": "PASS",
-    "module": "aud"
+    "module": "aud",
+    "access": "no-charge"
   },
   {
     "row": 43,
@@ -679,7 +711,8 @@
     "link": null,
     "evidence": "(external venv) concat clip + 2x speed -> duration 1.5s",
     "recorded_status": "PASS",
-    "module": "moviepy"
+    "module": "moviepy",
+    "access": "no-charge"
   },
   {
     "row": 44,
@@ -701,7 +734,8 @@
     "link": null,
     "evidence": "(external venv) onset times -> keyframes for lip-sync/beat: 1.0.1 [0.26, 0.51, 0.77, 1.02, 1.28, 1.51, 1.76]",
     "recorded_status": "PASS",
-    "module": "librosa"
+    "module": "librosa",
+    "access": "no-charge"
   },
   {
     "row": 45,
@@ -722,7 +756,8 @@
     "link": null,
     "evidence": "wrote+read /tmp/beeps.wav: 44100 samples @ 22050 Hz",
     "recorded_status": "PASS",
-    "module": "soundfile"
+    "module": "soundfile",
+    "access": "no-charge"
   },
   {
     "row": 46,
@@ -741,7 +776,8 @@
     "link": null,
     "evidence": "ffmpeg CLI made 6500 B mp4 -> Blender MovieClip 24 frames (Blender also has FFmpeg built in for render output)",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 124,
@@ -760,7 +796,8 @@
     "link": null,
     "evidence": "VSE: color+text+sound strips -> rendered ['vse_out.mp4'] (20791 B)",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 85,
@@ -783,7 +820,8 @@
     "link": "https://extensions.blender.org/add-ons/brushstroke-tools/",
     "evidence": "setup OK but 0 stroke points generated from code — new_brushstrokes(SURFACE_FILL) {'FINISHED'}: BSBST-PRESET_SURFACE_FILL: 0 pts, mods=['Surface Input', 'Masking', 'Brushstrokes'] | Sphere - Brushstrokes: 0 pts, mods=['Surface Input', 'Masking', 'Brushstrokes'] | Sphere - Brushstrokes-FLOW: 0 pts, m",
     "recorded_status": "PARTIAL",
-    "module": "bl_ext.blender_org.brushstroke_tools"
+    "module": "bl_ext.blender_org.brushstroke_tools",
+    "access": "no-charge"
   },
   {
     "row": 125,
@@ -802,7 +840,8 @@
     "link": null,
     "evidence": "GPv3 spiral: 1 stroke, 64 points on layer 'Lines'",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 38,
@@ -824,7 +863,8 @@
     "link": null,
     "evidence": "(external venv, CPU) autograd ok: 2.15.0+cpu 0.884 (1000, 3)",
     "recorded_status": "PASS",
-    "module": "torch"
+    "module": "torch",
+    "access": "no-charge"
   },
   {
     "row": 39,
@@ -846,7 +886,8 @@
     "link": null,
     "evidence": "(external venv) pipeline with a tiny model from the Hub: {'label': 'LABEL_0', 'score': 0.5035305619239807}",
     "recorded_status": "PASS",
-    "module": "transformers"
+    "module": "transformers",
+    "access": "no-charge"
   },
   {
     "row": 40,
@@ -868,7 +909,8 @@
     "link": null,
     "evidence": "(external venv) untrained DDPM pipeline ran 10 steps -> image array (1, 16, 16, 3) (real models need GPU + GBs)",
     "recorded_status": "PASS",
-    "module": "diffusers"
+    "module": "diffusers",
+    "access": "no-charge"
   },
   {
     "row": 41,
@@ -889,16 +931,17 @@
     "link": null,
     "evidence": "onnxruntime 1.32.0 in Blender: model ran on vertex data -> [-0.692]",
     "recorded_status": "PASS",
-    "module": "onnxruntime"
+    "module": "onnxruntime",
+    "access": "no-charge"
   },
   {
     "row": 42,
     "name": "Hugging Face Hub",
     "domain": "Artificial intelligence",
     "kind": "Library or service outside Blender",
-    "description": "Download and manage models",
-    "call": "huggingface_hub.hf_hub_download(...)",
-    "requires": "Use an isolated external process.",
+    "description": "Download public, no-charge model files for local use",
+    "call": "huggingface_hub.hf_hub_download(..., token=False)",
+    "requires": "Use an isolated process and anonymous access. Verify licensing and avoid gated assets and inference endpoints.",
     "check": "Only matching metadata was checked.",
     "fallback": "Use a local file.",
     "route": "external",
@@ -911,7 +954,8 @@
     "link": null,
     "evidence": "(external venv) hf_hub_download config.json -> model_type=distilbert",
     "recorded_status": "PASS",
-    "module": "huggingface_hub"
+    "module": "huggingface_hub",
+    "access": "no-charge"
   },
   {
     "row": 48,
@@ -933,7 +977,8 @@
     "link": null,
     "evidence": "FastAPI /scene -> 2 objects built in Blender: ['Cube', 'Sphere']",
     "recorded_status": "PASS",
-    "module": "fastapi"
+    "module": "fastapi",
+    "access": "no-charge"
   },
   {
     "row": 49,
@@ -954,14 +999,15 @@
     "link": null,
     "evidence": "validated JSON command -> Box at (1.0, 2.0, 0.0); invalid size rejected",
     "recorded_status": "PASS",
-    "module": "pydantic"
+    "module": "pydantic",
+    "access": "no-charge"
   },
   {
     "row": 50,
     "name": "HTTPX",
     "domain": "Connectivity and servers",
     "kind": "Library or service outside Blender",
-    "description": "Send requests to AI services",
+    "description": "Exercise local application endpoints and mock HTTP responses",
     "call": "httpx.Client()",
     "requires": "Use an isolated external process.",
     "check": "Verify local response status.",
@@ -976,14 +1022,15 @@
     "link": null,
     "evidence": "(external venv) httpx GET -> 200 1438",
     "recorded_status": "PASS",
-    "module": "httpx"
+    "module": "httpx",
+    "access": "no-charge"
   },
   {
     "row": 51,
     "name": "Requests",
     "domain": "Connectivity and servers",
     "kind": "Blender Python library",
-    "description": "Send requests to a web API",
+    "description": "Prepare HTTP requests for a local endpoint",
     "call": "requests.get(url,timeout=10)",
     "requires": "Install the compatible dependency for Blender.",
     "check": "Check the expected response status without credentials.",
@@ -997,7 +1044,8 @@
     "link": null,
     "evidence": "inside Blender: GET extensions API -> 200, 1438 extensions",
     "recorded_status": "PASS",
-    "module": "requests"
+    "module": "requests",
+    "access": "no-charge"
   },
   {
     "row": 52,
@@ -1019,45 +1067,8 @@
     "link": null,
     "evidence": "two-way websocket exchange -> ack:add_cube",
     "recorded_status": "PASS",
-    "module": "websockets"
-  },
-  {
-    "row": 94,
-    "name": "Gemini",
-    "domain": "Artificial intelligence",
-    "kind": "Library or service outside Blender",
-    "description": "Access Google language models in the cloud",
-    "call": "google.genai.Client",
-    "requires": "On hold pending independent verification.",
-    "check": "Requires a service and key. Untested.",
-    "fallback": "Use a local agent.",
-    "route": "hold",
-    "install": {
-      "from": "google-genai API and key"
-    },
-    "link": null,
-    "evidence": "RuntimeError: not tested: needs a Google AI API key (no key/server in this environment)",
-    "recorded_status": "NOT_TESTED",
-    "module": null
-  },
-  {
-    "row": 95,
-    "name": "Groq",
-    "domain": "Artificial intelligence",
-    "kind": "Library or service outside Blender",
-    "description": "Run open language models on hosted inference",
-    "call": "groq.Groq",
-    "requires": "On hold pending independent verification.",
-    "check": "Requires a service and key. Untested.",
-    "fallback": "Use a local agent.",
-    "route": "hold",
-    "install": {
-      "from": "groq API and key"
-    },
-    "link": null,
-    "evidence": "RuntimeError: not tested: needs a Groq API key (no key/server in this environment)",
-    "recorded_status": "NOT_TESTED",
-    "module": null
+    "module": "websockets",
+    "access": "no-charge"
   },
   {
     "row": 96,
@@ -1076,7 +1087,8 @@
     "link": null,
     "evidence": "RuntimeError: not tested: needs a local Ollama server + downloaded model (GBs) (no key/server in this environment)",
     "recorded_status": "NOT_TESTED",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 53,
@@ -1098,7 +1110,8 @@
     "link": null,
     "evidence": "pytest drives Blender headless: 1 passed in 0.58s",
     "recorded_status": "PASS",
-    "module": "pytest"
+    "module": "pytest",
+    "access": "no-charge"
   },
   {
     "row": 54,
@@ -1120,7 +1133,8 @@
     "link": null,
     "evidence": "(external venv) rich table rendered, ┏━━━━━━┳━━━━━━━━┓\n┃ tool ┃ status ┃\n┡━━━━━━╇━━━━━━━━┩\n│ MPFB │ PASS   │\n└──────┴────────┘\n90 chars",
     "recorded_status": "PASS",
-    "module": "rich"
+    "module": "rich",
+    "access": "no-charge"
   },
   {
     "row": 84,
@@ -1143,7 +1157,8 @@
     "link": "https://extensions.blender.org/add-ons/place-helper/",
     "evidence": "21 ops registered (ph_dynamic_move, ph_dynamic_rotate, ph_dynamic_scale, ph_gravity_place, ph_move_object, ph_place_box_select...) — all modal/mouse; code alternative ray_cast put Rock at z=3.25",
     "recorded_status": "PASS",
-    "module": "bl_ext.blender_org.PlaceHelper"
+    "module": "bl_ext.blender_org.PlaceHelper",
+    "access": "no-charge"
   },
   {
     "row": 123,
@@ -1162,7 +1177,8 @@
     "link": null,
     "evidence": "marked asset -> saved /tmp/assets_cydxyk9c/crates.blend -> appended back ['Crate']; library registered=True",
     "recorded_status": "PASS",
-    "module": null
+    "module": null,
+    "access": "no-charge"
   },
   {
     "row": 157,
@@ -1184,6 +1200,7 @@
     "link": "https://pypi.org/project/fake-bpy-module-5.2/",
     "evidence": "42 stub packages installed; bpy.ops.mesh.primitive_cube_add signature present in bpy-stubs/ops/mesh/__init__.pyi",
     "recorded_status": "PASS",
-    "module": "fake_bpy_module_5.2"
+    "module": "fake_bpy_module_5.2",
+    "access": "no-charge"
   }
 ]

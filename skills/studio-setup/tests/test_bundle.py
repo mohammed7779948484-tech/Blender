@@ -215,12 +215,12 @@ class Bundle(unittest.TestCase):
         self.assertEqual(trees, json.loads(self.call(search, "الأشجار")))
         mixed = json.loads(self.call(search, "أشجار Sapling"))
         self.assertEqual([row[0] for row in mixed], [72])
-        self.assertEqual(len({r["row"] for r in entries}), 171)
-        self.assertEqual(len({r["name"].casefold() for r in entries}), 171)
+        self.assertEqual(len({r["row"] for r in entries}), 164)
+        self.assertEqual(len({r["name"].casefold() for r in entries}), 164)
         self.assertEqual(
             collections.Counter(r["route"] for r in entries),
             dict(
-                background=104, ui=11, external=14, hold=19, candidate=10, reference=13
+                background=104, ui=11, external=14, hold=17, candidate=10, reference=8
             ),
         )
         report = json.loads(
@@ -237,7 +237,11 @@ class Bundle(unittest.TestCase):
             10,
         )
         self.call(TOOLKIT / "scripts/search.py", "--passed", ok=False)
-        self.call(TOOLKIT / "scripts/install.py", "94", ok=False)
+        self.assertTrue(all(r["access"] == "no-charge" for r in entries))
+        for retired in (88, 93, 94, 95, 97, 158, 162):
+            self.assertEqual(json.loads(self.call(search, str(retired))), [])
+            self.call(TOOLKIT / "scripts/install.py", str(retired), ok=False)
+        self.call(TOOLKIT / "scripts/install.py", "96", ok=False)
         self.call(TOOLKIT / "scripts/install.py", "210")
         self.call(TOOLKIT / "scripts/ui/verify.py", "--all")
 

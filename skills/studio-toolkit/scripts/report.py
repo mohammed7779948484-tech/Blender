@@ -28,7 +28,11 @@ def esc(s):
 
 
 def render(records, title):
-    count = sum(x.get("status") == "passed" for x in records.values())
+    entries = rows()
+    count = sum(records.get(t["row"], {}).get("status") == "passed" for t in entries)
+    candidates = sum(t["route"] == "candidate" for t in entries)
+    connections = sum(t["route"] == "reference" for t in entries)
+    retained = len(entries) - candidates - connections
     parts = [
         """<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blender AI Studio | Tool catalogue</title>
@@ -44,14 +48,14 @@ em{display:inline-block}article{padding:18px 7%;border-top:1px solid #e6eeea;bac
 span{border-radius:28px;text-align:center;padding:5px 8px;font-size:.8rem;background:#edf2f2}span.passed{background:#d9f3e7;color:#095734}span.missing{background:#fff0d9;color:#754420}span.failed{background:#ffdfdc}a{color:#086856}#count{font-weight:bold;font-size:15px;margin:2px 6px}
 @media(max-width:680px){nav{position:static}input{flex-basis:100%}summary{grid-template-columns:minmax(0,1fr) auto}summary:before,em{display:none}header{padding:22px}summary small{font-size:13px}}
 </style><main><header><sup dir="ltr">BLENDER AI STUDIO &nbsp; / &nbsp; TOOLKIT</sup><h1>Blender tool catalogue</h1>""",
-        f"<p>{esc(title)}</p><p>148 original records · 10 candidates · 13 connection references</p><p>{count} tools passed a specific check. Expand a row for evidence, requirements and a fallback. Verify the operation on your device before use.</p></header>",
+        f"<p>{esc(title)}</p><p>{retained} retained records · {candidates} candidates · {connections} connection references</p><p>{count} tools passed a specific check. Expand a row for evidence, requirements and a fallback. Verify the operation on your device before use.</p></header>",
         '<nav><input id="q" type="search" aria-label="Search tools" placeholder="Search by tool, task or row number"><select aria-label="Route" id="route"><option value="">All routes</option>',
         *[f'<option value="{k}">{v}</option>' for k, v in ROUTES.items()],
         '</select><select id="state" aria-label="Status"><option value="">All results</option>',
         *[f'<option value="{k}">{v}</option>' for k, v in STATUS.items()],
         '</select></nav><div id="count" aria-live="polite"></div>',
     ]
-    for t in rows():
+    for t in entries:
         key = t["row"]
         r = records.get(key, {})
         status = r.get("status", "unknown")

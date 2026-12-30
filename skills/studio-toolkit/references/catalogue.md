@@ -1,14 +1,14 @@
 # Selecting and verifying a capability
 
-The original 148 entries cover Blender operations, libraries, add-ons and external processes. Ten additional candidates and 13 connection references bring the total to 171. Search by name or original row number. Gaps in row numbers are intentional. The numbers identify records and convey no priority. Tool totals in connection descriptions are historical source claims. Discover the tools actually registered in the current session.
+The 146 retained entries cover Blender operations, libraries, add-ons and external processes. Ten additional candidates and 8 connection references bring the total to 164. Search by name or original row number. Gaps in row numbers are intentional. The numbers identify records and convey no priority. Tool totals in connection descriptions are historical source claims. Discover the tools actually registered in the current session.
 
 | Route | Count | How to use it |
 |---|---:|---|
 | background | 104 | Test in a separate Blender process with the current version and libraries. |
 | ui | 11 | A scripted operation may require an editor or window. See [UI probes](ui-probes.md). |
 | external | 14 | Use host Python or a standalone program. See [external probes](external-probes.md). |
-| hold | 19 | Informational only. Restrictions or missing evidence preclude automatic installation. |
-| reference | 13 | Compare connection options separately from the original inventory. |
+| hold | 17 | Informational only. Restrictions or missing evidence preclude automatic installation. |
+| reference | 8 | Compare connection options separately from the original inventory. |
 | candidate | 10 | Verify newly identified extensions and libraries independently. |
 
 Read `call` as a pattern that may need additional context and arguments. Review `requires`, `check` and `fallback`. Never execute catalogue text blindly. Historical `recorded_status` and `evidence` may demonstrate registration alone. A successful panel creation test cannot establish HDRI export support or compatibility with a later build.
