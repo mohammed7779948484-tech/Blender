@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "blender_runtime": "5.2.6 LTS",
+  "stub_source": "nutti/fake-bpy-module 5.2-20260730",
+  "repositories": {
+    "blender-addons-archived": "b42d686",
+    "bool-tool": "a5635e5",
+    "cad-sketcher": "2b060d4"
+  },
+  "indices": {
+    "bmesh": {
+      "path": "bmesh.json",
+      "sha256": "aa4ff1c10c05d4b3108a10597cf2555d892f304a7aeb0d2f9883f0d4cfceef0d",
+      "count": 247
+    },
+    "mathutils": {
+      "path": "mathutils.json",
+      "sha256": "d5f3000cd8f24f8eee2b4d741cddda6b5c8b6ccce3ac8600e282f6e77e3dd0ba",
+      "count": 144
+    },
+    "bpy_data": {
+      "path": "bpy_data.json",
+      "sha256": "42150a12b3e951f7a53871850d997500759304711f72f70cee318a30148c477e",
+      "count": 19
+    },
+    "geometry_nodes": {
+      "path": "geometry_nodes.json",
+      "sha256": "c58ca5cbb03218849bb5277b8f4820b5806870527f8345db7529f4b2c5e7ebad",
+      "source": "Blender 5.2.6 LTS headless runtime",
+      "count": 264
+    },
+    "extra_objects": {
+      "path": "extra_objects.json",
+      "sha256": "be52e1025c4d59b786b6b6c27d4455035b2cd13d2296ec953f990ab66b743a40",
+      "count": 32
+    },
+    "extra_curves": {
+      "path": "extra_curves.json",
+      "sha256": "951fa91898d5baf2081655418c6b99c1d06338562c1cc09bbc887287a3a38693",
+      "count": 18
+    },
+    "measureit": {
+      "path": "measureit.json",
+      "sha256": "9916bc1a0f3d3b527860f25b37ffa40638479003dbd88df1257bfb0d4863b2c4",
+      "count": 16
+    },
+    "bool_tool": {
+      "path": "bool_tool.json",
+      "sha256": "6153f994fad65ee71aa6349526007ce918d0be188613a38f7ea3154948115d42",
+      "count": 20
+    },
+    "cad_sketcher": {
+      "path": "cad_sketcher.json",
+      "sha256": "25b94d847721b2856b4b9927d38e7b83a9328578e990a01b068df579e67d4e73",
+      "count": 83
+    },
+    "boltfactory": {
+      "path": "boltfactory.json",
+      "sha256": "10290111e943347d21f7cb371bd3937fb3842ad9697abc7ccc0ad6aa84edf54b",
+      "count": 1
+    },
+    "bpy_core": {
+      "sha256": "eae81fd2dc0205ba41cbdb05191a88ed2aac9357a63b8fda0ce1587712bf2012",
+      "source": "Blender 5.2.6 LTS headless runtime",
+      "path": "bpy_core.json",
+      "count": 4960
+    }
+  },
+  "addon_probe": {
+    "extra_objects": {
+      "enabled": true,
+      "headless_execute": "FINISHED",
+      "operator": "mesh.add_beam"
+    },
+    "extra_curves": {
+      "enabled": true,
+      "headless_execute": "FINISHED",
+      "operator": "curve.simple"
+    },
+    "bool_tool": {
+      "enabled": true,
+      "headless_execute": "FINISHED",
+      "operator": "object.boolean_auto_difference"
+    },
+    "measureit": {
+      "enabled": true,
+      "headless_execute": "failed",
+      "operator": "measureit.addsegment",
+      "reason": "AttributeError context.area is None in background mode"
+    },
+    "cad_sketcher": {
+      "enabled": true,
+      "headless_execute": "CANCELLED",
+      "operator": "view3d.slvs_add_sketch",
+      "reason": "poll returned true, but operation did not create a sketch"
+    },
+    "boltfactory": {
+      "enabled": true,
+      "headless_execute": "not_tested_in_this_phase",
+      "operator": "mesh.bolt_add"
+    }
+  },
+  "addon_probes_are_historical": "Blender 5.2.2 archive only. Verify against the actual installation."
+}
